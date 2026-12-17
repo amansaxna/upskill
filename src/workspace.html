@@ -123,7 +123,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       50% { transform: translate3d(3%, 2%, 0) rotate(2deg); opacity: 0.53; }
       100% { transform: translate3d(-2%, 3%, 0) rotate(-1.5deg); opacity: 0.48; }
     }
-    .motion-mesh-drift { animation: meshDrift 48s ease-in-out infinite alternate; will-change: transform; }
+    .motion-mesh-drift { background-size: 140% 140%; animation: meshDrift 90s ease-in-out infinite alternate; will-change: transform; }
     .motion-caustic-sweep { animation: causticSweep 24s ease-in-out infinite alternate; will-change: transform, opacity; }
 
     .bg-schema-solar {
@@ -385,7 +385,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <nav aria-label="Curriculum Phases" class="flex flex-col gap-1.5">
           <!-- 0: Completed (100%) -->
-          <button type="button" class="w-full text-left rounded-md phase-done-glass border p-2 flex flex-col transition-all">
+          <button type="button" onclick="selectWorkspacePhase(this, 0, 'Arithmetic & Fundamentals', 'Completed')" class="workspace-phase w-full text-left rounded-md phase-done-glass border p-2 flex flex-col transition-all">
             <div class="w-full flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 <div class="relative w-7 h-7 shrink-0 flex items-center justify-center phase-ring-glow-done">
@@ -404,7 +404,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </button>
 
           <!-- 1: Completed (100%) -->
-          <button type="button" class="w-full text-left rounded-md phase-done-glass border p-2 flex flex-col transition-all">
+          <button type="button" onclick="selectWorkspacePhase(this, 1, 'Data Fluency & Applied ML', 'Completed')" class="workspace-phase w-full text-left rounded-md phase-done-glass border p-2 flex flex-col transition-all">
             <div class="w-full flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 <div class="relative w-7 h-7 shrink-0 flex items-center justify-center phase-ring-glow-done">
@@ -423,7 +423,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </button>
 
           <!-- 2: In Progress (67%) -->
-          <button type="button" class="w-full text-left rounded-md bg-surface-container-low/90 hover:bg-surface-container border border-outline-variant p-2 flex flex-col gap-1.5 transition-colors">
+          <button type="button" onclick="selectWorkspacePhase(this, 2, 'Core AI Engineering (Extraction & Hybrid RAG)', 'In Progress')" class="workspace-phase w-full text-left rounded-md bg-surface-container-low/90 hover:bg-surface-container border border-outline-variant p-2 flex flex-col gap-1.5 transition-colors">
             <div class="w-full flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 <div class="relative w-7 h-7 shrink-0 flex items-center justify-center phase-ring-glow-active">
@@ -442,7 +442,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- 3: COLLAPSED BY DEFAULT (Luminous Rose Mesh Container, 25%) -->
           <div class="rounded-lg mesh-card-rose border border-outline-variant p-2.5 flex flex-col gap-2">
-            <button id="phase-3-toggle" type="button" onclick="togglePhase3()" aria-expanded="false" aria-controls="phase-3-chapters" class="w-full text-left flex flex-col gap-2 rounded-md hover:opacity-90 transition-opacity cursor-pointer">
+            <button id="phase-3-toggle" type="button" onclick="selectWorkspacePhase(this, 3, 'Integration Engineering, Agents & MCP', 'In Progress')" aria-expanded="false" aria-controls="phase-3-chapters" class="workspace-phase w-full text-left flex flex-col gap-2 rounded-md hover:opacity-90 transition-opacity cursor-pointer">
               <div class="w-full flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                   <div class="relative w-7 h-7 shrink-0 flex items-center justify-center phase-ring-glow-active">
@@ -513,7 +513,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <!-- 4: Queued (0%) -->
-          <button type="button" class="w-full text-left rounded-md bg-surface-container-low/90 hover:bg-surface-container border border-outline-variant p-2 flex flex-col gap-1.5 transition-colors">
+          <button type="button" onclick="selectWorkspacePhase(this, 4, 'Inference Optimization, Privacy & Distillation', 'Queued')" class="workspace-phase w-full text-left rounded-md bg-surface-container-low/90 hover:bg-surface-container border border-outline-variant p-2 flex flex-col gap-1.5 transition-colors">
             <div class="w-full flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 <div class="relative w-7 h-7 shrink-0 flex items-center justify-center">
@@ -531,7 +531,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </button>
 
           <!-- 5: Queued (0%) -->
-          <button type="button" class="w-full text-left rounded-md bg-surface-container-low/90 hover:bg-surface-container border border-outline-variant p-2 flex flex-col gap-1.5 transition-colors">
+          <button type="button" onclick="selectWorkspacePhase(this, 5, 'Forward Deployed Engineering (Evals & Security)', 'Queued')" class="workspace-phase w-full text-left rounded-md bg-surface-container-low/90 hover:bg-surface-container border border-outline-variant p-2 flex flex-col gap-1.5 transition-colors">
             <div class="w-full flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 <div class="relative w-7 h-7 shrink-0 flex items-center justify-center">
@@ -549,7 +549,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </button>
 
           <!-- 6: Queued (0%) -->
-          <button type="button" class="w-full text-left rounded-md bg-surface-container-low/90 hover:bg-surface-container border border-outline-variant p-2 flex flex-col gap-1.5 transition-colors">
+          <button type="button" onclick="selectWorkspacePhase(this, 6, 'End-to-End Capstone', 'Queued')" class="workspace-phase w-full text-left rounded-md bg-surface-container-low/90 hover:bg-surface-container border border-outline-variant p-2 flex flex-col gap-1.5 transition-colors">
             <div class="w-full flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 <div class="relative w-7 h-7 shrink-0 flex items-center justify-center">
@@ -956,6 +956,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       } else {
         list.setAttribute('hidden', '');
         btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function selectWorkspacePhase(btn, phase, title, status) {
+      document.querySelectorAll('.workspace-phase').forEach(function (el) {
+        el.classList.remove('ring-2', 'ring-primary', 'ring-offset-1');
+      });
+      if (btn) btn.classList.add('ring-2', 'ring-primary', 'ring-offset-1');
+      var num = document.getElementById('active-chapter-num');
+      var heading = document.getElementById('active-chapter-title');
+      var state = document.getElementById('active-chapter-status');
+      if (num) num.textContent = String(phase);
+      if (heading) heading.textContent = title;
+      if (state) state.textContent = status;
+      var phase3 = document.getElementById('phase-3-chapters');
+      if (phase3 && phase !== 3) {
+        phase3.setAttribute('hidden', '');
+        var phase3Toggle = document.getElementById('phase-3-toggle');
+        if (phase3Toggle) phase3Toggle.setAttribute('aria-expanded', 'false');
+      }
+      if (phase === 3 && phase3 && phase3.hasAttribute('hidden')) {
+        phase3.removeAttribute('hidden');
+        var phase3Toggle = document.getElementById('phase-3-toggle');
+        if (phase3Toggle) phase3Toggle.setAttribute('aria-expanded', 'true');
       }
     }
 

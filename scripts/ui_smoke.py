@@ -39,6 +39,10 @@ def main():
         page.locator('[aria-label="Toggle module completion"]').first.click()
         page.goto(BASE + "/workspace.html")
         assert "upskill with AI" in page.title()
+        page.locator(".workspace-phase").nth(4).click()
+        assert page.locator("#active-chapter-num").inner_text() == "4"
+        assert page.locator("#active-chapter-status").inner_text() == "Queued"
+        page.locator(".workspace-phase").nth(3).click()
         # R-05/R-06: phase map and module selection update the workspace detail.
         page.locator(".module-item").nth(1).click()
         assert page.locator("#active-chapter-num").inner_text() == "3.1"
