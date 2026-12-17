@@ -114,7 +114,14 @@
         .replace(/Jan \d{1,2},? \d{4}/g, 'Roadmap source')
         .replace(/\d+h est\.?/g, 'Roadmap source');
     });
-  }).catch(function () {});
+  }).catch(function () {
+    // Never leave Stitch sample rows visible when local curriculum data is unavailable.
+    var empty = '<p class="empty-state font-body text-body-md text-on-surface-variant">No local data yet.</p>';
+    ['daily-todo-list', 'drawer-todo-list', 'reminders-list'].forEach(function (id) {
+      var node = document.getElementById(id);
+      if (node) node.innerHTML = empty;
+    });
+  });
 
   function renderLanding(phases, current, completed, total) {
     if (document.body.dataset.page !== 'home') return;
