@@ -4,15 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>upskillWithAI</title>
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>upskillWithAI</h1>
-  <p id="stats"></p>
-  <label><input type="checkbox" id="primaryOnly"> Primary only</label>
-</header>
-<main id="app" aria-live="polite">Loading…</main>
+<div class="wrap">
+  <nav><b>upskillWithAI</b><a class="btn" href="#tracker">Open tracker</a></nav>
+  <header class="hero">
+    <h1>Learn the full AI / ML / FDE roadmap, one module at a time.</h1>
+    <p>Seven phases from arithmetic to an end-to-end capstone. Every module ships code, an eval and notes.</p>
+  </header>
+  <div class="stats" id="stats"></div>
+  <section class="block" id="phases"><h2>Phases</h2><div class="grid" id="phaseGrid"></div></section>
+  <section class="block" id="tracker"><h2>Tracker</h2>
+    <div class="tools"><label><input type="checkbox" id="primaryOnly"> Primary only</label><span class="mono" id="progress"></span></div>
+    <div id="app" aria-live="polite">Loading…</div>
+  </section>
+  <footer>Progress is saved in this browser only.</footer>
+</div>
 <script src="app.js"></script>
 </body>
 </html>

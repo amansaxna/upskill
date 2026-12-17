@@ -1,0 +1,805 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Calendar — Curriculum OS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2f9826eb9cad0aae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#141518',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2A2C32',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#F47A92',
+        'on-secondary': '#373737',
+        'secondary-container': '#FDE8ED',
+        'on-secondary-container': '#7A1E34',
+        'tertiary': '#7A5AF8',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#EDE6FE',
+        'on-tertiary-container': '#3B228A',
+        'accent': '#FFD859',
+        'on-accent': '#141518',
+        'error': '#E5484D',
+        'on-error': '#181818',
+        'error-container': '#FFE5E5',
+        'on-error-container': '#8C1D22',
+        'background': '#F4F4F6',
+        'on-background': '#141518',
+        'surface': '#FFFFFF',
+        'surface-dim': '#EAECEF',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F8FA',
+        'surface-container': '#F1F2F5',
+        'surface-container-high': '#E7E9EE',
+        'surface-container-highest': '#DCDFE6',
+        'on-surface': '#141518',
+        'on-surface-variant': '#5C606B',
+        'outline': '#737782',
+        'outline-variant': '#E2E4EA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '22px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-md': ['19px', { lineHeight: '25px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '-0.05px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+
+    @keyframes meshDrift {
+      0% { transform: translate3d(0px, 0px, 0) scale(1); }
+      50% { transform: translate3d(18px, -14px, 0) scale(1.04); }
+      100% { transform: translate3d(-14px, 10px, 0) scale(1.01); }
+    }
+    @keyframes causticSweep {
+      0% { transform: translate3d(-3%, -2%, 0); opacity: 0.4; }
+      50% { transform: translate3d(3%, 2%, 0); opacity: 0.65; }
+      100% { transform: translate3d(-2%, 3%, 0); opacity: 0.45; }
+    }
+    .motion-mesh-drift { animation: meshDrift 19s ease-in-out infinite alternate; will-change: transform; }
+    .motion-caustic-sweep { animation: causticSweep 24s ease-in-out infinite alternate; will-change: transform, opacity; }
+
+    .bg-schema-solar {
+      background:
+        radial-gradient(ellipse 70% 65% at 18% 18%, rgba(233, 220, 250, 0.72) 0%, rgba(233, 220, 250, 0.44) 28%, rgba(233, 220, 250, 0.16) 54%, rgba(233, 220, 250, 0) 78%),
+        radial-gradient(ellipse 72% 68% at 82% 76%, rgba(255, 216, 89, 0.46) 0%, rgba(255, 216, 89, 0.26) 30%, rgba(255, 225, 130, 0.1) 56%, rgba(255, 216, 89, 0) 80%),
+        radial-gradient(ellipse 85% 75% at 50% 48%, rgba(255, 255, 255, 0.78) 0%, rgba(250, 249, 252, 0.42) 45%, rgba(244, 244, 246, 0) 82%),
+        #F4F4F6;
+    }
+    .bg-schema-rose {
+      background:
+        radial-gradient(ellipse 72% 66% at 76% 24%, rgba(244, 122, 146, 0.36) 0%, rgba(244, 145, 165, 0.2) 30%, rgba(250, 212, 220, 0.08) 58%, rgba(246, 243, 245, 0) 82%),
+        radial-gradient(ellipse 70% 68% at 22% 78%, rgba(250, 212, 220, 0.62) 0%, rgba(250, 222, 228, 0.34) 32%, rgba(246, 243, 245, 0) 76%),
+        radial-gradient(ellipse 80% 70% at 50% 48%, rgba(255, 255, 255, 0.74) 0%, rgba(250, 247, 248, 0.35) 48%, rgba(246, 243, 245, 0) 82%),
+        #F6F3F5;
+    }
+    .bg-schema-mint {
+      background:
+        radial-gradient(ellipse 72% 66% at 24% 22%, rgba(167, 243, 208, 0.56) 0%, rgba(188, 246, 219, 0.32) 30%, rgba(209, 250, 229, 0.12) 56%, rgba(243, 248, 246, 0) 80%),
+        radial-gradient(ellipse 70% 68% at 80% 78%, rgba(209, 250, 229, 0.66) 0%, rgba(224, 252, 238, 0.34) 34%, rgba(243, 248, 246, 0) 78%),
+        radial-gradient(ellipse 82% 72% at 50% 48%, rgba(255, 255, 255, 0.76) 0%, rgba(246, 250, 248, 0.36) 46%, rgba(243, 248, 246, 0) 82%),
+        #F3F8F6;
+    }
+    .bg-caustic-sheen {
+      background:
+        radial-gradient(ellipse 68% 58% at 26% 30%, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.34) 32%, rgba(255, 255, 255, 0.1) 58%, rgba(255, 255, 255, 0) 80%),
+        radial-gradient(ellipse 65% 56% at 72% 74%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.24) 34%, rgba(255, 255, 255, 0.06) 60%, rgba(255, 255, 255, 0) 82%);
+    }
+    .todo-progress-gradient {
+      background:
+        radial-gradient(ellipse 75% 120% at calc(var(--todo-pct, 50%) * 0.65) 50%, rgba(255, 216, 89, 0.86) 0%, rgba(255, 229, 128, 0.52) 38%, rgba(255, 255, 255, 0.18) 72%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(ellipse 75% 120% at 88% 50%, rgba(167, 243, 208, 0.88) 0%, rgba(209, 250, 229, 0.54) 42%, rgba(255, 255, 255, 0.9) 85%, #FFFFFF 100%);
+    }
+
+    .circle-check {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: rgba(241, 242, 245, 0.92);
+      border: 1.5px solid #D5D8E0;
+      color: #FFFFFF;
+      box-shadow: inset 0 1px 2px rgba(20, 21, 24, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+      transition: background 200ms cubic-bezier(0.2, 0, 0, 1), border-color 200ms ease, box-shadow 200ms ease, transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .circle-check-icon {
+      font-size: 12px !important;
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 160ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .circle-check.is-checked {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.95), rgba(52, 211, 153, 0.96));
+      border-color: rgba(16, 185, 129, 0.72);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 10px rgba(16, 185, 129, 0.45);
+    }
+    .circle-check.is-checked .circle-check-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .group:active .circle-check {
+      transform: scale(0.9);
+    }
+
+    .keep-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(115, 119, 130, 0.35) transparent;
+    }
+    .keep-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .keep-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .keep-scroll::-webkit-scrollbar-thumb {
+      background: rgba(115, 119, 130, 0.32);
+      border-radius: 9999px;
+    }
+    .keep-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(115, 119, 130, 0.55);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .motion-mesh-drift, .motion-caustic-sweep { animation: none; }
+      .circle-check, .circle-check-icon { transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-screen w-full overflow-x-hidden flex flex-col">
+    <!-- Animated Luminous Tinted-Glass Backdrop -->
+    <div id="schema-gradient-layer" class="fixed inset-0 z-0 pointer-events-none bg-schema-solar motion-mesh-drift"></div>
+    <div class="fixed inset-0 z-0 pointer-events-none bg-caustic-sheen motion-caustic-sweep"></div>
+
+    <!-- Collapsible Compact Top Navigation Bar -->
+    <header class="relative z-20 w-full px-3 pt-2.5 pb-1.5">
+      <div id="header-shell" class="w-full rounded-xl bg-surface/85 backdrop-blur-xl px-3.5 py-2 border border-outline-variant shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_24px_rgba(20,21,24,0.06)] flex flex-wrap items-center gap-2.5">
+        <button id="header-collapse-btn" type="button" onclick="toggleTopHeader()" aria-expanded="true" aria-controls="header-expanded-content" title="Toggle Curriculum OS Header" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary shadow-[0_2px_10px_rgba(20,21,24,0.18)] hover:scale-105 transition-transform shrink-0">
+          <span class="material-symbols-outlined text-[17px]" aria-hidden="true">deployed_code</span>
+        </button>
+
+        <div id="header-expanded-content" class="flex-1 min-w-0 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="../curriculum-workspace/CurriculumWorkspace.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-sm transition-colors">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-sm">Workspace</span>
+            </a>
+            <h1 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Full Curriculum Calendar</h1>
+            <span class="hidden md:inline-flex px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">
+              14 active days · 4 reminders · 3 notes
+            </span>
+            <span id="header-productivity-pill" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">
+              Productivity: 2/4 (50%)
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <!-- Secondary Settings (Solar, Rose, Mint) Behind Expand Icon with Tooltip -->
+            <div class="relative inline-flex items-center">
+              <button type="button" onclick="toggleThemeMenu()" aria-expanded="false" aria-controls="theme-popover" aria-label="Expand theme settings" class="peer inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">tune</span>
+              </button>
+              <span role="tooltip" class="pointer-events-none opacity-0 peer-hover:opacity-100 peer-focus-visible:opacity-100 transition-opacity absolute top-full right-0 mt-1.5 px-2 py-0.5 rounded-md bg-primary text-on-primary font-mono text-label-sm whitespace-nowrap z-30 shadow-md">
+                Themes: Solar · Rose · Mint
+              </span>
+              <div id="theme-popover" hidden class="absolute top-full right-0 mt-2 p-1.5 rounded-xl bg-surface/95 backdrop-blur-xl border border-outline-variant shadow-[0_12px_32px_rgba(20,21,24,0.12)] flex items-center gap-1 z-40">
+                <button type="button" onclick="setSchema(&#39;solar&#39;, this)" class="schema-btn px-2.5 py-1 rounded-full bg-primary text-on-primary font-mono text-label-sm transition-colors" data-design-text-token="label-sm">Solar</button>
+                <button type="button" onclick="setSchema(&#39;rose&#39;, this)" class="schema-btn px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-label-sm transition-colors" data-design-text-token="label-sm">Rose</button>
+                <button type="button" onclick="setSchema(&#39;mint&#39;, this)" class="schema-btn px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-label-sm transition-colors" data-design-text-token="label-sm">Mint</button>
+              </div>
+            </div>
+
+            <a id="header-todo-pill" href="#daily-todo-list" aria-label="Daily To-Do progress" style="--todo-pct: 50%;" class="group inline-flex items-center gap-1.5 px-3 py-1 rounded-full todo-progress-gradient backdrop-blur-md border border-outline-variant text-on-surface hover:brightness-[0.98] transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_2px_8px_rgba(20,21,24,0.06)]">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">checklist</span>
+              <span class="font-label text-label-sm group-hover:hidden" data-design-text-token="label-sm">Daily To-Do</span>
+              <span class="font-label text-label-sm hidden group-hover:inline" data-design-text-token="label-sm">Crushing It!</span>
+            </a>
+            <a href="../reminders-drawer/RemindersDrawer.html" aria-label="Open Reminders Drawer (4 active)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-container transition-colors shadow-[0_2px_8px_rgba(20,21,24,0.06)]">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">notifications</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Reminders</span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-error text-on-error font-mono tabular-nums text-label-sm">
+                <span data-design-text-token="label-sm">4</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- High-Density 5-Week Calendar Grid + Selected Day Agenda -->
+    <main class="relative z-10 flex-1 w-full px-3 pb-3 pt-1 grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+      <section class="lg:col-span-9 rounded-xl bg-surface/86 backdrop-blur-xl p-3.5 border border-outline-variant shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_rgba(20,21,24,0.05)] flex flex-col gap-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">December 2026</h2>
+            <div class="flex items-center gap-1">
+              <button type="button" aria-label="Previous month" class="w-7 h-7 rounded-full bg-surface-container-low border border-outline-variant text-on-surface inline-flex items-center justify-center"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span></button>
+              <button type="button" aria-label="Next month" class="w-7 h-7 rounded-full bg-surface-container-low border border-outline-variant text-on-surface inline-flex items-center justify-center"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span></button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 font-mono text-label-sm">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container" data-design-text-token="label-sm">2·X Phase 2</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container" data-design-text-token="label-sm">3·X Phase 3</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent text-on-accent" data-design-text-token="label-sm">Notes</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container text-on-error-container" data-design-text-token="label-sm">Reminders</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1.5 text-center font-mono text-label-sm text-on-surface-variant pb-1 border-b border-outline-variant">
+          <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1.5">
+          <!-- Week 1 (Phase 2: 2.3 & 2.4) -->
+          <div class="min-h-20 rounded-md bg-surface-container-low border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface-variant">30</span><span class="px-1 rounded bg-tertiary-container text-on-tertiary-container font-mono text-label-sm">2·2.3</span></div>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">1</span><span class="px-1 rounded bg-tertiary-container text-on-tertiary-container font-mono text-label-sm">2·2.3</span></div>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">2</span><span class="px-1 rounded bg-tertiary-container text-on-tertiary-container font-mono text-label-sm">2·2.3</span></div>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">3</span><span class="px-1 rounded bg-tertiary-container text-on-tertiary-container font-mono text-label-sm">2·2.4</span></div>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">4</span><span class="px-1 rounded bg-tertiary-container text-on-tertiary-container font-mono text-label-sm">2·2.4</span></div>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">5</span><span class="px-1 rounded bg-tertiary-container text-on-tertiary-container font-mono text-label-sm">2·2.4</span></div>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">6</span><span class="px-1 rounded bg-surface-container text-on-surface-variant font-mono text-label-sm">2·Rev</span></div>
+          </div>
+
+          <!-- Week 2 (Phase 2: 2.5 & 2.6) -->
+          <div class="min-h-20 rounded-md bg-surface border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">7</span><span class="px-1 rounded bg-tertiary-container text-on-tertiary-container font-mono text-label-sm">2·2.5</span></div>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">8</span><span class="px-1 rounded bg-tertiary-container text-on-tertiary-container font-mono text-label-sm">2·2.5</span></div>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">9</span><span class="px-1 rounded bg-tertiary-container text-on-tertiary-container font-mono text-label-sm">2·2.6</span></div>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">10</span><span class="px-1 rounded bg-tertiary-container text-on-tertiary-container font-mono text-label-sm">2·2.6</span></div>
+            <span class="px-1 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-mono text-label-sm truncate">2.6 Eval</span>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">11</span><span class="px-1 rounded bg-tertiary-container text-on-tertiary-container font-mono text-label-sm">2·2.6</span></div>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">12</span><span class="px-1 rounded bg-tertiary-container text-on-tertiary-container font-mono text-label-sm">2·2.6</span></div>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">13</span><span class="px-1 rounded bg-surface-container text-on-surface-variant font-mono text-label-sm">2·Gate</span></div>
+          </div>
+
+          <!-- Week 3 (Phase 3: 3.1) -->
+          <div class="min-h-20 rounded-md bg-secondary-container/70 border border-secondary/40 p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-secondary-container">14</span><span class="px-1 rounded bg-surface text-on-secondary-container font-mono text-label-sm">3·3.1</span></div>
+            <span class="px-1 py-0.5 rounded bg-surface text-on-secondary-container font-mono text-label-sm truncate">3.1 Start</span>
+          </div>
+          <div class="min-h-20 rounded-md bg-secondary-container/45 border border-secondary/30 p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">15</span><span class="px-1 rounded bg-surface text-on-secondary-container font-mono text-label-sm">3·3.1</span></div>
+          </div>
+          <div class="min-h-20 rounded-md bg-secondary-container/45 border border-secondary/30 p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">16</span><span class="px-1 rounded bg-surface text-on-secondary-container font-mono text-label-sm">3·3.1</span></div>
+            <span class="px-1 py-0.5 rounded bg-surface text-on-surface font-mono text-label-sm truncate">Pydantic</span>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface border-2 border-primary p-1.5 flex flex-col justify-between shadow-[0_4px_16px_rgba(20,21,24,0.08)]">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-label-sm text-on-surface font-bold">17</span>
+              <span class="px-1 rounded bg-secondary-container text-on-secondary-container font-mono text-label-sm">3·3.1</span>
+            </div>
+            <span class="px-1 py-0.5 rounded bg-error text-on-error font-mono text-label-sm truncate">ReAct 6 PM</span>
+          </div>
+          <div class="min-h-20 rounded-md bg-accent/55 border border-accent p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-accent font-bold">18</span><span class="px-1 rounded bg-surface text-on-surface font-mono text-label-sm">3·3.1</span></div>
+            <span class="px-1 py-0.5 rounded bg-surface text-on-surface font-mono text-label-sm truncate">Backoff</span>
+          </div>
+          <div class="min-h-20 rounded-md bg-accent/40 border border-accent/70 p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">19</span><span class="px-1 rounded bg-surface text-on-surface font-mono text-label-sm">3·3.1</span></div>
+            <span class="px-1 py-0.5 rounded bg-surface text-on-surface font-mono text-label-sm truncate">Compaction</span>
+          </div>
+          <div class="min-h-20 rounded-md bg-accent/55 border border-accent p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-accent font-bold">20</span><span class="px-1 rounded bg-surface text-on-surface font-mono text-label-sm">3·3.1</span></div>
+          </div>
+
+          <!-- Week 4 (Phase 3: 3.1 -> 3.2) -->
+          <div class="min-h-20 rounded-md bg-tertiary-container/70 border border-tertiary/30 p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-tertiary-container">21</span><span class="px-1 rounded bg-surface text-on-tertiary-container font-mono text-label-sm">3·3.1</span></div>
+            <span class="px-1 py-0.5 rounded bg-surface text-on-tertiary-container font-mono text-label-sm truncate">Chaos Note</span>
+          </div>
+          <div class="min-h-20 rounded-md bg-tertiary-container/70 border border-tertiary/30 p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-tertiary-container">22</span><span class="px-1 rounded bg-surface text-on-tertiary-container font-mono text-label-sm">3·3.1</span></div>
+            <span class="px-1 py-0.5 rounded bg-surface text-on-secondary-container font-mono text-label-sm truncate">3.1 End</span>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">23</span><span class="px-1 rounded bg-secondary-container text-on-secondary-container font-mono text-label-sm">3·3.2</span></div>
+            <span class="px-1 py-0.5 rounded bg-surface-container text-on-surface-variant font-mono text-label-sm truncate">3.2 MCP</span>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">24</span><span class="px-1 rounded bg-secondary-container text-on-secondary-container font-mono text-label-sm">3·3.2</span></div>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">25</span><span class="px-1 rounded bg-secondary-container text-on-secondary-container font-mono text-label-sm">3·3.2</span></div>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">26</span><span class="px-1 rounded bg-secondary-container text-on-secondary-container font-mono text-label-sm">3·3.2</span></div>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">27</span><span class="px-1 rounded bg-surface-container text-on-surface-variant font-mono text-label-sm">3·Opt</span></div>
+          </div>
+
+          <!-- Week 5 (Phase 3 -> Phase 4) -->
+          <div class="min-h-20 rounded-md bg-surface border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">28</span><span class="px-1 rounded bg-secondary-container text-on-secondary-container font-mono text-label-sm">3·3.2</span></div>
+            <span class="px-1 py-0.5 rounded bg-secondary-container text-on-secondary-container font-mono text-label-sm truncate">3.2 HITL</span>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">29</span><span class="px-1 rounded bg-secondary-container text-on-secondary-container font-mono text-label-sm">3·3.2</span></div>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">30</span><span class="px-1 rounded bg-secondary-container text-on-secondary-container font-mono text-label-sm">3·End</span></div>
+            <span class="px-1 py-0.5 rounded bg-primary/10 text-primary font-mono text-label-sm truncate">3 Gate</span>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface">31</span><span class="px-1 rounded bg-surface-container text-on-surface-variant font-mono text-label-sm">4·4.1</span></div>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface-container-low border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface-variant">1</span><span class="px-1 rounded bg-surface-container text-on-surface-variant font-mono text-label-sm">4·4.1</span></div>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface-container-low border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface-variant">2</span><span class="px-1 rounded bg-surface-container text-on-surface-variant font-mono text-label-sm">4·4.1</span></div>
+          </div>
+          <div class="min-h-20 rounded-md bg-surface-container-low border border-outline-variant p-1.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-on-surface-variant">3</span><span class="px-1 rounded bg-surface-container text-on-surface-variant font-mono text-label-sm">4·4.2</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right 3 Columns: High-Density Selected Day Agenda & Integrated Daily To-Do List -->
+      <aside class="lg:col-span-3 rounded-xl bg-surface/86 backdrop-blur-xl p-3 border border-outline-variant shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_rgba(20,21,24,0.05)] flex flex-col gap-2.5">
+        <div class="flex items-center justify-between pb-1.5 border-b border-outline-variant">
+          <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Dec 17 Agenda</h2>
+          <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-mono text-label-sm" data-design-text-token="label-sm">Today</span>
+        </div>
+
+        <!-- Integrated Daily To-Do List -->
+        <section aria-label="Daily To-Do List" class="rounded-lg bg-surface-container-low p-2.5 border border-outline-variant flex flex-col gap-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="font-mono text-label-sm text-on-surface uppercase" data-design-text-token="label-sm">Daily To-Do</span>
+            <span id="todo-count-badge" class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">2/4 done</span>
+          </div>
+
+          <div class="flex flex-col gap-1 pb-0.5">
+            <div class="flex items-center justify-between font-mono text-label-sm text-on-surface-variant tabular-nums">
+              <span data-design-text-token="label-sm">Daily Productivity</span>
+              <span id="productivity-ratio-text" class="text-on-surface" data-design-text-token="label-sm">50% (2/4)</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+              <div id="productivity-bar" class="h-full w-1/2 rounded-full bg-primary"></div>
+            </div>
+          </div>
+
+          <div id="daily-todo-list" class="keep-scroll flex flex-col gap-1 max-h-[250px] overflow-y-auto pr-1">
+            <!-- Not Done / In Progress Items (Top, in sequence) -->
+            <div class="todo-item group flex items-start gap-2 p-1.5 rounded-md bg-surface border border-tertiary/35 shadow-[0_2px_8px_rgba(122,90,248,0.08)] transition-colors" data-status="in-progress">
+              <button type="button" onclick="toggleTodo(this.closest(&#39;.todo-item&#39;))" aria-label="Mark Run 12 chaos integration tests as done" class="todo-check circle-check mt-0.5 shrink-0">
+                <span class="circle-check-icon material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;" aria-hidden="true">check</span>
+              </button>
+              <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                <span class="todo-text font-body text-body-md text-on-surface" data-design-text-token="body-md">Run 12 chaos integration tests</span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-label-sm text-on-error-container tabular-nums" data-design-text-token="label-sm">3.1 · Due 6:00 PM</span>
+                  <button type="button" onclick="toggleInProgress(this.closest(&#39;.todo-item&#39;))" class="todo-progress-btn inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-mono text-label-sm transition-colors" data-design-text-token="label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-tertiary" aria-hidden="true"></span>
+                    <span class="todo-progress-label">In Progress</span>
+                  </button>
+                </div>
+              </div>
+              <div class="flex flex-col gap-0.5 shrink-0">
+                <button type="button" onclick="moveTodo(this.closest(&#39;.todo-item&#39;), -1)" aria-label="Move task up" class="w-5 h-4 rounded bg-surface-container-low hover:bg-surface-container border border-outline-variant text-on-surface inline-flex items-center justify-center transition-colors">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">keyboard_arrow_up</span>
+                </button>
+                <button type="button" onclick="moveTodo(this.closest(&#39;.todo-item&#39;), 1)" aria-label="Move task down" class="w-5 h-4 rounded bg-surface-container-low hover:bg-surface-container border border-outline-variant text-on-surface inline-flex items-center justify-center transition-colors">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">keyboard_arrow_down</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="todo-item group flex items-start gap-2 p-1.5 rounded-md bg-surface border border-outline-variant hover:bg-surface-container/40 transition-colors" data-status="todo">
+              <button type="button" onclick="toggleTodo(this.closest(&#39;.todo-item&#39;))" aria-label="Mark Draft 32k compaction summary spec as done" class="todo-check circle-check mt-0.5 shrink-0">
+                <span class="circle-check-icon material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;" aria-hidden="true">check</span>
+              </button>
+              <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                <span class="todo-text font-body text-body-md text-on-surface" data-design-text-token="body-md">Draft 32k compaction summary spec</span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">3.1 · 25m</span>
+                  <button type="button" onclick="toggleInProgress(this.closest(&#39;.todo-item&#39;))" class="todo-progress-btn inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface border border-outline-variant font-mono text-label-sm transition-colors" data-design-text-token="label-sm">
+                    <span class="todo-progress-label">Start</span>
+                  </button>
+                </div>
+              </div>
+              <div class="flex flex-col gap-0.5 shrink-0">
+                <button type="button" onclick="moveTodo(this.closest(&#39;.todo-item&#39;), -1)" aria-label="Move task up" class="w-5 h-4 rounded bg-surface-container-low hover:bg-surface-container border border-outline-variant text-on-surface inline-flex items-center justify-center transition-colors">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">keyboard_arrow_up</span>
+                </button>
+                <button type="button" onclick="moveTodo(this.closest(&#39;.todo-item&#39;), 1)" aria-label="Move task down" class="w-5 h-4 rounded bg-surface-container-low hover:bg-surface-container border border-outline-variant text-on-surface inline-flex items-center justify-center transition-colors">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">keyboard_arrow_down</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Divider Line Between Not Done and Done (Collapsible like Google Keep) -->
+            <button type="button" id="todo-done-divider" onclick="toggleDoneCollapse()" aria-expanded="true" class="w-full flex items-center gap-2 py-1 text-left group" aria-label="Toggle completed tasks">
+              <span class="flex-1 h-px bg-outline-variant"></span>
+              <span class="inline-flex items-center gap-0.5 font-mono text-label-sm text-on-surface-variant group-hover:text-on-surface uppercase transition-colors" data-design-text-token="label-sm">
+                <span id="todo-done-chevron" class="material-symbols-outlined text-[14px] transition-transform" aria-hidden="true">expand_more</span>
+                <span id="todo-done-divider-label">Done · 2</span>
+              </span>
+              <span class="flex-1 h-px bg-outline-variant"></span>
+            </button>
+
+            <!-- Done Items (Bottom, in sequence) -->
+            <div class="todo-item group flex items-start gap-2 p-1.5 rounded-md bg-surface/75 border border-outline-variant transition-colors" data-status="done">
+              <button type="button" onclick="toggleTodo(this.closest(&#39;.todo-item&#39;))" aria-label="Mark Wire Pydantic tool-call validator as not done" class="todo-check circle-check is-checked mt-0.5 shrink-0">
+                <span class="circle-check-icon material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;" aria-hidden="true">check</span>
+              </button>
+              <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                <span class="todo-text font-body text-body-md text-on-surface-variant line-through" data-design-text-token="body-md">Wire Pydantic tool-call validator</span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">3.1 · 30m</span>
+                  <button type="button" onclick="toggleInProgress(this.closest(&#39;.todo-item&#39;))" hidden class="todo-progress-btn inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-mono text-label-sm transition-colors" data-design-text-token="label-sm">
+                    <span class="todo-progress-label">Start</span>
+                  </button>
+                </div>
+              </div>
+              <div class="flex flex-col gap-0.5 shrink-0">
+                <button type="button" onclick="moveTodo(this.closest(&#39;.todo-item&#39;), -1)" aria-label="Move completed task up" class="w-5 h-4 rounded bg-surface-container-low hover:bg-surface-container border border-outline-variant text-on-surface inline-flex items-center justify-center transition-colors">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">keyboard_arrow_up</span>
+                </button>
+                <button type="button" onclick="moveTodo(this.closest(&#39;.todo-item&#39;), 1)" aria-label="Move completed task down" class="w-5 h-4 rounded bg-surface-container-low hover:bg-surface-container border border-outline-variant text-on-surface inline-flex items-center justify-center transition-colors">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">keyboard_arrow_down</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="todo-item group flex items-start gap-2 p-1.5 rounded-md bg-surface/75 border border-outline-variant transition-colors" data-status="done">
+              <button type="button" onclick="toggleTodo(this.closest(&#39;.todo-item&#39;))" aria-label="Mark Benchmark jitter under 429 bursts as not done" class="todo-check circle-check is-checked mt-0.5 shrink-0">
+                <span class="circle-check-icon material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;" aria-hidden="true">check</span>
+              </button>
+              <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                <span class="todo-text font-body text-body-md text-on-surface-variant line-through" data-design-text-token="body-md">Benchmark jitter under 429 bursts</span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">3.1 · 45m</span>
+                  <button type="button" onclick="toggleInProgress(this.closest(&#39;.todo-item&#39;))" hidden class="todo-progress-btn inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-mono text-label-sm transition-colors" data-design-text-token="label-sm">
+                    <span class="todo-progress-label">Start</span>
+                  </button>
+                </div>
+              </div>
+              <div class="flex flex-col gap-0.5 shrink-0">
+                <button type="button" onclick="moveTodo(this.closest(&#39;.todo-item&#39;), -1)" aria-label="Move completed task up" class="w-5 h-4 rounded bg-surface-container-low hover:bg-surface-container border border-outline-variant text-on-surface inline-flex items-center justify-center transition-colors">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">keyboard_arrow_up</span>
+                </button>
+                <button type="button" onclick="moveTodo(this.closest(&#39;.todo-item&#39;), 1)" aria-label="Move completed task down" class="w-5 h-4 rounded bg-surface-container-low hover:bg-surface-container border border-outline-variant text-on-surface inline-flex items-center justify-center transition-colors">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">keyboard_arrow_down</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1 pt-1">
+            <input id="new-todo-input" type="text" placeholder="Add daily task..." class="flex-1 min-w-0 rounded-full bg-surface border border-outline-variant px-2.5 py-1 font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+            <button type="button" onclick="addTodo()" aria-label="Add daily task" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high shrink-0 transition-colors">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </section>
+
+        <article class="rounded-lg bg-surface-container-low p-2.5 border border-outline-variant flex flex-col gap-0.5">
+          <span class="font-mono text-label-sm text-on-secondary-container" data-design-text-token="label-sm">ACTIVE CHAPTER</span>
+          <h3 class="font-title text-label-lg text-on-surface text-balance" data-design-text-token="label-lg">3.1: Raw Agent Loop</h3>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Span: Dec 14 → Dec 22 · 2/4 criteria</p>
+        </article>
+
+        <article class="rounded-lg bg-error-container/45 p-2.5 border border-error/30 flex flex-col gap-0.5">
+          <span class="font-mono text-label-sm text-on-error-container" data-design-text-token="label-sm">REMINDER · 6:00 PM</span>
+          <h3 class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">3.1 ReAct Loop</h3>
+          <p class="font-body text-body-md text-on-surface-variant text-balance" data-design-text-token="body-md">Complete exponential backoff chaos tests.</p>
+        </article>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    function toggleTopHeader() {
+      var content = document.getElementById('header-expanded-content');
+      var shell = document.getElementById('header-shell');
+      var btn = document.getElementById('header-collapse-btn');
+      var isHidden = content.hasAttribute('hidden');
+      if (isHidden) {
+        content.removeAttribute('hidden');
+        shell.classList.remove('w-fit', 'rounded-full', 'p-1');
+        shell.classList.add('w-full', 'rounded-xl', 'px-3.5', 'py-2');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        content.setAttribute('hidden', '');
+        shell.classList.remove('w-full', 'rounded-xl', 'px-3.5', 'py-2');
+        shell.classList.add('w-fit', 'rounded-full', 'p-1');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function toggleThemeMenu() {
+      var pop = document.getElementById('theme-popover');
+      if (!pop) return;
+      if (pop.hasAttribute('hidden')) pop.removeAttribute('hidden');
+      else pop.setAttribute('hidden', '');
+    }
+
+    function setSchema(name, btn) {
+      var layer = document.getElementById('schema-gradient-layer');
+      layer.classList.remove('bg-schema-solar', 'bg-schema-rose', 'bg-schema-mint', 'bg-schema-mist');
+      layer.classList.add('bg-schema-' + name);
+      document.querySelectorAll('.schema-btn').forEach(function (el) {
+        el.classList.remove('bg-primary', 'text-on-primary');
+        el.classList.add('text-on-surface-variant');
+      });
+      btn.classList.remove('text-on-surface-variant');
+      btn.classList.add('bg-primary', 'text-on-primary');
+    }
+
+    function syncTodoDividerAndCounts() {
+      var list = document.getElementById('daily-todo-list');
+      var divider = document.getElementById('todo-done-divider');
+      var dividerLabel = document.getElementById('todo-done-divider-label');
+      var items = Array.prototype.slice.call(list.querySelectorAll('.todo-item'));
+      var doneCount = 0;
+      var inProgressCount = 0;
+
+      items.forEach(function (el) {
+        var status = el.getAttribute('data-status');
+        if (status === 'done') doneCount++;
+        else if (status === 'in-progress') inProgressCount++;
+      });
+
+      if (divider) {
+        if (doneCount > 0) {
+          divider.removeAttribute('hidden');
+          if (dividerLabel) dividerLabel.textContent = 'Done · ' + doneCount;
+        } else {
+          divider.setAttribute('hidden', '');
+        }
+      }
+
+      var total = items.length;
+      var pct = total ? Math.round((doneCount / total) * 100) : 0;
+      var badge = document.getElementById('todo-count-badge');
+      if (badge) {
+        badge.textContent = doneCount + '/' + total + ' done' + (inProgressCount ? ' · ' + inProgressCount + ' active' : '');
+      }
+      var headerPill = document.getElementById('header-productivity-pill');
+      if (headerPill) headerPill.textContent = 'Productivity: ' + doneCount + '/' + total + ' (' + pct + '%)';
+      var ratioText = document.getElementById('productivity-ratio-text');
+      if (ratioText) ratioText.textContent = pct + '% (' + doneCount + '/' + total + ')';
+      var bar = document.getElementById('productivity-bar');
+      if (bar) bar.style.width = pct + '%';
+      var headerTodoPill = document.getElementById('header-todo-pill');
+      if (headerTodoPill) headerTodoPill.style.setProperty('--todo-pct', pct + '%');
+    }
+
+    function applyInProgressVisual(item, isInProgress) {
+      var btn = item.querySelector('.todo-progress-btn');
+      var label = item.querySelector('.todo-progress-label');
+      if (!btn || !label) return;
+
+      if (isInProgress) {
+        item.classList.remove('border-outline-variant', 'hover:bg-surface-container/40');
+        item.classList.add('border-tertiary/35', 'shadow-[0_2px_8px_rgba(122,90,248,0.08)]');
+        btn.classList.remove('bg-surface-container', 'text-on-surface-variant', 'hover:text-on-surface', 'border', 'border-outline-variant');
+        btn.classList.add('bg-tertiary-container', 'text-on-tertiary-container');
+        if (!btn.querySelector('.bg-tertiary')) {
+          var dot = document.createElement('span');
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-tertiary';
+          dot.setAttribute('aria-hidden', 'true');
+          btn.insertBefore(dot, label);
+        }
+        label.textContent = 'In Progress';
+      } else {
+        item.classList.remove('border-tertiary/35', 'shadow-[0_2px_8px_rgba(122,90,248,0.08)]');
+        item.classList.add('border-outline-variant', 'hover:bg-surface-container/40');
+        btn.classList.remove('bg-tertiary-container', 'text-on-tertiary-container');
+        btn.classList.add('bg-surface-container', 'text-on-surface-variant', 'hover:text-on-surface', 'border', 'border-outline-variant');
+        var existingDot = btn.querySelector('.bg-tertiary');
+        if (existingDot) existingDot.remove();
+        label.textContent = 'Start';
+      }
+    }
+
+    function toggleInProgress(item) {
+      if (!item || item.getAttribute('data-status') === 'done') return;
+      var next = item.getAttribute('data-status') === 'in-progress' ? 'todo' : 'in-progress';
+      item.setAttribute('data-status', next);
+      applyInProgressVisual(item, next === 'in-progress');
+      syncTodoDividerAndCounts();
+    }
+
+    function toggleTodo(item) {
+      if (!item) return;
+      var list = document.getElementById('daily-todo-list');
+      var divider = document.getElementById('todo-done-divider');
+      var check = item.querySelector('.todo-check');
+      var text = item.querySelector('.todo-text');
+      var progressBtn = item.querySelector('.todo-progress-btn');
+      var isDone = item.getAttribute('data-status') === 'done';
+
+      if (!isDone) {
+        item.setAttribute('data-status', 'done');
+        if (check) check.classList.add('is-checked');
+        if (text) {
+          text.classList.add('line-through', 'text-on-surface-variant');
+          text.classList.remove('text-on-surface');
+        }
+        applyInProgressVisual(item, false);
+        item.classList.remove('bg-surface', 'hover:bg-surface-container/40');
+        item.classList.add('bg-surface/75');
+        if (progressBtn) progressBtn.setAttribute('hidden', '');
+        list.appendChild(item);
+      } else {
+        item.setAttribute('data-status', 'todo');
+        if (check) check.classList.remove('is-checked');
+        if (text) {
+          text.classList.remove('line-through', 'text-on-surface-variant');
+          text.classList.add('text-on-surface');
+        }
+        item.classList.remove('bg-surface/75');
+        item.classList.add('bg-surface', 'hover:bg-surface-container/40');
+        if (progressBtn) progressBtn.removeAttribute('hidden');
+        if (divider) list.insertBefore(item, divider);
+        else list.appendChild(item);
+      }
+      syncTodoDividerAndCounts();
+    }
+
+    function moveTodo(item, dir) {
+      if (!item) return;
+      var list = document.getElementById('daily-todo-list');
+      var isDone = item.getAttribute('data-status') === 'done';
+      var group = Array.prototype.slice.call(list.querySelectorAll('.todo-item')).filter(function (el) {
+        return (el.getAttribute('data-status') === 'done') === isDone;
+      });
+      var idx = group.indexOf(item);
+      var targetIdx = idx + dir;
+      if (targetIdx < 0 || targetIdx >= group.length) return;
+
+      var swapWith = group[targetIdx];
+      if (dir < 0) {
+        list.insertBefore(item, swapWith);
+      } else {
+        list.insertBefore(item, swapWith.nextSibling);
+      }
+    }
+
+    function addTodo() {
+      var input = document.getElementById('new-todo-input');
+      var val = input.value.trim();
+      if (!val) return;
+      var list = document.getElementById('daily-todo-list');
+      var divider = document.getElementById('todo-done-divider');
+      var item = document.createElement('div');
+      item.className = 'todo-item group flex items-start gap-2 p-1.5 rounded-md bg-surface border border-outline-variant hover:bg-surface-container/40 transition-colors';
+      item.setAttribute('data-status', 'todo');
+      item.innerHTML =
+        '<button type="button" onclick="toggleTodo(this.closest(\'.todo-item\'))" aria-label="Mark task as done" class="todo-check circle-check mt-0.5 shrink-0"><span class="circle-check-icon material-symbols-outlined" style="font-variation-settings: \'FILL\' 1, \'wght\' 600;" aria-hidden="true">check</span></button>' +
+        '<div class="flex-1 min-w-0 flex flex-col gap-0.5">' +
+          '<span class="todo-text font-body text-body-md text-on-surface" data-design-text-token="body-md"></span>' +
+          '<div class="flex flex-wrap items-center gap-1.5">' +
+            '<span class="font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Dec 17 · New</span>' +
+            '<button type="button" onclick="toggleInProgress(this.closest(\'.todo-item\'))" class="todo-progress-btn inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface border border-outline-variant font-mono text-label-sm transition-colors" data-design-text-token="label-sm"><span class="todo-progress-label">Start</span></button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="flex flex-col gap-0.5 shrink-0">' +
+          '<button type="button" onclick="moveTodo(this.closest(\'.todo-item\'), -1)" aria-label="Move task up" class="w-5 h-4 rounded bg-surface-container-low hover:bg-surface-container border border-outline-variant text-on-surface inline-flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[13px]" aria-hidden="true">keyboard_arrow_up</span></button>' +
+          '<button type="button" onclick="moveTodo(this.closest(\'.todo-item\'), 1)" aria-label="Move task down" class="w-5 h-4 rounded bg-surface-container-low hover:bg-surface-container border border-outline-variant text-on-surface inline-flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[13px]" aria-hidden="true">keyboard_arrow_down</span></button>' +
+        '</div>';
+      item.querySelector('.todo-text').textContent = val;
+      if (divider) list.insertBefore(item, divider);
+      else list.appendChild(item);
+      input.value = '';
+      syncTodoDividerAndCounts();
+      item.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+
+    var doneCollapsed = false;
+
+    function toggleDoneCollapse() {
+      doneCollapsed = !doneCollapsed;
+      var divider = document.getElementById('todo-done-divider');
+      var chevron = document.getElementById('todo-done-chevron');
+      var list = document.getElementById('daily-todo-list');
+      if (divider) divider.setAttribute('aria-expanded', String(!doneCollapsed));
+      if (chevron) chevron.style.transform = doneCollapsed ? 'rotate(-90deg)' : 'rotate(0deg)';
+      if (list) {
+        list.querySelectorAll('.todo-item[data-status="done"]').forEach(function (el) {
+          if (doneCollapsed) el.setAttribute('hidden', '');
+          else el.removeAttribute('hidden');
+        });
+      }
+    }
+
+    syncTodoDividerAndCounts();
+  </script>
+
+
+</body></html>

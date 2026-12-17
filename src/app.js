@@ -18,7 +18,19 @@ function render() {
         <ul>${it.details.map((d) => `<li>${md(d)}</li>`).join("")}</ul></details>`;
     }).join("") + "</section>";
   }).join("");
-  $("#stats").textContent = `${got}/${total} done (${total ? Math.round(100 * got / total) : 0}%)`;
+  $("#progress").textContent = `${got}/${total} done (${total ? Math.round(100 * got / total) : 0}%)`;
+  landing();
+}
+
+function landing() {
+  const all = data.flatMap((p) => p.items), prim = all.filter((i) => i.tag === "Primary").length;
+  const stat = (n, l) => `<div class="card"><div class="stat">${n}</div>${l}</div>`;
+  $("#stats").innerHTML = stat(data.length, "phases") + stat(all.length, "modules") + stat(prim, "primary") + stat(done.size, "completed");
+  $("#phaseGrid").innerHTML = data.map((p) => {
+    const ids = p.items.map((i) => `${i.module}|${i.title}`), n = ids.filter((i) => done.has(i)).length;
+    return `<div class="card"><span class="meta">Phase ${p.id}</span><h3>${md(p.title)}</h3>
+      <span class="meta">${n}/${ids.length} modules</span><div class="bar"><i style="width:${100 * n / ids.length}%"></i></div></div>`;
+  }).join("");
 }
 
 document.addEventListener("change", (e) => {

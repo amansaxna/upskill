@@ -1,0 +1,15 @@
+/* Design tokens. Source: docs/DESIGN.md. Only file allowed to hold raw colors. */
+:root {
+  --primary:#141518; --on-primary:#fff; --primary-container:#2a2c32;
+  --secondary:#f47a92; --secondary-container:#fde8ed; --on-secondary-container:#7a1e34;
+  --tertiary:#7a5af8; --tertiary-container:#ede6fe; --on-tertiary-container:#3b228a;
+  --accent:#ffd859; --on-accent:#141518;
+  --error:#e5484d; --error-container:#ffe5e5;
+  --background:#f4f4f6; --surface:#fff; --surface-low:#f8f8fa; --surface-container:#f1f2f5;
+  --surface-high:#e7e9ee; --on-surface:#141518; --on-surface-variant:#5c606b;
+  --outline:#737782; --outline-variant:#e2e4ea;
+  --font-head:"Plus Jakarta Sans",system-ui,sans-serif; --font-body:Inter,system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --s-xs:4px; --s-sm:8px; --s-md:16px; --s-lg:24px; --s-xl:32px; --s-section:48px;
+  --r-sm:6px; --r:12px; --r-md:16px; --r-lg:22px; --r-xl:28px; --r-full:9999px;
+}

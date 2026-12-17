@@ -1,0 +1,764 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curriculum Phases — Curriculum OS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2f9826eb9cad0aae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#141518',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2A2C32',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#F47A92',
+        'on-secondary': '#373737',
+        'secondary-container': '#FDE8ED',
+        'on-secondary-container': '#7A1E34',
+        'tertiary': '#7A5AF8',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#EDE6FE',
+        'on-tertiary-container': '#3B228A',
+        'accent': '#FFD859',
+        'on-accent': '#141518',
+        'error': '#E5484D',
+        'on-error': '#181818',
+        'error-container': '#FFE5E5',
+        'on-error-container': '#8C1D22',
+        'background': '#F4F4F6',
+        'on-background': '#141518',
+        'surface': '#FFFFFF',
+        'surface-dim': '#EAECEF',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F8FA',
+        'surface-container': '#F1F2F5',
+        'surface-container-high': '#E7E9EE',
+        'surface-container-highest': '#DCDFE6',
+        'on-surface': '#141518',
+        'on-surface-variant': '#5C606B',
+        'outline': '#737782',
+        'outline-variant': '#E2E4EA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '22px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-md': ['19px', { lineHeight: '25px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '-0.05px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+
+    @keyframes meshDrift {
+      0% { transform: translate3d(0px, 0px, 0) scale(1); }
+      50% { transform: translate3d(18px, -14px, 0) scale(1.04); }
+      100% { transform: translate3d(-14px, 10px, 0) scale(1.01); }
+    }
+    @keyframes causticSweep {
+      0% { transform: translate3d(-3%, -2%, 0) rotate(0deg); opacity: 0.4; }
+      50% { transform: translate3d(3%, 2%, 0) rotate(2deg); opacity: 0.68; }
+      100% { transform: translate3d(-2%, 3%, 0) rotate(-1.5deg); opacity: 0.45; }
+    }
+    .motion-mesh-drift { animation: meshDrift 18s ease-in-out infinite alternate; will-change: transform; }
+    .motion-caustic-sweep { animation: causticSweep 24s ease-in-out infinite alternate; will-change: transform, opacity; }
+
+    .bg-schema-solar {
+      background:
+        radial-gradient(ellipse 70% 65% at 18% 18%, rgba(233, 220, 250, 0.72) 0%, rgba(233, 220, 250, 0.44) 28%, rgba(233, 220, 250, 0.16) 54%, rgba(233, 220, 250, 0) 78%),
+        radial-gradient(ellipse 72% 68% at 82% 76%, rgba(255, 216, 89, 0.46) 0%, rgba(255, 216, 89, 0.26) 30%, rgba(255, 225, 130, 0.1) 56%, rgba(255, 216, 89, 0) 80%),
+        radial-gradient(ellipse 85% 75% at 50% 48%, rgba(255, 255, 255, 0.78) 0%, rgba(250, 249, 252, 0.42) 45%, rgba(244, 244, 246, 0) 82%),
+        #F4F4F6;
+    }
+    .bg-schema-rose {
+      background:
+        radial-gradient(ellipse 72% 66% at 76% 24%, rgba(244, 122, 146, 0.36) 0%, rgba(244, 145, 165, 0.2) 30%, rgba(250, 212, 220, 0.08) 58%, rgba(246, 243, 245, 0) 82%),
+        radial-gradient(ellipse 70% 68% at 22% 78%, rgba(250, 212, 220, 0.62) 0%, rgba(250, 222, 228, 0.34) 32%, rgba(246, 243, 245, 0) 76%),
+        radial-gradient(ellipse 80% 70% at 50% 48%, rgba(255, 255, 255, 0.74) 0%, rgba(250, 247, 248, 0.35) 48%, rgba(246, 243, 245, 0) 82%),
+        #F6F3F5;
+    }
+    .bg-schema-mint {
+      background:
+        radial-gradient(ellipse 72% 66% at 24% 22%, rgba(167, 243, 208, 0.56) 0%, rgba(188, 246, 219, 0.32) 30%, rgba(209, 250, 229, 0.12) 56%, rgba(243, 248, 246, 0) 80%),
+        radial-gradient(ellipse 70% 68% at 80% 78%, rgba(209, 250, 229, 0.66) 0%, rgba(224, 252, 238, 0.34) 34%, rgba(243, 248, 246, 0) 78%),
+        radial-gradient(ellipse 82% 72% at 50% 48%, rgba(255, 255, 255, 0.76) 0%, rgba(246, 250, 248, 0.36) 46%, rgba(243, 248, 246, 0) 82%),
+        #F3F8F6;
+    }
+    .bg-caustic-sheen {
+      background:
+        radial-gradient(ellipse 68% 58% at 26% 30%, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.34) 32%, rgba(255, 255, 255, 0.1) 58%, rgba(255, 255, 255, 0) 80%),
+        radial-gradient(ellipse 65% 56% at 72% 74%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.24) 34%, rgba(255, 255, 255, 0.06) 60%, rgba(255, 255, 255, 0) 82%);
+    }
+    .mesh-card-solar {
+      background:
+        radial-gradient(ellipse 80% 75% at 78% 58%, rgba(255, 214, 70, 0.52) 0%, rgba(255, 224, 118, 0.32) 32%, rgba(248, 226, 210, 0.16) 60%, rgba(236, 226, 252, 0) 85%),
+        radial-gradient(ellipse 85% 80% at 20% 25%, rgba(236, 226, 252, 0.74) 0%, rgba(244, 238, 254, 0.45) 42%, rgba(255, 255, 255, 0.88) 100%);
+    }
+    .mesh-card-rose {
+      background:
+        radial-gradient(ellipse 80% 75% at 60% 50%, rgba(244, 122, 146, 0.38) 0%, rgba(248, 174, 190, 0.24) 36%, rgba(250, 212, 220, 0.12) 64%, rgba(253, 242, 245, 0) 86%),
+        radial-gradient(ellipse 85% 80% at 22% 28%, rgba(253, 232, 237, 0.78) 0%, rgba(253, 242, 245, 0.48) 44%, rgba(255, 255, 255, 0.9) 100%);
+    }
+    .todo-progress-gradient {
+      background:
+        radial-gradient(ellipse 75% 120% at calc(var(--todo-pct, 35%) * 0.65) 50%, rgba(255, 216, 89, 0.86) 0%, rgba(255, 229, 128, 0.52) 38%, rgba(255, 255, 255, 0.18) 72%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(ellipse 75% 120% at 88% 50%, rgba(167, 243, 208, 0.88) 0%, rgba(209, 250, 229, 0.54) 42%, rgba(255, 255, 255, 0.9) 85%, #FFFFFF 100%);
+    }
+
+    .phase-ring-glow-done {
+      filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.55));
+    }
+    .phase-ring-glow-active {
+      filter: drop-shadow(0 0 6px rgba(122, 90, 248, 0.45));
+    }
+
+    .circle-check {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: rgba(241, 242, 245, 0.92);
+      border: 1.5px solid #D5D8E0;
+      color: #FFFFFF;
+      box-shadow: inset 0 1px 2px rgba(20, 21, 24, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+      transition: background 200ms cubic-bezier(0.2, 0, 0, 1), border-color 200ms ease, box-shadow 200ms ease, transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .circle-check-icon {
+      font-size: 12px !important;
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 160ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .circle-check.is-checked {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.95), rgba(52, 211, 153, 0.96));
+      border-color: rgba(16, 185, 129, 0.72);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 10px rgba(16, 185, 129, 0.45);
+    }
+    .circle-check.is-checked .circle-check-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .group:active .circle-check {
+      transform: scale(0.9);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .motion-mesh-drift, .motion-caustic-sweep { animation: none; }
+      .circle-check, .circle-check-icon { transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-screen w-full overflow-x-hidden flex flex-col">
+    <!-- Animated Luminous Tinted-Glass Backdrop -->
+    <div id="schema-gradient-layer" class="fixed inset-0 z-0 pointer-events-none bg-schema-solar motion-mesh-drift"></div>
+    <div class="fixed inset-0 z-0 pointer-events-none bg-caustic-sheen motion-caustic-sweep"></div>
+
+    <!-- Collapsible Compact Top Navigation Bar -->
+    <header class="relative z-20 w-full px-3 pt-2.5 pb-1.5">
+      <div id="header-shell" class="w-full rounded-xl bg-surface/85 backdrop-blur-xl px-3.5 py-2 border border-outline-variant shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_24px_rgba(20,21,24,0.06)] flex flex-wrap items-center gap-2.5">
+        <button id="header-collapse-btn" type="button" onclick="toggleTopHeader()" aria-expanded="true" aria-controls="header-expanded-content" title="Toggle Curriculum OS Header" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary shadow-[0_2px_10px_rgba(20,21,24,0.18)] hover:scale-105 transition-transform shrink-0">
+          <span class="material-symbols-outlined text-[17px]" aria-hidden="true">deployed_code</span>
+        </button>
+
+        <div id="header-expanded-content" class="flex-1 min-w-0 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="../curriculum-workspace/CurriculumWorkspace.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-sm transition-colors">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-sm">Workspace</span>
+            </a>
+            <h1 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Curriculum Phases</h1>
+            <span class="hidden md:inline-flex px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">
+              Phases 0–6 · 15/44 Modules · 34% Overall
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <!-- Secondary Settings (Solar, Rose, Mint) Behind Expand Icon with Tooltip -->
+            <div class="relative inline-flex items-center">
+              <button type="button" onclick="toggleThemeMenu()" aria-expanded="false" aria-controls="theme-popover" aria-label="Expand theme settings" class="peer inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">tune</span>
+              </button>
+              <span role="tooltip" class="pointer-events-none opacity-0 peer-hover:opacity-100 peer-focus-visible:opacity-100 transition-opacity absolute top-full right-0 mt-1.5 px-2 py-0.5 rounded-md bg-primary text-on-primary font-mono text-label-sm whitespace-nowrap z-30 shadow-md">
+                Themes: Solar · Rose · Mint
+              </span>
+              <div id="theme-popover" hidden class="absolute top-full right-0 mt-2 p-1.5 rounded-xl bg-surface/95 backdrop-blur-xl border border-outline-variant shadow-[0_12px_32px_rgba(20,21,24,0.12)] flex items-center gap-1 z-40">
+                <button type="button" onclick="setSchema(&#39;solar&#39;, this)" class="schema-btn px-2.5 py-1 rounded-full bg-primary text-on-primary font-mono text-label-sm transition-colors" data-design-text-token="label-sm">Solar</button>
+                <button type="button" onclick="setSchema(&#39;rose&#39;, this)" class="schema-btn px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-label-sm transition-colors" data-design-text-token="label-sm">Rose</button>
+                <button type="button" onclick="setSchema(&#39;mint&#39;, this)" class="schema-btn px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-label-sm transition-colors" data-design-text-token="label-sm">Mint</button>
+              </div>
+            </div>
+
+            <a href="../full-calendar/FullCalendar.html" class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-sm transition-colors">
+              <span data-design-text-token="label-sm">Calendar</span>
+            </a>
+            <a href="../full-calendar/FullCalendar.html#daily-todo-list" aria-label="Daily To-Do progress" style="--todo-pct: 35%;" class="group inline-flex items-center gap-1.5 px-3 py-1 rounded-full todo-progress-gradient backdrop-blur-md border border-outline-variant text-on-surface hover:brightness-[0.98] transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_2px_8px_rgba(20,21,24,0.06)]">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">checklist</span>
+              <span class="font-label text-label-sm group-hover:hidden" data-design-text-token="label-sm">Daily To-Do</span>
+              <span class="font-label text-label-sm hidden group-hover:inline" data-design-text-token="label-sm">Crushing It!</span>
+            </a>
+            <a href="../reminders-drawer/RemindersDrawer.html" aria-label="Open Reminders Drawer (3 active)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-container transition-colors shadow-[0_2px_8px_rgba(20,21,24,0.06)]">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">notifications</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Reminders</span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-error text-on-error font-mono tabular-nums text-label-sm">
+                <span data-design-text-token="label-sm">3</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main High-Density Phases Content -->
+    <main class="relative z-10 flex-1 w-full px-3 pb-3 pt-1 flex flex-col gap-3">
+      <!-- 1. Interactive Phase Number Pill Selector (Click 0–6 to inspect phase) -->
+      <section aria-label="Select Phase Number" class="rounded-xl bg-surface/86 backdrop-blur-xl p-2.5 border border-outline-variant shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_24px_rgba(20,21,24,0.05)]">
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+          <!-- Phase 0: Completed (100%) -->
+          <button type="button" onclick="selectPhase(0, this)" class="phase-pill text-left rounded-lg bg-surface-container-low/90 hover:bg-surface-container border border-emerald-500/35 p-2 flex flex-col gap-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] transition-all">
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="relative w-8 h-8 shrink-0 flex items-center justify-center phase-ring-glow-done">
+                <svg class="w-8 h-8 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" class="text-emerald-500/20"></circle>
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="0" class="text-emerald-500"></circle>
+                </svg>
+                <span class="absolute inline-flex items-center justify-center w-5 h-5 rounded-full bg-emerald-500 text-white shadow-[0_2px_6px_rgba(16,185,129,0.4)]">
+                  <span class="material-symbols-outlined text-[13px]" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;" aria-hidden="true">check</span>
+                </span>
+              </div>
+              <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">4/4</span>
+            </div>
+            <span class="font-body text-body-md text-on-surface truncate" data-design-text-token="body-md">0 · Fundamentals</span>
+          </button>
+
+          <!-- Phase 1: Completed (100%) -->
+          <button type="button" onclick="selectPhase(1, this)" class="phase-pill text-left rounded-lg bg-surface-container-low/90 hover:bg-surface-container border border-emerald-500/35 p-2 flex flex-col gap-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] transition-all">
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="relative w-8 h-8 shrink-0 flex items-center justify-center phase-ring-glow-done">
+                <svg class="w-8 h-8 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" class="text-emerald-500/20"></circle>
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="0" class="text-emerald-500"></circle>
+                </svg>
+                <span class="absolute inline-flex items-center justify-center w-5 h-5 rounded-full bg-emerald-500 text-white shadow-[0_2px_6px_rgba(16,185,129,0.4)]">
+                  <span class="material-symbols-outlined text-[13px]" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;" aria-hidden="true">check</span>
+                </span>
+              </div>
+              <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">6/6</span>
+            </div>
+            <span class="font-body text-body-md text-on-surface truncate" data-design-text-token="body-md">1 · Applied ML</span>
+          </button>
+
+          <!-- Phase 2: In Progress (67%) -->
+          <button type="button" onclick="selectPhase(2, this)" class="phase-pill text-left rounded-lg bg-surface-container-low/90 hover:bg-surface-container border border-outline-variant p-2 flex flex-col gap-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] transition-all">
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="relative w-8 h-8 shrink-0 flex items-center justify-center phase-ring-glow-active">
+                <svg class="w-8 h-8 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" class="text-surface-container-high"></circle>
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="29" class="text-secondary"></circle>
+                </svg>
+                <span class="absolute font-mono text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">2</span>
+              </div>
+              <span class="font-mono text-label-sm text-on-secondary-container tabular-nums" data-design-text-token="label-sm">4/6</span>
+            </div>
+            <span class="font-body text-body-md text-on-surface truncate" data-design-text-token="body-md">Hybrid RAG</span>
+          </button>
+
+          <!-- Phase 3: Active Selected (25%) -->
+          <button type="button" onclick="selectPhase(3, this)" class="phase-pill text-left rounded-lg mesh-card-rose border border-primary/40 p-2 flex flex-col gap-1.5 shadow-[0_4px_14px_rgba(20,21,24,0.06)] transition-all">
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="relative w-8 h-8 shrink-0 flex items-center justify-center phase-ring-glow-active">
+                <svg class="w-8 h-8 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" class="text-surface/70"></circle>
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="66" class="text-primary"></circle>
+                </svg>
+                <span class="absolute inline-flex items-center justify-center w-5 h-5 rounded-full bg-primary text-on-primary font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+              </div>
+              <span class="font-mono text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">1/4</span>
+            </div>
+            <span class="font-title text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Agents &amp; MCP</span>
+          </button>
+
+          <!-- Phase 4: Queued (0%) -->
+          <button type="button" onclick="selectPhase(4, this)" class="phase-pill text-left rounded-lg bg-surface-container-low/90 hover:bg-surface-container border border-outline-variant p-2 flex flex-col gap-1.5 transition-all">
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="relative w-8 h-8 shrink-0 flex items-center justify-center">
+                <svg class="w-8 h-8 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" class="text-surface-container-high"></circle>
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="88" class="text-outline"></circle>
+                </svg>
+                <span class="absolute font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">4</span>
+              </div>
+              <span class="font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">0/6</span>
+            </div>
+            <span class="font-body text-body-md text-on-surface-variant truncate" data-design-text-token="body-md">Inference Opt</span>
+          </button>
+
+          <!-- Phase 5: Queued (0%) -->
+          <button type="button" onclick="selectPhase(5, this)" class="phase-pill text-left rounded-lg bg-surface-container-low/90 hover:bg-surface-container border border-outline-variant p-2 flex flex-col gap-1.5 transition-all">
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="relative w-8 h-8 shrink-0 flex items-center justify-center">
+                <svg class="w-8 h-8 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" class="text-surface-container-high"></circle>
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="88" class="text-outline"></circle>
+                </svg>
+                <span class="absolute font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">5</span>
+              </div>
+              <span class="font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">0/8</span>
+            </div>
+            <span class="font-body text-body-md text-on-surface-variant truncate" data-design-text-token="body-md">FDE Delivery</span>
+          </button>
+
+          <!-- Phase 6: Queued (0%) -->
+          <button type="button" onclick="selectPhase(6, this)" class="phase-pill text-left rounded-lg bg-surface-container-low/90 hover:bg-surface-container border border-outline-variant p-2 flex flex-col gap-1.5 transition-all">
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="relative w-8 h-8 shrink-0 flex items-center justify-center">
+                <svg class="w-8 h-8 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" class="text-surface-container-high"></circle>
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="88" class="text-outline"></circle>
+                </svg>
+                <span class="absolute font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">6</span>
+              </div>
+              <span class="font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">0/10</span>
+            </div>
+            <span class="font-body text-body-md text-on-surface-variant truncate" data-design-text-token="body-md">Capstone</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Selected Phase Hero Overview & Telemetry -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
+        <article class="lg:col-span-7 rounded-xl mesh-card-solar p-4 border border-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_10px_28px_rgba(20,21,24,0.06)] flex flex-col justify-between gap-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="phase-badge-num" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary font-mono text-label-lg shrink-0" data-design-text-token="label-lg">3</span>
+              <span id="phase-status-pill" class="px-2.5 py-0.5 rounded-full bg-surface text-on-surface font-mono text-label-sm shadow-[0_2px_6px_rgba(20,21,24,0.06)]" data-design-text-token="label-sm">In Progress</span>
+            </div>
+            <span id="phase-span" class="font-mono text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">Dec 14 → Dec 30, 2026 · 28h est.</span>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <h2 id="phase-title" class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Integration Engineering, Agents &amp; MCP
+            </h2>
+            <p id="phase-desc" class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+              Master deterministic zero-framework agent loops, context compaction, Model Context Protocol (MCP) servers, and human-in-the-loop approval gates for resilient production workflows.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-surface/70">
+            <div id="phase-tags" class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-surface/85 text-on-surface font-mono text-label-sm" data-design-text-token="label-sm">ReAct Loop</span>
+              <span class="px-2 py-0.5 rounded-full bg-surface/85 text-on-surface font-mono text-label-sm" data-design-text-token="label-sm">Compaction</span>
+              <span class="px-2 py-0.5 rounded-full bg-surface/85 text-on-surface font-mono text-label-sm" data-design-text-token="label-sm">MCP JSON-RPC</span>
+              <span class="px-2 py-0.5 rounded-full bg-surface/85 text-on-surface font-mono text-label-sm" data-design-text-token="label-sm">HITL</span>
+            </div>
+            <a href="../curriculum-workspace/CurriculumWorkspace.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container transition-colors">
+              <span data-design-text-token="label-sm">Open in Workspace →</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Right 5 Cols: Dense Phase Progress & Gate Telemetry -->
+        <article class="lg:col-span-5 rounded-xl bg-surface/86 backdrop-blur-xl p-4 border border-outline-variant shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_rgba(20,21,24,0.05)] flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div id="phase-ring-wrap" class="relative w-14 h-14 shrink-0 flex items-center justify-center phase-ring-glow-active">
+                <svg class="w-14 h-14 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="5" class="text-surface-container-high"></circle>
+                  <circle id="phase-ring" cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="122.5" class="text-primary"></circle>
+                </svg>
+                <span id="phase-pct" class="absolute font-mono text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">25%</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-mono text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Phase Completion</span>
+                <span id="phase-frac" class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">1 / 4 Modules</span>
+              </div>
+            </div>
+            <span id="phase-track-split" class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">3 Primary · 1 Optional</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div class="rounded-lg bg-surface-container-low p-2.5 border border-outline-variant flex flex-col gap-0.5">
+              <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PREREQUISITES</span>
+              <span id="phase-prereq" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">0, 1, 2 (Hybrid RAG)</span>
+            </div>
+            <div class="rounded-lg bg-surface-container-low p-2.5 border border-outline-variant flex flex-col gap-0.5">
+              <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">VERIFICATION GATE</span>
+              <span id="phase-gate" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">12 Chaos Tests + MCP Audit</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3. High-Density Modules List for Selected Phase -->
+      <section class="rounded-xl bg-surface/86 backdrop-blur-xl p-3.5 border border-outline-variant shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_rgba(20,21,24,0.05)] flex flex-col gap-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-outline-variant">
+          <div class="flex items-center gap-2">
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Modules &amp; Done Criteria</h2>
+            <span id="modules-count-badge" class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">4 modules</span>
+          </div>
+          <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Click any phase number above to inspect its full module tree</span>
+        </div>
+
+        <div id="phase-modules-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <!-- Module 3.1a -->
+          <article class="rounded-lg bg-surface-container-low p-3 border border-primary/40 flex flex-col justify-between gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <button type="button" onclick="toggleModuleStatus(this)" class="group inline-flex items-center mt-0.5 shrink-0" aria-label="Toggle module completion">
+                  <span class="module-check circle-check is-checked" aria-hidden="true"><span class="circle-check-icon material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;">check</span></span>
+                </button>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <h3 class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">3.1: Raw Agent Loop &amp; Resilient System Integration</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Pure Python ReAct loop with Pydantic tool schemas, exponential backoff, and circuit-breaker fallbacks.</p>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-accent text-on-accent font-mono text-label-sm shrink-0" data-design-text-token="label-sm">In Progress</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-mono text-label-sm" data-design-text-token="label-sm">Primary</span>
+                <span class="font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2/4 criteria · Dec 14 → Dec 22</span>
+              </div>
+              <a href="../curriculum-workspace/CurriculumWorkspace.html" class="font-label text-label-sm text-on-tertiary-container hover:underline" data-design-text-token="label-sm">Inspect →</a>
+            </div>
+          </article>
+
+          <!-- Module 3.1b -->
+          <article class="rounded-lg bg-surface-container-low p-3 border border-outline-variant flex flex-col justify-between gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <button type="button" onclick="toggleModuleStatus(this)" class="group inline-flex items-center mt-0.5 shrink-0" aria-label="Toggle module completion">
+                  <span class="module-check circle-check" aria-hidden="true"><span class="circle-check-icon material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;">check</span></span>
+                </button>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <h3 class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">3.1: Context Engineering &amp; Compaction</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Sliding window summarization, token budget telemetry, and lossless state handoff across 32k+ turns.</p>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-mono text-label-sm shrink-0" data-design-text-token="label-sm">Queued</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-mono text-label-sm" data-design-text-token="label-sm">Primary</span>
+                <span class="font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">0/4 criteria · Dec 22 → Dec 25</span>
+              </div>
+              <a href="../curriculum-workspace/CurriculumWorkspace.html" class="font-label text-label-sm text-on-tertiary-container hover:underline" data-design-text-token="label-sm">Inspect →</a>
+            </div>
+          </article>
+
+          <!-- Module 3.2a -->
+          <article class="rounded-lg bg-surface-container-low p-3 border border-outline-variant flex flex-col justify-between gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <button type="button" onclick="toggleModuleStatus(this)" class="group inline-flex items-center mt-0.5 shrink-0" aria-label="Toggle module completion">
+                  <span class="module-check circle-check" aria-hidden="true"><span class="circle-check-icon material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;">check</span></span>
+                </button>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <h3 class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">3.2: MCP &amp; Human-in-the-Loop (HITL)</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Build JSON-RPC stdio/SSE MCP servers with explicit operator approval gates on mutating tool calls.</p>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-mono text-label-sm shrink-0" data-design-text-token="label-sm">Queued</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-mono text-label-sm" data-design-text-token="label-sm">Primary</span>
+                <span class="font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">0/3 criteria · Dec 25 → Dec 28</span>
+              </div>
+              <a href="../curriculum-workspace/CurriculumWorkspace.html" class="font-label text-label-sm text-on-tertiary-container hover:underline" data-design-text-token="label-sm">Inspect →</a>
+            </div>
+          </article>
+
+          <!-- Module 3.2b -->
+          <article class="rounded-lg bg-surface-container-low p-3 border border-outline-variant flex flex-col justify-between gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <button type="button" onclick="toggleModuleStatus(this)" class="group inline-flex items-center mt-0.5 shrink-0" aria-label="Toggle module completion">
+                  <span class="module-check circle-check" aria-hidden="true"><span class="circle-check-icon material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;">check</span></span>
+                </button>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <h3 class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">3.2: Clinical / Billing Review Mode</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Healthcare domain track: structured diff-review UI and signed audit trail for high-stakes approvals.</p>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-mono text-label-sm shrink-0" data-design-text-token="label-sm">Optional</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-mono text-label-sm" data-design-text-token="label-sm">Optional</span>
+                <span class="font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">0/2 criteria · Dec 28 → Dec 30</span>
+              </div>
+              <a href="../curriculum-workspace/CurriculumWorkspace.html" class="font-label text-label-sm text-on-tertiary-container hover:underline" data-design-text-token="label-sm">Inspect →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    var PHASES_DATA = [
+      {
+        num: 0, status: 'Completed', span: 'Nov 02 → Nov 10, 2026 · 14h', title: 'Arithmetic & Fundamentals',
+        desc: 'Linear algebra, matrix calculus, probability distributions, and numerical stability foundations for modern ML.',
+        tags: ['Linear Algebra', 'Probability', 'Calculus', 'NumPy'], pct: 100, frac: '4 / 4 Modules', split: '4 Primary · 0 Optional',
+        prereq: 'None (Entry)', gate: '100% Vectorized Quiz',
+        modules: [
+          { title: '0.1: Matrix Ops & Eigenvalues', desc: 'SVD, orthogonal projections, and numerical conditioning.', status: 'Completed', track: 'Primary', crit: '4/4 criteria · Nov 02 → Nov 04' },
+          { title: '0.2: Multivariable Gradients', desc: 'Jacobians, Hessians, and chain rule backprop by hand.', status: 'Completed', track: 'Primary', crit: '3/3 criteria · Nov 04 → Nov 06' },
+          { title: '0.3: Probability & Bayes', desc: 'KL divergence, MLE/MAP, and concentration bounds.', status: 'Completed', track: 'Primary', crit: '4/4 criteria · Nov 06 → Nov 08' },
+          { title: '0.4: Python & Async IO', desc: 'Type-safe Python, asyncio pools, and profiling.', status: 'Completed', track: 'Primary', crit: '3/3 criteria · Nov 08 → Nov 10' }
+        ]
+      },
+      {
+        num: 1, status: 'Completed', span: 'Nov 11 → Nov 24, 2026 · 24h', title: 'Data Fluency & Applied ML Foundations',
+        desc: 'Tabular feature engineering, gradient-boosted trees, PyTorch autograd, and reproducible experiment tracking.',
+        tags: ['PyTorch', 'XGBoost', 'Embeddings', 'Calibration'], pct: 100, frac: '6 / 6 Modules', split: '5 Primary · 1 Optional',
+        prereq: 'Phase 0', gate: 'Kaggle-style Eval Benchmark',
+        modules: [
+          { title: '1.1: Feature Pipelines & Leakage Guards', desc: 'Deterministic splits and Polars/DuckDB transforms.', status: 'Completed', track: 'Primary', crit: '4/4 criteria' },
+          { title: '1.2: GBDT & Calibration', desc: 'LightGBM tuning, Platt scaling, and SHAP attribution.', status: 'Completed', track: 'Primary', crit: '4/4 criteria' },
+          { title: '1.3: PyTorch Autograd Engine', desc: 'Custom modules, mixed precision, and LR schedulers.', status: 'Completed', track: 'Primary', crit: '5/5 criteria' },
+          { title: '1.4: Representation & Contrastive Loss', desc: 'Bi-encoders, InfoNCE, and cosine similarity indexing.', status: 'Completed', track: 'Primary', crit: '3/3 criteria' }
+        ]
+      },
+      {
+        num: 2, status: 'In Progress', span: 'Nov 25 → Dec 13, 2026 · 30h', title: 'Core AI Engineering (Extraction & Hybrid RAG)',
+        desc: 'Structured JSON extraction, hybrid BM25 + dense vector retrieval, cross-encoder reranking, and RAG evals.',
+        tags: ['Hybrid RAG', 'Reranking', 'Structured Output', 'Eval'], pct: 67, frac: '4 / 6 Modules', split: '5 Primary · 1 Optional',
+        prereq: 'Phase 1', gate: 'Recall@10 >= 0.92',
+        modules: [
+          { title: '2.1: Structured Extraction & Grammars', desc: 'Constrained decoding and Pydantic retry loops.', status: 'Completed', track: 'Primary', crit: '4/4 criteria' },
+          { title: '2.2: Hybrid BM25 + Dense Retrieval', desc: 'Reciprocal rank fusion and metadata filtering.', status: 'Completed', track: 'Primary', crit: '4/4 criteria' },
+          { title: '2.3: Cross-Encoder Reranking', desc: 'Latency-bounded two-stage retrieval pipelines.', status: 'Completed', track: 'Primary', crit: '3/3 criteria' },
+          { title: '2.4: Citation Grounding & Faithfulness', desc: 'Span-level attribution and hallucination scoring.', status: 'In Progress', track: 'Primary', crit: '2/4 criteria' }
+        ]
+      },
+      {
+        num: 3, status: 'In Progress', span: 'Dec 14 → Dec 30, 2026 · 28h est.', title: 'Integration Engineering, Agents & MCP',
+        desc: 'Master deterministic zero-framework agent loops, context compaction, Model Context Protocol (MCP) servers, and human-in-the-loop approval gates for resilient production workflows.',
+        tags: ['ReAct Loop', 'Compaction', 'MCP JSON-RPC', 'HITL'], pct: 25, frac: '1 / 4 Modules', split: '3 Primary · 1 Optional',
+        prereq: '0, 1, 2 (Hybrid RAG)', gate: '12 Chaos Tests + MCP Audit',
+        modules: [
+          { title: '3.1: Raw Agent Loop & Resilient System Integration', desc: 'Pure Python ReAct loop with Pydantic tool schemas, exponential backoff, and circuit-breaker fallbacks.', status: 'In Progress', track: 'Primary', crit: '2/4 criteria · Dec 14 → Dec 22' },
+          { title: '3.1: Context Engineering & Compaction', desc: 'Sliding window summarization, token budget telemetry, and lossless state handoff across 32k+ turns.', status: 'Queued', track: 'Primary', crit: '0/4 criteria · Dec 22 → Dec 25' },
+          { title: '3.2: MCP & Human-in-the-Loop (HITL)', desc: 'Build JSON-RPC stdio/SSE MCP servers with explicit operator approval gates on mutating tool calls.', status: 'Queued', track: 'Primary', crit: '0/3 criteria · Dec 25 → Dec 28' },
+          { title: '3.2: Clinical / Billing Review Mode', desc: 'Healthcare domain track: structured diff-review UI and signed audit trail for high-stakes approvals.', status: 'Optional', track: 'Optional', crit: '0/2 criteria · Dec 28 → Dec 30' }
+        ]
+      },
+      {
+        num: 4, status: 'Queued', span: 'Dec 31 → Jan 12, 2027 · 32h est.', title: 'Inference Optimization, Privacy & Distillation',
+        desc: 'KV-cache paging, AWQ/GGUF quantization, speculative decoding, PII redaction, and task-specific LoRA distillation.',
+        tags: ['vLLM', 'Quantization', 'LoRA', 'PII Guard'], pct: 0, frac: '0 / 6 Modules', split: '4 Primary · 2 Optional',
+        prereq: 'Phase 3', gate: 'p95 TTFT < 180ms',
+        modules: [
+          { title: '4.1: KV-Cache & Continuous Batching', desc: 'PagedAttention throughput tuning under burst load.', status: 'Queued', track: 'Primary', crit: '0/4 criteria' },
+          { title: '4.2: 4-bit Quantization & Eval Drift', desc: 'AWQ/GPTQ calibration and perplexity regression checks.', status: 'Queued', track: 'Primary', crit: '0/4 criteria' },
+          { title: '4.3: PII Redaction & Local Privacy', desc: 'On-device NER scrubbing before external inference.', status: 'Queued', track: 'Primary', crit: '0/3 criteria' },
+          { title: '4.4: Task Distillation with LoRA', desc: 'Synthetic teacher trajectories into 7B student models.', status: 'Optional', track: 'Optional', crit: '0/3 criteria' }
+        ]
+      },
+      {
+        num: 5, status: 'Queued', span: 'Jan 13 → Jan 23, 2027 · 34h est.', title: 'Forward Deployed Engineering (Evals & Security)',
+        desc: 'Production eval harnesses, prompt-injection red-teaming, customer discovery, and SLA observability.',
+        tags: ['Evals', 'Red-Teaming', 'OTel', 'Delivery'], pct: 0, frac: '0 / 8 Modules', split: '6 Primary · 2 Optional',
+        prereq: 'Phase 4', gate: 'Zero Sev-1 Injection Bypasses',
+        modules: [
+          { title: '5.1: Golden Dataset & LLM-as-Judge', desc: 'Calibrated rubrics with human agreement >= 0.85.', status: 'Queued', track: 'Primary', crit: '0/4 criteria' },
+          { title: '5.2: Prompt Injection & Tool Sandboxing', desc: 'Capability tokens and egress allowlists.', status: 'Queued', track: 'Primary', crit: '0/4 criteria' },
+          { title: '5.3: OpenTelemetry Trace Pipelines', desc: 'Cost, latency, and tool-error attribution per tenant.', status: 'Queued', track: 'Primary', crit: '0/3 criteria' },
+          { title: '5.4: Customer Deployment Playbook', desc: 'Rapid PoC scoping and production rollout checklist.', status: 'Queued', track: 'Primary', crit: '0/3 criteria' }
+        ]
+      },
+      {
+        num: 6, status: 'Queued', span: 'Jan 24 → Jan 31, 2027 · 40h est.', title: 'End-to-End Production Capstone',
+        desc: 'Ship a complete, audited multi-agent AI system with hybrid RAG, MCP tools, eval CI, and live observability.',
+        tags: ['Capstone', 'CI Evals', 'MCP', 'Production'], pct: 0, frac: '0 / 10 Modules', split: '8 Primary · 2 Optional',
+        prereq: 'Phases 0–5', gate: 'Live Demo + Full Eval Report',
+        modules: [
+          { title: '6.1: Architecture & Threat Model', desc: 'End-to-end system spec and failure mode matrix.', status: 'Queued', track: 'Primary', crit: '0/4 criteria' },
+          { title: '6.2: Core Agent + Hybrid RAG Build', desc: 'Resilient runtime with MCP tool integration.', status: 'Queued', track: 'Primary', crit: '0/5 criteria' },
+          { title: '6.3: Automated Eval CI & Load Test', desc: 'Regression gate blocking merges on score drop.', status: 'Queued', track: 'Primary', crit: '0/4 criteria' },
+          { title: '6.4: Production Launch & Postmortem', desc: 'Telemetry dashboard and final FDE readout.', status: 'Queued', track: 'Primary', crit: '0/3 criteria' }
+        ]
+      }
+    ];
+
+    function toggleTopHeader() {
+      var content = document.getElementById('header-expanded-content');
+      var shell = document.getElementById('header-shell');
+      var btn = document.getElementById('header-collapse-btn');
+      var isHidden = content.hasAttribute('hidden');
+      if (isHidden) {
+        content.removeAttribute('hidden');
+        shell.classList.remove('w-fit', 'rounded-full', 'p-1');
+        shell.classList.add('w-full', 'rounded-xl', 'px-3.5', 'py-2');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        content.setAttribute('hidden', '');
+        shell.classList.remove('w-full', 'rounded-xl', 'px-3.5', 'py-2');
+        shell.classList.add('w-fit', 'rounded-full', 'p-1');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function toggleThemeMenu() {
+      var pop = document.getElementById('theme-popover');
+      if (!pop) return;
+      if (pop.hasAttribute('hidden')) pop.removeAttribute('hidden');
+      else pop.setAttribute('hidden', '');
+    }
+
+    function setSchema(name, btn) {
+      var layer = document.getElementById('schema-gradient-layer');
+      layer.classList.remove('bg-schema-solar', 'bg-schema-rose', 'bg-schema-mint', 'bg-schema-mist');
+      layer.classList.add('bg-schema-' + name);
+      document.querySelectorAll('.schema-btn').forEach(function (el) {
+        el.classList.remove('bg-primary', 'text-on-primary');
+        el.classList.add('text-on-surface-variant');
+      });
+      btn.classList.remove('text-on-surface-variant');
+      btn.classList.add('bg-primary', 'text-on-primary');
+    }
+
+    function selectPhase(idx, btn) {
+      var p = PHASES_DATA[idx];
+      document.querySelectorAll('.phase-pill').forEach(function (el) {
+        el.classList.remove('mesh-card-rose', 'border-primary/40', 'shadow-[0_4px_14px_rgba(20,21,24,0.06)]');
+        el.classList.add('bg-surface-container-low', 'border-outline-variant');
+      });
+      if (btn) {
+        btn.classList.remove('bg-surface-container-low', 'border-outline-variant');
+        btn.classList.add('mesh-card-rose', 'border-primary/40', 'shadow-[0_4px_14px_rgba(20,21,24,0.06)]');
+      }
+      document.getElementById('phase-badge-num').textContent = p.num;
+      document.getElementById('phase-status-pill').textContent = p.status;
+      document.getElementById('phase-span').textContent = p.span;
+      document.getElementById('phase-title').textContent = p.title;
+      document.getElementById('phase-desc').textContent = p.desc;
+      document.getElementById('phase-pct').textContent = p.pct + '%';
+      document.getElementById('phase-frac').textContent = p.frac;
+      document.getElementById('phase-track-split').textContent = p.split;
+      document.getElementById('phase-prereq').textContent = p.prereq;
+      document.getElementById('phase-gate').textContent = p.gate;
+      var ring = document.getElementById('phase-ring');
+      var ringWrap = document.getElementById('phase-ring-wrap');
+      ring.style.strokeDashoffset = (163.36 * (1 - p.pct / 100)).toFixed(1);
+      if (p.pct === 100) {
+        ring.classList.remove('text-primary');
+        ring.classList.add('text-emerald-500');
+        ringWrap.classList.remove('phase-ring-glow-active');
+        ringWrap.classList.add('phase-ring-glow-done');
+      } else {
+        ring.classList.remove('text-emerald-500');
+        ring.classList.add('text-primary');
+        ringWrap.classList.remove('phase-ring-glow-done');
+        ringWrap.classList.add('phase-ring-glow-active');
+      }
+      document.getElementById('modules-count-badge').textContent = p.modules.length + ' modules';
+
+      document.getElementById('phase-tags').innerHTML = p.tags.map(function (t) {
+        return '<span class="px-2 py-0.5 rounded-full bg-surface/85 text-on-surface font-mono text-label-sm">' + t + '</span>';
+      }).join('');
+
+      document.getElementById('phase-modules-grid').innerHTML = p.modules.map(function (m) {
+        var isDone = m.status === 'Completed';
+        var isOn = isDone || m.status === 'In Progress';
+        var checkCls = isOn ? 'module-check circle-check is-checked' : 'module-check circle-check';
+        var statusCls = isDone ? 'bg-tertiary-container text-on-tertiary-container' : (m.status === 'In Progress' ? 'bg-accent text-on-accent' : 'bg-surface-container text-on-surface-variant');
+        var trackCls = m.track === 'Optional' ? 'bg-tertiary-container text-on-tertiary-container' : 'bg-primary/10 text-primary';
+        return '<article class="rounded-lg bg-surface-container-low p-3 border border-outline-variant flex flex-col justify-between gap-2">' +
+          '<div class="flex items-start justify-between gap-2">' +
+            '<div class="flex items-start gap-2.5 min-w-0">' +
+              '<button type="button" onclick="toggleModuleStatus(this)" class="group inline-flex items-center mt-0.5 shrink-0" aria-label="Toggle module completion">' +
+                '<span class="' + checkCls + '" aria-hidden="true"><span class="circle-check-icon material-symbols-outlined" style="font-variation-settings: \'FILL\' 1, \'wght\' 600;">check</span></span>' +
+              '</button>' +
+              '<div class="flex flex-col gap-0.5 min-w-0">' +
+                '<h3 class="font-title text-label-lg text-on-surface">' + m.title + '</h3>' +
+                '<p class="font-body text-body-md text-on-surface-variant">' + m.desc + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<span class="px-2 py-0.5 rounded-full ' + statusCls + ' font-mono text-label-sm shrink-0">' + m.status + '</span>' +
+          '</div>' +
+          '<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant">' +
+            '<div class="flex items-center gap-1.5">' +
+              '<span class="px-2 py-0.5 rounded-full ' + trackCls + ' font-mono text-label-sm">' + m.track + '</span>' +
+              '<span class="font-mono text-label-sm text-on-surface-variant tabular-nums">' + m.crit + '</span>' +
+            '</div>' +
+            '<a href="../curriculum-workspace/CurriculumWorkspace.html" class="font-label text-label-sm text-on-tertiary-container hover:underline">Inspect →</a>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    function toggleModuleStatus(btn) {
+      var check = btn.querySelector('.module-check');
+      if (check) check.classList.toggle('is-checked');
+    }
+  </script>
+
+
+</body></html>

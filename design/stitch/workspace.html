@@ -1,0 +1,1012 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curriculum Workspace — Curriculum OS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2f9826eb9cad0aae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#141518',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2A2C32',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#F47A92',
+        'on-secondary': '#373737',
+        'secondary-container': '#FDE8ED',
+        'on-secondary-container': '#7A1E34',
+        'tertiary': '#7A5AF8',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#EDE6FE',
+        'on-tertiary-container': '#3B228A',
+        'accent': '#FFD859',
+        'on-accent': '#141518',
+        'error': '#E5484D',
+        'on-error': '#181818',
+        'error-container': '#FFE5E5',
+        'on-error-container': '#8C1D22',
+        'background': '#F4F4F6',
+        'on-background': '#141518',
+        'surface': '#FFFFFF',
+        'surface-dim': '#EAECEF',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F8FA',
+        'surface-container': '#F1F2F5',
+        'surface-container-high': '#E7E9EE',
+        'surface-container-highest': '#DCDFE6',
+        'on-surface': '#141518',
+        'on-surface-variant': '#5C606B',
+        'outline': '#737782',
+        'outline-variant': '#E2E4EA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '22px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-md': ['19px', { lineHeight: '25px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '-0.05px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+
+    @keyframes meshDrift {
+      0% { transform: translate3d(0px, 0px, 0) scale(1); }
+      50% { transform: translate3d(18px, -14px, 0) scale(1.04); }
+      100% { transform: translate3d(-14px, 10px, 0) scale(1.01); }
+    }
+    @keyframes causticSweep {
+      0% { transform: translate3d(-3%, -2%, 0) rotate(0deg); opacity: 0.4; }
+      50% { transform: translate3d(3%, 2%, 0) rotate(2deg); opacity: 0.68; }
+      100% { transform: translate3d(-2%, 3%, 0) rotate(-1.5deg); opacity: 0.45; }
+    }
+    .motion-mesh-drift { animation: meshDrift 18s ease-in-out infinite alternate; will-change: transform; }
+    .motion-caustic-sweep { animation: causticSweep 24s ease-in-out infinite alternate; will-change: transform, opacity; }
+
+    .bg-schema-solar {
+      background:
+        radial-gradient(ellipse 70% 65% at 18% 18%, rgba(233, 220, 250, 0.72) 0%, rgba(233, 220, 250, 0.44) 28%, rgba(233, 220, 250, 0.16) 54%, rgba(233, 220, 250, 0) 78%),
+        radial-gradient(ellipse 72% 68% at 82% 76%, rgba(255, 216, 89, 0.46) 0%, rgba(255, 216, 89, 0.26) 30%, rgba(255, 225, 130, 0.1) 56%, rgba(255, 216, 89, 0) 80%),
+        radial-gradient(ellipse 85% 75% at 50% 48%, rgba(255, 255, 255, 0.78) 0%, rgba(250, 249, 252, 0.42) 45%, rgba(244, 244, 246, 0) 82%),
+        #F4F4F6;
+    }
+    .bg-schema-rose {
+      background:
+        radial-gradient(ellipse 72% 66% at 76% 24%, rgba(244, 122, 146, 0.36) 0%, rgba(244, 145, 165, 0.2) 30%, rgba(250, 212, 220, 0.08) 58%, rgba(246, 243, 245, 0) 82%),
+        radial-gradient(ellipse 70% 68% at 22% 78%, rgba(250, 212, 220, 0.62) 0%, rgba(250, 222, 228, 0.34) 32%, rgba(246, 243, 245, 0) 76%),
+        radial-gradient(ellipse 80% 70% at 50% 48%, rgba(255, 255, 255, 0.74) 0%, rgba(250, 247, 248, 0.35) 48%, rgba(246, 243, 245, 0) 82%),
+        #F6F3F5;
+    }
+    .bg-schema-mint {
+      background:
+        radial-gradient(ellipse 72% 66% at 24% 22%, rgba(167, 243, 208, 0.56) 0%, rgba(188, 246, 219, 0.32) 30%, rgba(209, 250, 229, 0.12) 56%, rgba(243, 248, 246, 0) 80%),
+        radial-gradient(ellipse 70% 68% at 80% 78%, rgba(209, 250, 229, 0.66) 0%, rgba(224, 252, 238, 0.34) 34%, rgba(243, 248, 246, 0) 78%),
+        radial-gradient(ellipse 82% 72% at 50% 48%, rgba(255, 255, 255, 0.76) 0%, rgba(246, 250, 248, 0.36) 46%, rgba(243, 248, 246, 0) 82%),
+        #F3F8F6;
+    }
+    .bg-caustic-sheen {
+      background:
+        radial-gradient(ellipse 68% 58% at 24% 28%, rgba(255, 255, 255, 0.74) 0%, rgba(233, 220, 250, 0.24) 32%, rgba(255, 255, 255, 0.08) 58%, rgba(255, 255, 255, 0) 80%),
+        radial-gradient(ellipse 65% 56% at 74% 72%, rgba(255, 255, 255, 0.58) 0%, rgba(209, 250, 229, 0.22) 34%, rgba(255, 255, 255, 0.06) 60%, rgba(255, 255, 255, 0) 82%),
+        radial-gradient(ellipse 55% 48% at 62% 20%, rgba(250, 212, 220, 0.22) 0%, rgba(255, 229, 128, 0.12) 42%, rgba(255, 255, 255, 0) 78%);
+    }
+    .glass-iridescent {
+      background-image:
+        radial-gradient(ellipse 70% 55% at 8% 0%, rgba(233, 220, 250, 0.22) 0%, rgba(233, 220, 250, 0) 70%),
+        radial-gradient(ellipse 65% 55% at 94% 6%, rgba(255, 229, 128, 0.16) 0%, rgba(255, 229, 128, 0) 72%),
+        radial-gradient(ellipse 70% 55% at 82% 100%, rgba(167, 243, 208, 0.18) 0%, rgba(167, 243, 208, 0) 70%),
+        radial-gradient(ellipse 65% 50% at 14% 96%, rgba(250, 212, 220, 0.16) 0%, rgba(250, 212, 220, 0) 72%);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.94),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+        0 12px 32px rgba(20, 21, 24, 0.06),
+        0 2px 8px rgba(122, 90, 248, 0.04);
+    }
+    .mesh-card-solar {
+      background:
+        radial-gradient(ellipse 80% 75% at 78% 58%, rgba(255, 214, 70, 0.56) 0%, rgba(255, 224, 118, 0.34) 32%, rgba(248, 226, 210, 0.18) 60%, rgba(236, 226, 252, 0) 85%),
+        radial-gradient(ellipse 75% 70% at 86% 14%, rgba(167, 243, 208, 0.24) 0%, rgba(209, 250, 229, 0) 70%),
+        radial-gradient(ellipse 85% 80% at 20% 25%, rgba(236, 226, 252, 0.78) 0%, rgba(244, 238, 254, 0.46) 42%, rgba(255, 255, 255, 0.9) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 6px 20px rgba(255, 214, 70, 0.08);
+    }
+    .mesh-card-rose {
+      background:
+        radial-gradient(ellipse 80% 75% at 60% 50%, rgba(244, 122, 146, 0.42) 0%, rgba(248, 174, 190, 0.26) 36%, rgba(250, 212, 220, 0.14) 64%, rgba(253, 242, 245, 0) 86%),
+        radial-gradient(ellipse 75% 70% at 12% 16%, rgba(233, 220, 250, 0.34) 0%, rgba(233, 220, 250, 0) 72%),
+        radial-gradient(ellipse 85% 80% at 22% 28%, rgba(253, 232, 237, 0.8) 0%, rgba(253, 242, 245, 0.5) 44%, rgba(255, 255, 255, 0.92) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 6px 20px rgba(244, 122, 146, 0.1);
+    }
+    .todo-progress-gradient {
+      background:
+        radial-gradient(ellipse 75% 120% at calc(var(--todo-pct, 35%) * 0.65) 50%, rgba(255, 216, 89, 0.86) 0%, rgba(255, 229, 128, 0.52) 38%, rgba(255, 255, 255, 0.18) 72%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(ellipse 75% 120% at 88% 50%, rgba(167, 243, 208, 0.88) 0%, rgba(209, 250, 229, 0.54) 42%, rgba(255, 255, 255, 0.9) 85%, #FFFFFF 100%);
+    }
+    .phase-done-glass {
+      background:
+        radial-gradient(ellipse 85% 95% at 15% 30%, rgba(167, 243, 208, 0.42) 0%, rgba(209, 250, 229, 0.24) 48%, rgba(255, 255, 255, 0) 85%),
+        radial-gradient(ellipse 75% 85% at 88% 70%, rgba(209, 250, 229, 0.34) 0%, rgba(243, 248, 246, 0.16) 55%, rgba(255, 255, 255, 0) 90%),
+        rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-color: rgba(16, 185, 129, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 10px rgba(16, 185, 129, 0.06);
+    }
+    .phase-done-glass:hover {
+      background:
+        radial-gradient(ellipse 85% 95% at 15% 30%, rgba(167, 243, 208, 0.52) 0%, rgba(209, 250, 229, 0.3) 48%, rgba(255, 255, 255, 0) 85%),
+        radial-gradient(ellipse 75% 85% at 88% 70%, rgba(209, 250, 229, 0.42) 0%, rgba(243, 248, 246, 0.2) 55%, rgba(255, 255, 255, 0) 90%),
+        rgba(255, 255, 255, 0.82);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+    .header-collapsible {
+      max-height: 220px;
+      opacity: 1;
+      transition: max-height 280ms cubic-bezier(0.2, 0, 0, 1), opacity 220ms ease, padding 280ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .header-collapsible.is-collapsed {
+      max-height: 0;
+      opacity: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .phase-ring-glow-done {
+      filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.62));
+    }
+    .phase-ring-glow-active {
+      filter: drop-shadow(0 0 8px rgba(122, 90, 248, 0.52));
+    }
+    .status-glow-active {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 0 14px rgba(122, 90, 248, 0.26);
+    }
+    .cal-glow-primary {
+      box-shadow: 0 0 12px rgba(20, 21, 24, 0.24), 0 0 6px rgba(122, 90, 248, 0.22);
+    }
+    .cal-glow-secondary {
+      box-shadow: 0 0 12px rgba(244, 122, 146, 0.34);
+    }
+    .cal-glow-tertiary {
+      box-shadow: 0 0 14px rgba(122, 90, 248, 0.42);
+    }
+    .circle-check {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: rgba(241, 242, 245, 0.92);
+      border: 1.5px solid #D5D8E0;
+      color: #FFFFFF;
+      box-shadow: inset 0 1px 2px rgba(20, 21, 24, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+      transition: background 200ms cubic-bezier(0.2, 0, 0, 1), border-color 200ms ease, box-shadow 200ms ease, transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .circle-check-icon {
+      font-size: 12px !important;
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 160ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .circle-check.is-checked {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.95), rgba(52, 211, 153, 0.96));
+      border-color: rgba(16, 185, 129, 0.72);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 10px rgba(16, 185, 129, 0.45);
+    }
+    .circle-check.is-checked .circle-check-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .group:active .circle-check {
+      transform: scale(0.9);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .motion-mesh-drift, .motion-caustic-sweep { animation: none; }
+      .header-collapsible, .circle-check, .circle-check-icon { transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-screen w-full overflow-x-hidden flex flex-col">
+    <!-- Animated Luminous Tinted-Glass Backdrop -->
+    <div id="schema-gradient-layer" class="fixed inset-0 z-0 pointer-events-none bg-schema-solar motion-mesh-drift"></div>
+    <div class="fixed inset-0 z-0 pointer-events-none bg-caustic-sheen motion-caustic-sweep"></div>
+
+    <!-- 1. COLLAPSIBLE FULL-WIDTH TOP METADATA BAR (Collapsed by default; pushes workspace down when expanded) -->
+    <header id="top-header" class="header-collapsible is-collapsed relative z-20 w-full px-3 pt-2.5 pb-1.5">
+      <div id="header-shell" class="w-full rounded-xl bg-surface/85 glass-iridescent px-3.5 py-2 border border-outline-variant flex flex-col gap-1.5">
+        <!-- Top Row: Icon + Curriculum OS Logo + Primary Telemetry -->
+        <div class="w-full flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Top-Left Icon Slot (immediately left of Curriculum OS) -->
+            <div id="header-icon-slot" class="shrink-0 flex items-center"></div>
+
+            <a href="../landing-page/LandingPage.html" class="flex items-center gap-2 pr-3 border-r border-outline-variant">
+              <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Curriculum OS</span>
+            </a>
+
+            <!-- Completion % Widget -->
+            <div class="flex items-center gap-2">
+              <div class="relative w-8 h-8 shrink-0 flex items-center justify-center">
+                <svg class="w-8 h-8 -rotate-90" viewBox="0 0 44 44" aria-hidden="true">
+                  <circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-width="4" class="text-surface-container-high"></circle>
+                  <circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="74.6" class="text-primary"></circle>
+                </svg>
+                <span class="absolute font-mono text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">34%</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">Primary: 12/28</span>
+                <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">Optional: 3/16</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Days Pending Widget -->
+            <div class="flex items-center gap-2 font-mono text-label-sm tabular-nums">
+              <span class="text-on-surface" data-design-text-token="label-sm">42d Left</span>
+              <span class="text-on-surface-variant" data-design-text-token="label-sm">· 4.2/wk</span>
+            </div>
+
+            <!-- Target CRUD Widget -->
+            <a href="../reminders-drawer/RemindersDrawer.html" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant hover:bg-surface-container transition-colors">
+              <span class="material-symbols-outlined text-on-surface text-[15px]" aria-hidden="true">edit_calendar</span>
+              <span class="font-mono text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">Jan 31, 2027 · 2h/d</span>
+              <span class="font-label text-label-sm text-on-tertiary-container" data-design-text-token="label-sm">Set</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Lower Section: Track Filters + Secondary Widgets (Theme, Daily To-Do, Reminders) -->
+        <div id="header-expanded-content" class="w-full pt-1.5 border-t border-outline-variant/60 flex flex-wrap items-center justify-between gap-2">
+          <div class="inline-flex items-center p-0.5 rounded-full bg-surface-container border border-outline-variant" role="group" aria-label="Track filters">
+            <button type="button" class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">All</button>
+            <button type="button" class="px-2.5 py-0.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors" data-design-text-token="label-sm">Primary</button>
+            <button type="button" class="px-2.5 py-0.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors" data-design-text-token="label-sm">Optional</button>
+            <button type="button" class="px-2.5 py-0.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors" data-design-text-token="label-sm">Healthcare</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <!-- Secondary Settings (Solar, Rose, Mint) Behind Expand Icon with Tooltip -->
+            <div class="relative inline-flex items-center">
+              <button type="button" onclick="toggleThemeMenu()" aria-expanded="false" aria-controls="theme-popover" aria-label="Expand theme settings" class="peer inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">tune</span>
+              </button>
+              <span role="tooltip" class="pointer-events-none opacity-0 peer-hover:opacity-100 peer-focus-visible:opacity-100 transition-opacity absolute top-full right-0 mt-1.5 px-2 py-0.5 rounded-md bg-primary text-on-primary font-mono text-label-sm whitespace-nowrap z-30 shadow-md">
+                Themes: Solar · Rose · Mint
+              </span>
+              <div id="theme-popover" hidden class="absolute top-full right-0 mt-2 p-1.5 rounded-xl bg-surface/95 backdrop-blur-xl border border-outline-variant shadow-[0_12px_32px_rgba(20,21,24,0.12)] flex items-center gap-1 z-40">
+                <button type="button" onclick="setSchema(&#39;solar&#39;, this)" class="schema-btn px-2.5 py-1 rounded-full bg-primary text-on-primary font-mono text-label-sm transition-colors" data-design-text-token="label-sm">Solar</button>
+                <button type="button" onclick="setSchema(&#39;rose&#39;, this)" class="schema-btn px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-label-sm transition-colors" data-design-text-token="label-sm">Rose</button>
+                <button type="button" onclick="setSchema(&#39;mint&#39;, this)" class="schema-btn px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-label-sm transition-colors" data-design-text-token="label-sm">Mint</button>
+              </div>
+            </div>
+
+            <!-- Daily To-Do with Full-Container Visual Progress Gradient + Funky Hover Wording -->
+            <a href="../full-calendar/FullCalendar.html#daily-todo-list" aria-label="Daily To-Do progress" style="--todo-pct: 35%;" class="group inline-flex items-center gap-1.5 px-3 py-1 rounded-full todo-progress-gradient backdrop-blur-md border border-outline-variant text-on-surface hover:brightness-[0.98] transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_2px_8px_rgba(20,21,24,0.06)]">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">checklist</span>
+              <span class="font-label text-label-sm group-hover:hidden" data-design-text-token="label-sm">Daily To-Do</span>
+              <span class="font-label text-label-sm hidden group-hover:inline" data-design-text-token="label-sm">Crushing It!</span>
+            </a>
+
+            <a href="../reminders-drawer/RemindersDrawer.html" aria-label="Open Reminders Drawer (3 active)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-container transition-colors shadow-[0_2px_8px_rgba(20,21,24,0.06)]">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">notifications</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Reminders</span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-error text-on-error font-mono tabular-nums text-label-sm">
+                <span data-design-text-token="label-sm">3</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 2-Column High-Density Workspace Body -->
+    <div class="relative z-10 flex-1 w-full px-3 pb-3 pt-2.5 grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+      <!-- 2. DENSE LEFT-HAND SIDEBAR (Pill-Shaped Corner Phase Numbers + Standardized Module Cards) -->
+      <aside id="curriculum-map-sidebar" class="lg:col-span-4 xl:col-span-3 rounded-xl bg-surface/86 glass-iridescent p-2.5 border border-outline-variant flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-outline-variant">
+          <div class="flex items-center gap-2 min-w-0">
+            <div id="phases-icon-dock" class="shrink-0 flex items-center p-0.5 rounded-full bg-surface-container/90 backdrop-blur-md border border-outline-variant shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
+              <button id="header-collapse-btn" type="button" onclick="toggleTopHeader()" aria-expanded="false" aria-controls="top-header" title="Expand Curriculum OS Header" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(20,21,24,0.2)] hover:scale-105 transition-transform shrink-0">
+                <span class="material-symbols-outlined text-[17px]" aria-hidden="true">deployed_code</span>
+              </button>
+            </div>
+            <h2 class="font-headline text-title-md text-on-surface truncate" data-design-text-token="title-md">Curriculum Phases</h2>
+            <span class="font-mono text-label-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">0–6</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <button type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container transition-colors font-label text-label-sm">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-sm">Add</span>
+            </button>
+            <button type="button" onclick="toggleCurriculumMap()" aria-label="Collapse Curriculum Phases" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface border border-outline-variant hover:bg-surface-container transition-colors">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">left_panel_close</span>
+            </button>
+          </div>
+        </div>
+
+        <nav aria-label="Curriculum Phases" class="flex flex-col gap-1.5">
+          <!-- 0: Completed (100%) -->
+          <button type="button" class="w-full text-left rounded-md phase-done-glass border p-2 flex flex-col transition-all">
+            <div class="w-full flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="relative w-7 h-7 shrink-0 flex items-center justify-center phase-ring-glow-done">
+                  <svg class="w-7 h-7 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" class="text-emerald-500/20"></circle>
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="0" class="text-emerald-500"></circle>
+                  </svg>
+                  <span class="absolute inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-500 text-white shadow-[0_2px_6px_rgba(16,185,129,0.4)]">
+                    <span class="material-symbols-outlined text-[11px]" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;" aria-hidden="true">check</span>
+                  </span>
+                </div>
+                <span class="font-body text-body-md text-on-surface truncate" data-design-text-token="body-md">0 · Arithmetic &amp; Fundamentals</span>
+              </div>
+              <span class="px-1.5 py-0.5 rounded-full bg-emerald-500/15 font-mono text-label-sm text-emerald-800 tabular-nums shrink-0" data-design-text-token="label-sm">4/4</span>
+            </div>
+          </button>
+
+          <!-- 1: Completed (100%) -->
+          <button type="button" class="w-full text-left rounded-md phase-done-glass border p-2 flex flex-col transition-all">
+            <div class="w-full flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="relative w-7 h-7 shrink-0 flex items-center justify-center phase-ring-glow-done">
+                  <svg class="w-7 h-7 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" class="text-emerald-500/20"></circle>
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="0" class="text-emerald-500"></circle>
+                  </svg>
+                  <span class="absolute inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-500 text-white shadow-[0_2px_6px_rgba(16,185,129,0.4)]">
+                    <span class="material-symbols-outlined text-[11px]" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;" aria-hidden="true">check</span>
+                  </span>
+                </div>
+                <span class="font-body text-body-md text-on-surface truncate" data-design-text-token="body-md">1 · Data Fluency &amp; Applied ML</span>
+              </div>
+              <span class="px-1.5 py-0.5 rounded-full bg-emerald-500/15 font-mono text-label-sm text-emerald-800 tabular-nums shrink-0" data-design-text-token="label-sm">6/6</span>
+            </div>
+          </button>
+
+          <!-- 2: In Progress (67%) -->
+          <button type="button" class="w-full text-left rounded-md bg-surface-container-low/90 hover:bg-surface-container border border-outline-variant p-2 flex flex-col gap-1.5 transition-colors">
+            <div class="w-full flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="relative w-7 h-7 shrink-0 flex items-center justify-center phase-ring-glow-active">
+                  <svg class="w-7 h-7 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" class="text-surface-container-high"></circle>
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="29" class="text-secondary"></circle>
+                  </svg>
+                  <span class="absolute font-mono text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">2</span>
+                </div>
+                <span class="font-body text-body-md text-on-surface truncate" data-design-text-token="body-md">Core AI Engineering (Extraction &amp; Hybrid RAG)</span>
+              </div>
+              <span class="font-mono text-label-sm text-on-secondary-container tabular-nums shrink-0" data-design-text-token="label-sm">4/6</span>
+            </div>
+            <div class="w-full h-1 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full w-2/3 bg-secondary rounded-full"></div></div>
+          </button>
+
+          <!-- 3: COLLAPSED BY DEFAULT (Luminous Rose Mesh Container, 25%) -->
+          <div class="rounded-lg mesh-card-rose border border-outline-variant p-2.5 flex flex-col gap-2">
+            <button id="phase-3-toggle" type="button" onclick="togglePhase3()" aria-expanded="false" aria-controls="phase-3-chapters" class="w-full text-left flex flex-col gap-2 rounded-md hover:opacity-90 transition-opacity cursor-pointer">
+              <div class="w-full flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <div class="relative w-7 h-7 shrink-0 flex items-center justify-center phase-ring-glow-active">
+                    <svg class="w-7 h-7 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                      <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" class="text-surface/70"></circle>
+                      <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="66" class="text-primary"></circle>
+                    </svg>
+                    <span class="absolute inline-flex items-center justify-center w-4 h-4 rounded-full bg-primary text-on-primary font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+                  </div>
+                  <span class="font-title text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Integration Engineering, Agents &amp; MCP</span>
+                </div>
+                <span class="font-mono text-label-sm text-on-surface tabular-nums shrink-0" data-design-text-token="label-sm">1/4</span>
+              </div>
+              <div class="w-full h-1 rounded-full bg-surface/70 overflow-hidden"><div class="h-full w-1/4 bg-primary rounded-full"></div></div>
+            </button>
+
+            <!-- Standardized Nested Sub-Chapters (Collapsed by default; click card header to toggle) -->
+            <div id="phase-3-chapters" hidden class="flex flex-col gap-1.5">
+              <button type="button" onclick="selectModule(this, &#39;3.1: Raw Agent Loop &amp; Resilient System Integration&#39;, &#39;In Progress&#39;)" class="group module-item w-full text-left rounded-md bg-surface border border-primary/40 px-2.5 py-2 flex items-start gap-2.5 shadow-[0_3px_10px_rgba(20,21,24,0.06)] transition-colors">
+                <span class="circle-check is-checked mt-0.5 shrink-0" aria-hidden="true"><span class="circle-check-icon material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;">check</span></span>
+                <div class="flex-1 flex flex-col gap-1 min-w-0">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">3.1: Raw Agent Loop &amp; Resilient System Integration</span>
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-mono text-label-sm" data-design-text-token="label-sm">Primary</span>
+                    <span class="font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2/4 criteria</span>
+                  </div>
+                </div>
+              </button>
+
+              <button type="button" onclick="selectModule(this, &#39;3.1: Context Engineering &amp; Compaction&#39;, &#39;Queued&#39;)" class="group module-item w-full text-left rounded-md bg-surface/80 hover:bg-surface border border-outline-variant px-2.5 py-2 flex items-start gap-2.5 transition-colors">
+                <span class="circle-check mt-0.5 shrink-0" aria-hidden="true"><span class="circle-check-icon material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;">check</span></span>
+                <div class="flex-1 flex flex-col gap-1 min-w-0">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">3.1: Context Engineering &amp; Compaction</span>
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-mono text-label-sm" data-design-text-token="label-sm">Primary</span>
+                    <span class="font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">0/4 criteria</span>
+                  </div>
+                </div>
+              </button>
+
+              <button type="button" onclick="selectModule(this, &#39;3.2: MCP &amp; Human-in-the-Loop (HITL)&#39;, &#39;Queued&#39;)" class="group module-item w-full text-left rounded-md bg-surface/80 hover:bg-surface border border-outline-variant px-2.5 py-2 flex items-start gap-2.5 transition-colors">
+                <span class="circle-check mt-0.5 shrink-0" aria-hidden="true"><span class="circle-check-icon material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;">check</span></span>
+                <div class="flex-1 flex flex-col gap-1 min-w-0">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">3.2: MCP &amp; Human-in-the-Loop (HITL)</span>
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-mono text-label-sm" data-design-text-token="label-sm">Primary</span>
+                    <span class="font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">0/3 criteria</span>
+                  </div>
+                </div>
+              </button>
+
+              <button type="button" onclick="selectModule(this, &#39;3.2: Clinical / Billing Review Mode&#39;, &#39;Optional&#39;)" class="group module-item w-full text-left rounded-md bg-surface/80 hover:bg-surface border border-outline-variant px-2.5 py-2 flex items-start gap-2.5 transition-colors">
+                <span class="circle-check mt-0.5 shrink-0" aria-hidden="true"><span class="circle-check-icon material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;">check</span></span>
+                <div class="flex-1 flex flex-col gap-1 min-w-0">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">3.2: Clinical / Billing Review Mode</span>
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-mono text-label-sm" data-design-text-token="label-sm">Optional</span>
+                    <span class="font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">0/2 criteria</span>
+                  </div>
+                </div>
+              </button>
+
+              <button type="button" class="w-full inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-full bg-surface border border-outline-variant hover:bg-surface-container-low text-on-surface font-label text-label-sm transition-colors">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-sm">Add Chapter</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4: Queued (0%) -->
+          <button type="button" class="w-full text-left rounded-md bg-surface-container-low/90 hover:bg-surface-container border border-outline-variant p-2 flex flex-col gap-1.5 transition-colors">
+            <div class="w-full flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="relative w-7 h-7 shrink-0 flex items-center justify-center">
+                  <svg class="w-7 h-7 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" class="text-surface-container-high"></circle>
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="88" class="text-outline"></circle>
+                  </svg>
+                  <span class="absolute font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">4</span>
+                </div>
+                <span class="font-body text-body-md text-on-surface-variant truncate" data-design-text-token="body-md">Inference Optimization, Privacy &amp; Distillation</span>
+              </div>
+              <span class="font-mono text-label-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">0/6</span>
+            </div>
+            <div class="w-full h-1 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full w-0 bg-primary rounded-full"></div></div>
+          </button>
+
+          <!-- 5: Queued (0%) -->
+          <button type="button" class="w-full text-left rounded-md bg-surface-container-low/90 hover:bg-surface-container border border-outline-variant p-2 flex flex-col gap-1.5 transition-colors">
+            <div class="w-full flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="relative w-7 h-7 shrink-0 flex items-center justify-center">
+                  <svg class="w-7 h-7 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" class="text-surface-container-high"></circle>
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="88" class="text-outline"></circle>
+                  </svg>
+                  <span class="absolute font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">5</span>
+                </div>
+                <span class="font-body text-body-md text-on-surface-variant truncate" data-design-text-token="body-md">Forward Deployed Engineering (Evals &amp; Security)</span>
+              </div>
+              <span class="font-mono text-label-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">0/8</span>
+            </div>
+            <div class="w-full h-1 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full w-0 bg-primary rounded-full"></div></div>
+          </button>
+
+          <!-- 6: Queued (0%) -->
+          <button type="button" class="w-full text-left rounded-md bg-surface-container-low/90 hover:bg-surface-container border border-outline-variant p-2 flex flex-col gap-1.5 transition-colors">
+            <div class="w-full flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="relative w-7 h-7 shrink-0 flex items-center justify-center">
+                  <svg class="w-7 h-7 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" class="text-surface-container-high"></circle>
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="88" class="text-outline"></circle>
+                  </svg>
+                  <span class="absolute font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">6</span>
+                </div>
+                <span class="font-body text-body-md text-on-surface-variant truncate" data-design-text-token="body-md">End-to-End Capstone</span>
+              </div>
+              <span class="font-mono text-label-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">0/10</span>
+            </div>
+            <div class="w-full h-1 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full w-0 bg-primary rounded-full"></div></div>
+          </button>
+        </nav>
+      </aside>
+
+      <!-- 3. HIGH-DENSITY RIGHT-HAND DETAIL WORKSPACE -->
+      <main id="workspace-main" class="lg:col-span-8 xl:col-span-9 flex flex-col gap-3">
+        <!-- Compact Chapter Header Card -->
+        <section class="rounded-xl bg-surface/86 glass-iridescent p-3.5 border border-outline-variant flex flex-col gap-2.5">
+          <!-- Row 1: High-Contrast Module Tag + Full-Width Chapter Title + Quick Actions -->
+          <div class="flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 flex-1 min-w-0">
+              <span id="active-chapter-num" class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-mono text-title-md tabular-nums shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] shrink-0" data-design-text-token="title-md">3.1</span>
+              <h1 id="active-chapter-title" class="font-headline text-headline-md text-on-surface text-balance min-w-0" data-design-text-token="headline-md">
+                Raw Agent Loop &amp; Resilient System Integration
+              </h1>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" aria-label="Edit chapter title" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface border border-outline-variant transition-colors shrink-0">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" aria-label="Delete chapter" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-error-container border border-outline-variant transition-colors shrink-0">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 2: Contiguous Timeline Block + Unified Frosted-Glass Action Bar & Topic Tags -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant">
+            <!-- Contiguous Timeline Block: Dates + 8-day sprint + 2/4 criteria verified -->
+            <div class="inline-flex flex-wrap items-center rounded-full bg-surface-container-low/95 border border-outline-variant shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] divide-x divide-outline-variant overflow-hidden">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1">
+                <button type="button" class="inline-flex items-center gap-1 font-mono text-label-sm text-on-surface tabular-nums hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">calendar_today</span>
+                  <span data-design-text-token="label-sm">Dec 14</span>
+                </button>
+                <span class="text-on-surface-variant font-mono text-label-sm" aria-hidden="true">→</span>
+                <button type="button" class="inline-flex items-center gap-1 font-mono text-label-sm text-on-surface tabular-nums hover:text-primary transition-colors">
+                  <span data-design-text-token="label-sm">Dec 22, 2026</span>
+                </button>
+              </div>
+              <span class="px-2.5 py-1 font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">8-day sprint</span>
+              <span class="px-2.5 py-1 bg-surface/85 font-mono text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">2/4 criteria verified</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <!-- Unified Frosted-Glass Status & Priority Action Bar -->
+              <div class="inline-flex items-center rounded-full bg-surface-container-low/95 border border-outline-variant status-glow-active overflow-hidden divide-x divide-outline-variant" role="group" aria-label="Chapter status and priority">
+                <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 bg-tertiary-container/80 hover:bg-tertiary-container text-on-tertiary-container font-label text-label-sm transition-colors">
+                  <span id="active-chapter-status" data-design-text-token="label-sm">In Progress</span>
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">expand_more</span>
+                </button>
+                <button type="button" class="px-2.5 py-1 bg-surface/85 hover:bg-surface-container text-on-surface font-mono text-label-sm transition-colors" data-design-text-token="label-sm">Primary</button>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-mono text-label-sm" data-design-text-token="label-sm">Agents</span>
+              <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-mono text-label-sm" data-design-text-token="label-sm">ReAct</span>
+              <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-mono text-label-sm" data-design-text-token="label-sm">Python</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dense Main Content Card (Topic + Guidelines side-by-side, 2x2 Requirements Grid) -->
+        <section class="rounded-xl bg-surface/86 glass-iridescent p-3.5 border border-outline-variant flex flex-col gap-3">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 pb-3 border-b border-outline-variant">
+            <div class="lg:col-span-5 flex flex-col gap-1.5 pr-0 lg:pr-3 lg:border-r border-outline-variant">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Main Topic</h2>
+                <button type="button" aria-label="Edit main topic" class="text-on-surface-variant hover:text-on-surface transition-colors">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                </button>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Build a zero-framework ReAct agent loop in pure Python with explicit state transitions, deterministic tool-call parsing, exponential backoff retries, and circuit-breaker fallbacks for flaky external APIs.
+              </p>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Guidelines</h2>
+                <button type="button" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant hover:bg-surface-container text-on-surface font-label text-label-sm transition-colors">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">add</span>
+                  <span data-design-text-token="label-sm">Add Guideline</span>
+                </button>
+              </div>
+              <ul class="flex flex-col gap-1 text-body-md text-on-surface-variant list-disc pl-4">
+                <li data-design-text-token="body-md">Avoid agent orchestration frameworks; write the raw Thought → Action → Observation loop explicitly.</li>
+                <li data-design-text-token="body-md">Validate every tool JSON payload with strict Pydantic schemas before execution.</li>
+                <li data-design-text-token="body-md">Cap max loop iterations at <span class="font-mono text-mono-sm text-on-surface tabular-nums">8</span> and emit structured trace spans on every step.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Requirements &amp; Done Criteria</h2>
+              <button type="button" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant hover:bg-surface-container text-on-surface font-label text-label-sm transition-colors">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-sm">Add Requirement</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+              <button type="button" onclick="toggleCriterion(this)" class="group text-left flex items-start gap-2.5 p-2.5 rounded-md bg-surface-container-low hover:bg-surface-container border border-outline-variant transition-colors">
+                <span class="crit-check circle-check is-checked mt-0.5 shrink-0" aria-hidden="true"><span class="circle-check-icon material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;">check</span></span>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">CORE</span>
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Typed ReAct loop with bounded retry &amp; timeout</span>
+                </div>
+              </button>
+
+              <button type="button" onclick="toggleCriterion(this)" class="group text-left flex items-start gap-2.5 p-2.5 rounded-md bg-surface-container-low hover:bg-surface-container border border-outline-variant transition-colors">
+                <span class="crit-check circle-check is-checked mt-0.5 shrink-0" aria-hidden="true"><span class="circle-check-icon material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;">check</span></span>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-mono text-label-sm text-on-secondary-container" data-design-text-token="label-sm">TOPICS</span>
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Idempotency keys &amp; dead-letter error handling</span>
+                </div>
+              </button>
+
+              <button type="button" onclick="toggleCriterion(this)" class="group text-left flex items-start gap-2.5 p-2.5 rounded-md bg-surface-container-low hover:bg-surface-container border border-outline-variant transition-colors">
+                <span class="crit-check circle-check mt-0.5 shrink-0" aria-hidden="true"><span class="circle-check-icon material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;">check</span></span>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-mono text-label-sm text-on-tertiary-container" data-design-text-token="label-sm">MINI-BUILD</span>
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">CLI triage agent recovering from simulated <span class="font-mono text-mono-sm text-on-surface tabular-nums">429/503</span> faults</span>
+                </div>
+              </button>
+
+              <button type="button" onclick="toggleCriterion(this)" class="group text-left flex items-start gap-2.5 p-2.5 rounded-md bg-surface-container-low hover:bg-surface-container border border-outline-variant transition-colors">
+                <span class="crit-check circle-check mt-0.5 shrink-0" aria-hidden="true"><span class="circle-check-icon material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;">check</span></span>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">DONE CRITERIA</span>
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md"><span class="font-mono text-mono-sm text-on-surface tabular-nums">100%</span> pass on <span class="font-mono text-mono-sm text-on-surface tabular-nums">12</span> chaos-injected integration tests</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dense Notes & Per-Note Calendar Section -->
+        <section id="schedule" class="rounded-xl bg-surface/86 glass-iridescent p-3.5 border border-outline-variant flex flex-col gap-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Chapter Notes &amp; Schedule</h2>
+              <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">3 notes</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openNoteModal()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-sm transition-colors">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-sm">New Note</span>
+              </button>
+              <a href="../full-calendar/FullCalendar.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-sm transition-colors">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">calendar_month</span>
+                <span data-design-text-token="label-sm">Full Calendar</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
+            <!-- Left Column: 3 Compact Note Cards -->
+            <div id="notes-list" class="lg:col-span-7 flex flex-col gap-2">
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-container-low p-2.5 border border-outline-variant flex flex-col gap-1">
+                <header class="flex items-start justify-between gap-2">
+                  <h3 class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">Backoff &amp; Jitter State Machine</h3>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <span class="px-2 py-0.5 rounded-full bg-accent text-on-accent font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">Dec 18 → Dec 20</span>
+                    <button type="button" aria-label="Edit note" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button>
+                    <button type="button" aria-label="Delete note" class="text-on-surface-variant hover:text-on-error-container"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span></button>
+                  </div>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  <code class="font-mono text-mono-sm text-on-surface bg-surface-container px-1 py-0.5 rounded">full_jitter(base=0.4s, cap=12s)</code> prevents thundering-herd retries when upstream LLM endpoints return <span class="font-mono text-mono-sm text-on-surface tabular-nums">429</span>.
+                </p>
+              </article>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-container-low p-2.5 border border-outline-variant flex flex-col gap-1">
+                <header class="flex items-start justify-between gap-2">
+                  <h3 class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">Chaos Test Harness Notes</h3>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <span class="px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">Dec 21 → Dec 22</span>
+                    <button type="button" aria-label="Edit note" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button>
+                    <button type="button" aria-label="Delete note" class="text-on-surface-variant hover:text-on-error-container"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span></button>
+                  </div>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Verify malformed tool arguments trigger self-correction observation rather than crashing the runner.
+                </p>
+              </article>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-container-low p-2.5 border border-outline-variant flex flex-col gap-1">
+                <header class="flex items-start justify-between gap-2">
+                  <h3 class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">Tool Schema Pydantic Guards</h3>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">Dec 16 → Dec 17</span>
+                    <button type="button" aria-label="Edit note" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button>
+                    <button type="button" aria-label="Delete note" class="text-on-surface-variant hover:text-on-error-container"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span></button>
+                  </div>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Strict <code class="font-mono text-mono-sm text-on-surface bg-surface-container px-1 py-0.5 rounded">ConfigDict(extra=&#39;forbid&#39;)</code> catches hallucinated tool keys before dispatch.
+                </p>
+              </article>
+            </div>
+
+            <!-- Right Column: Compact Solar-Lavender Mesh Mini-Calendar Widget -->
+            <div class="lg:col-span-5 rounded-lg mesh-card-solar p-3 border border-outline-variant flex flex-col justify-between gap-1.5">
+              <div class="flex items-center justify-between">
+                <div class="flex items-baseline gap-1.5">
+                  <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">December</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2026</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button type="button" aria-label="Previous month" class="w-6 h-6 rounded-full bg-surface text-on-surface inline-flex items-center justify-center shadow-[0_2px_6px_rgba(20,21,24,0.06)]"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">chevron_left</span></button>
+                  <button type="button" aria-label="Next month" class="w-6 h-6 rounded-full bg-surface text-on-surface inline-flex items-center justify-center shadow-[0_2px_6px_rgba(20,21,24,0.06)]"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">chevron_right</span></button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-7 gap-1 text-center font-mono text-label-sm text-on-surface-variant">
+                <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+              </div>
+
+              <div class="grid grid-cols-7 gap-1 text-center font-mono text-label-sm tabular-nums">
+                <span class="py-1 text-on-surface-variant">30</span>
+                <span class="py-1 text-on-surface">1</span>
+                <span class="py-1 text-on-surface">2</span>
+                <span class="py-1 text-on-surface">3</span>
+                <span class="py-1 text-on-surface">4</span>
+                <span class="py-1 text-on-surface">5</span>
+                <span class="py-1 text-on-surface">6</span>
+
+                <span class="py-1 text-on-surface">7</span>
+                <span class="py-1 text-on-surface">8</span>
+                <span class="py-1 text-on-surface">9</span>
+                <span class="py-1 text-on-surface">10</span>
+                <span class="py-1 text-on-surface">11</span>
+                <span class="py-1 text-on-surface">12</span>
+                <span class="py-1 text-on-surface">13</span>
+
+                <span class="py-1 rounded-l-full bg-secondary-container text-on-secondary-container font-semibold cal-glow-secondary">14</span>
+                <span class="py-1 bg-secondary-container/70 text-on-secondary-container">15</span>
+                <span class="py-1 bg-secondary-container/70 text-on-secondary-container">16</span>
+                <span class="py-1 bg-secondary-container/70 text-on-secondary-container font-bold">17</span>
+                <span class="py-1 rounded-l-full bg-primary text-on-primary font-bold cal-glow-primary">18</span>
+                <span class="py-1 bg-surface/80 text-on-surface font-semibold">19</span>
+                <span class="py-1 rounded-r-full bg-primary text-on-primary font-bold cal-glow-primary">20</span>
+
+                <span class="py-1 rounded-l-full bg-tertiary-container text-on-tertiary-container font-semibold cal-glow-tertiary">21</span>
+                <span class="py-1 rounded-r-full bg-tertiary text-on-tertiary font-bold cal-glow-tertiary">22</span>
+                <span class="py-1 text-on-surface">23</span>
+                <span class="py-1 text-on-surface">24</span>
+                <span class="py-1 text-on-surface">25</span>
+                <span class="py-1 text-on-surface">26</span>
+                <span class="py-1 text-on-surface">27</span>
+              </div>
+
+              <div class="flex items-center justify-between pt-1.5 border-t border-outline-variant font-mono text-label-sm text-on-surface">
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-secondary cal-glow-secondary"></span>Chapter</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary cal-glow-primary"></span>Note 1</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-tertiary cal-glow-tertiary"></span>Note 2</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Interactive New Note Modal -->
+  <div id="new-note-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-primary/25 backdrop-blur-md">
+    <div class="w-full max-w-lg rounded-xl bg-surface p-gutter-lg border border-outline-variant shadow-[0_24px_64px_rgba(20,21,24,0.16)] flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">New Chapter Note</h2>
+        <button type="button" onclick="closeNoteModal()" aria-label="Close modal" class="w-8 h-8 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-1">
+          <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Note Title</span>
+          <input id="note-title-input" type="text" placeholder="e.g. Tool Schema Validation" class="rounded-md bg-surface-container-low border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Start Date</span>
+            <input id="note-start-input" type="text" value="Dec 23" class="rounded-md bg-surface-container-low border border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">End Date</span>
+            <input id="note-end-input" type="text" value="Dec 25" class="rounded-md bg-surface-container-low border border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-0">
+          </label>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Markdown Note</span>
+          <textarea id="note-body-input" rows="3" placeholder="Capture implementation notes or test edge cases..." class="rounded-md bg-surface-container-low border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-0"></textarea>
+        </label>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+        <button type="button" onclick="closeNoteModal()" class="px-gutter-md py-2 rounded-full bg-surface-container text-on-surface font-label text-label-sm">Cancel</button>
+        <button type="button" onclick="saveNewNote()" class="px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleCurriculumMap() {
+      var sidebar = document.getElementById('curriculum-map-sidebar');
+      var main = document.getElementById('workspace-main');
+      var btn = document.getElementById('map-toggle-btn');
+      var icon = document.getElementById('map-toggle-icon');
+      var label = document.getElementById('map-toggle-label');
+      var isCollapsed = sidebar.hasAttribute('hidden');
+
+      if (isCollapsed) {
+        sidebar.removeAttribute('hidden');
+        main.classList.remove('lg:col-span-12', 'xl:col-span-12');
+        main.classList.add('lg:col-span-8', 'xl:col-span-9');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+        if (icon) icon.textContent = 'left_panel_close';
+        if (label) label.textContent = 'Hide Map';
+      } else {
+        sidebar.setAttribute('hidden', '');
+        main.classList.remove('lg:col-span-8', 'xl:col-span-9');
+        main.classList.add('lg:col-span-12', 'xl:col-span-12');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        if (icon) icon.textContent = 'left_panel_open';
+        if (label) label.textContent = 'Show Map';
+      }
+    }
+
+    function toggleTopHeader() {
+      var header = document.getElementById('top-header');
+      var topSlot = document.getElementById('header-icon-slot');
+      var phasesDock = document.getElementById('phases-icon-dock');
+      var btn = document.getElementById('header-collapse-btn');
+      var isCollapsed = header.classList.contains('is-collapsed');
+      var firstRect = btn.getBoundingClientRect();
+
+      if (isCollapsed) {
+        header.classList.remove('is-collapsed');
+        phasesDock.setAttribute('hidden', '');
+        topSlot.appendChild(btn);
+        btn.setAttribute('aria-expanded', 'true');
+        btn.setAttribute('title', 'Collapse Curriculum OS Header');
+      } else {
+        header.classList.add('is-collapsed');
+        phasesDock.removeAttribute('hidden');
+        phasesDock.appendChild(btn);
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('title', 'Expand Curriculum OS Header');
+      }
+
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      var lastRect = btn.getBoundingClientRect();
+      var dx = firstRect.left - lastRect.left;
+      var dy = firstRect.top - lastRect.top;
+      if (dx !== 0 || dy !== 0) {
+        btn.style.transition = 'none';
+        btn.style.transform = 'translate3d(' + dx + 'px, ' + dy + 'px, 0) scale(1.06)';
+        void btn.offsetWidth;
+        btn.style.transition = 'transform 280ms cubic-bezier(0.2, 0, 0, 1)';
+        btn.style.transform = 'translate3d(0, 0, 0) scale(1)';
+      }
+    }
+
+    function toggleThemeMenu() {
+      var pop = document.getElementById('theme-popover');
+      if (!pop) return;
+      if (pop.hasAttribute('hidden')) pop.removeAttribute('hidden');
+      else pop.setAttribute('hidden', '');
+    }
+
+    function setSchema(name, btn) {
+      var layer = document.getElementById('schema-gradient-layer');
+      layer.classList.remove('bg-schema-solar', 'bg-schema-rose', 'bg-schema-mint', 'bg-schema-mist');
+      layer.classList.add('bg-schema-' + name);
+      document.querySelectorAll('.schema-btn').forEach(function (el) {
+        el.classList.remove('bg-primary', 'text-on-primary');
+        el.classList.add('text-on-surface-variant');
+      });
+      btn.classList.remove('text-on-surface-variant');
+      btn.classList.add('bg-primary', 'text-on-primary');
+    }
+
+    function togglePhase3() {
+      var list = document.getElementById('phase-3-chapters');
+      var btn = document.getElementById('phase-3-toggle');
+      if (!list || !btn) return;
+      var isCollapsed = list.hasAttribute('hidden');
+      if (isCollapsed) {
+        list.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        list.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function selectModule(btn, title, status) {
+      document.querySelectorAll('.module-item').forEach(function (el) {
+        el.classList.remove('bg-surface', 'border-primary/40');
+        el.classList.add('bg-surface/80', 'border-outline-variant');
+      });
+      btn.classList.remove('bg-surface/80', 'border-outline-variant');
+      btn.classList.add('bg-surface', 'border-primary/40');
+      var parts = title.split(': ');
+      var numEl = document.getElementById('active-chapter-num');
+      if (parts.length > 1 && numEl) {
+        numEl.textContent = parts[0];
+        document.getElementById('active-chapter-title').textContent = parts.slice(1).join(': ');
+      } else {
+        document.getElementById('active-chapter-title').textContent = title;
+      }
+      document.getElementById('active-chapter-status').textContent = status;
+    }
+
+    function toggleCriterion(btn) {
+      var check = btn.querySelector('.crit-check');
+      if (check) check.classList.toggle('is-checked');
+    }
+
+    function openNoteModal() {
+      document.getElementById('new-note-modal').removeAttribute('hidden');
+    }
+    function closeNoteModal() {
+      document.getElementById('new-note-modal').setAttribute('hidden', '');
+    }
+    function saveNewNote() {
+      var title = document.getElementById('note-title-input').value.trim() || 'Untitled Note';
+      var start = document.getElementById('note-start-input').value.trim() || 'Dec 23';
+      var end = document.getElementById('note-end-input').value.trim() || 'Dec 25';
+      var body = document.getElementById('note-body-input').value.trim() || 'Structured notes for 3.1 implementation.';
+      var card = document.createElement('article');
+      card.className = 'rounded-lg bg-surface-container-low p-2.5 border border-outline-variant flex flex-col gap-1';
+      card.innerHTML = '<header class="flex items-start justify-between gap-2"><h3 class="font-title text-label-lg text-on-surface">' + title + '</h3><span class="px-2 py-0.5 rounded-full bg-accent text-on-accent font-mono text-label-sm tabular-nums">' + start + ' → ' + end + '</span></header><p class="font-body text-body-md text-on-surface-variant">' + body + '</p>';
+      document.getElementById('notes-list').prepend(card);
+      closeNoteModal();
+    }
+  </script>
+
+
+</body></html>

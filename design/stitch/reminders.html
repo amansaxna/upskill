@@ -1,0 +1,503 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reminders Drawer &amp; Target CRUD — Curriculum OS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2f9826eb9cad0aae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#141518',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2A2C32',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#F47A92',
+        'on-secondary': '#373737',
+        'secondary-container': '#FDE8ED',
+        'on-secondary-container': '#7A1E34',
+        'tertiary': '#7A5AF8',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#EDE6FE',
+        'on-tertiary-container': '#3B228A',
+        'accent': '#FFD859',
+        'on-accent': '#141518',
+        'error': '#E5484D',
+        'on-error': '#181818',
+        'error-container': '#FFE5E5',
+        'on-error-container': '#8C1D22',
+        'background': '#F4F4F6',
+        'on-background': '#141518',
+        'surface': '#FFFFFF',
+        'surface-dim': '#EAECEF',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F8FA',
+        'surface-container': '#F1F2F5',
+        'surface-container-high': '#E7E9EE',
+        'surface-container-highest': '#DCDFE6',
+        'on-surface': '#141518',
+        'on-surface-variant': '#5C606B',
+        'outline': '#737782',
+        'outline-variant': '#E2E4EA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '22px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-md': ['19px', { lineHeight: '25px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '-0.05px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+
+    @keyframes meshDrift {
+      0% { transform: translate3d(0px, 0px, 0) scale(1); }
+      50% { transform: translate3d(16px, -12px, 0) scale(1.03); }
+      100% { transform: translate3d(-12px, 10px, 0) scale(1); }
+    }
+    @keyframes causticSweep {
+      0% { transform: translate3d(-3%, -2%, 0); opacity: 0.4; }
+      50% { transform: translate3d(3%, 2%, 0); opacity: 0.65; }
+      100% { transform: translate3d(-2%, 3%, 0); opacity: 0.45; }
+    }
+    .motion-mesh-drift { animation: meshDrift 20s ease-in-out infinite alternate; will-change: transform; }
+    .motion-caustic-sweep { animation: causticSweep 24s ease-in-out infinite alternate; will-change: transform, opacity; }
+
+    .bg-schema-solar {
+      background:
+        radial-gradient(ellipse 70% 65% at 18% 18%, rgba(233, 220, 250, 0.72) 0%, rgba(233, 220, 250, 0.44) 28%, rgba(233, 220, 250, 0.16) 54%, rgba(233, 220, 250, 0) 78%),
+        radial-gradient(ellipse 72% 68% at 82% 76%, rgba(255, 216, 89, 0.46) 0%, rgba(255, 216, 89, 0.26) 30%, rgba(255, 225, 130, 0.1) 56%, rgba(255, 216, 89, 0) 80%),
+        radial-gradient(ellipse 85% 75% at 50% 48%, rgba(255, 255, 255, 0.78) 0%, rgba(250, 249, 252, 0.42) 45%, rgba(244, 244, 246, 0) 82%),
+        #F4F4F6;
+    }
+    .bg-schema-rose {
+      background:
+        radial-gradient(ellipse 72% 66% at 76% 24%, rgba(244, 122, 146, 0.36) 0%, rgba(244, 145, 165, 0.2) 30%, rgba(250, 212, 220, 0.08) 58%, rgba(246, 243, 245, 0) 82%),
+        radial-gradient(ellipse 70% 68% at 22% 78%, rgba(250, 212, 220, 0.62) 0%, rgba(250, 222, 228, 0.34) 32%, rgba(246, 243, 245, 0) 76%),
+        radial-gradient(ellipse 80% 70% at 50% 48%, rgba(255, 255, 255, 0.74) 0%, rgba(250, 247, 248, 0.35) 48%, rgba(246, 243, 245, 0) 82%),
+        #F6F3F5;
+    }
+    .bg-schema-mint, .bg-schema-mist {
+      background:
+        radial-gradient(ellipse 72% 66% at 24% 22%, rgba(167, 243, 208, 0.56) 0%, rgba(188, 246, 219, 0.32) 30%, rgba(209, 250, 229, 0.12) 56%, rgba(243, 248, 246, 0) 80%),
+        radial-gradient(ellipse 70% 68% at 80% 78%, rgba(209, 250, 229, 0.66) 0%, rgba(224, 252, 238, 0.34) 34%, rgba(243, 248, 246, 0) 78%),
+        radial-gradient(ellipse 82% 72% at 50% 48%, rgba(255, 255, 255, 0.76) 0%, rgba(246, 250, 248, 0.36) 46%, rgba(243, 248, 246, 0) 82%),
+        #F3F8F6;
+    }
+    .bg-caustic-sheen {
+      background:
+        radial-gradient(ellipse 68% 58% at 26% 30%, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.34) 32%, rgba(255, 255, 255, 0.1) 58%, rgba(255, 255, 255, 0) 80%),
+        radial-gradient(ellipse 65% 56% at 72% 74%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.24) 34%, rgba(255, 255, 255, 0.06) 60%, rgba(255, 255, 255, 0) 82%);
+    }
+    .mesh-card-solar {
+      background:
+        radial-gradient(ellipse 80% 75% at 78% 58%, rgba(255, 214, 70, 0.52) 0%, rgba(255, 224, 118, 0.32) 32%, rgba(248, 226, 210, 0.16) 60%, rgba(236, 226, 252, 0) 85%),
+        radial-gradient(ellipse 85% 80% at 20% 25%, rgba(236, 226, 252, 0.74) 0%, rgba(244, 238, 254, 0.45) 42%, rgba(255, 255, 255, 0.88) 100%);
+    }
+    .todo-progress-gradient {
+      background:
+        radial-gradient(ellipse 75% 120% at calc(var(--todo-pct, 50%) * 0.65) 50%, rgba(255, 216, 89, 0.86) 0%, rgba(255, 229, 128, 0.52) 38%, rgba(255, 255, 255, 0.18) 72%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(ellipse 75% 120% at 88% 50%, rgba(167, 243, 208, 0.88) 0%, rgba(209, 250, 229, 0.54) 42%, rgba(255, 255, 255, 0.9) 85%, #FFFFFF 100%);
+    }
+
+    .circle-check {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: rgba(241, 242, 245, 0.92);
+      border: 1.5px solid #D5D8E0;
+      color: #FFFFFF;
+      box-shadow: inset 0 1px 2px rgba(20, 21, 24, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+      transition: background 200ms cubic-bezier(0.2, 0, 0, 1), border-color 200ms ease, box-shadow 200ms ease, transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .circle-check-icon {
+      font-size: 12px !important;
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 160ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .circle-check.is-checked {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.95), rgba(52, 211, 153, 0.96));
+      border-color: rgba(16, 185, 129, 0.72);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 10px rgba(16, 185, 129, 0.45);
+    }
+    .circle-check.is-checked .circle-check-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .group:active .circle-check {
+      transform: scale(0.9);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .motion-mesh-drift, .motion-caustic-sweep { animation: none; }
+      .circle-check, .circle-check-icon { transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-screen w-full overflow-hidden flex">
+    <!-- Animated Dimmed & Blurred Light Alabaster Workspace Background -->
+    <div id="schema-gradient-layer" class="fixed inset-0 z-0 pointer-events-none select-none bg-schema-solar motion-mesh-drift" aria-hidden="true"></div>
+    <div class="fixed inset-0 z-0 pointer-events-none bg-caustic-sheen motion-caustic-sweep" aria-hidden="true"></div>
+    <div class="fixed inset-0 z-0 pointer-events-none select-none p-3 opacity-45 blur-[2px] flex flex-col gap-3" aria-hidden="true">
+      <div class="h-12 rounded-xl bg-surface border border-outline-variant"></div>
+      <div class="grid grid-cols-12 gap-3">
+        <div class="col-span-3 h-[720px] rounded-xl bg-surface border border-outline-variant"></div>
+        <div class="col-span-9 flex flex-col gap-3">
+          <div class="h-24 rounded-xl bg-surface border border-outline-variant"></div>
+          <div class="h-[580px] rounded-xl bg-surface border border-outline-variant"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dense Right-Side Frosted Reminders & Target CRUD Slide-Over Drawer -->
+    <aside aria-label="Reminders and Target Schedule" class="relative z-20 ml-auto min-h-screen w-full max-w-2xl bg-surface/92 backdrop-blur-2xl border-l border-outline-variant shadow-[inset_1px_0_0_rgba(255,255,255,0.9),-20px_0_56px_rgba(20,21,24,0.12)] p-4 flex flex-col gap-3">
+      <header class="flex items-center justify-between gap-3 pb-2.5 border-b border-outline-variant">
+        <div class="flex items-center gap-2">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Reminders &amp; Target</h1>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-error text-on-error font-mono tabular-nums text-label-sm">
+            <span data-design-text-token="label-sm">4</span>
+          </span>
+          <a id="drawer-todo-pill" href="#drawer-todo-list" style="--todo-pct: 50%;" class="group inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full todo-progress-gradient backdrop-blur-md border border-outline-variant text-on-surface font-label text-label-sm hover:brightness-[0.98] transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_2px_8px_rgba(20,21,24,0.06)]">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">checklist</span>
+            <span class="group-hover:hidden" data-design-text-token="label-sm">To-Do</span>
+            <span class="hidden group-hover:inline" data-design-text-token="label-sm">Crushing It!</span>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="openReminderModal()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container transition-colors">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-sm">New Reminder</span>
+          </button>
+          <a href="../curriculum-workspace/CurriculumWorkspace.html" aria-label="Close Reminders Drawer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">close</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Compact Filter + 3-Schema Switcher Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant">
+        <div class="inline-flex items-center gap-1" role="group" aria-label="Reminder filters">
+          <button type="button" class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">All (4)</button>
+          <button type="button" class="px-2.5 py-0.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Critical</button>
+          <button type="button" class="px-2.5 py-0.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Daily</button>
+        </div>
+        <div class="inline-flex items-center gap-1" role="group" aria-label="Background color schema">
+          <span class="font-mono text-label-sm text-on-surface-variant pr-1" data-design-text-token="label-sm">Schema:</span>
+          <button type="button" onclick="setSchema(&#39;solar&#39;, this)" class="schema-btn px-2 py-0.5 rounded-full bg-primary text-on-primary font-mono text-label-sm transition-colors" data-design-text-token="label-sm">Solar</button>
+          <button type="button" onclick="setSchema(&#39;rose&#39;, this)" class="schema-btn px-2 py-0.5 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-label-sm transition-colors" data-design-text-token="label-sm">Rose</button>
+          <button type="button" onclick="setSchema(&#39;mist&#39;, this)" class="schema-btn px-2 py-0.5 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-label-sm transition-colors" data-design-text-token="label-sm">Mist</button>
+        </div>
+      </div>
+
+      <!-- Dense Target CRUD Panel (Luminous Solar Mesh Card) -->
+      <section class="rounded-lg mesh-card-solar p-3 border border-outline-variant flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-label-sm text-on-surface uppercase" data-design-text-token="label-sm">Target Schedule CRUD</span>
+          <span class="font-mono text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">42 Days Left · 4.2 items/wk</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-end">
+          <label class="flex flex-col gap-0.5">
+            <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Target Date</span>
+            <input type="text" value="Jan 31, 2027" class="rounded-md bg-surface/90 border border-outline-variant px-2.5 py-1 font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-0.5">
+            <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Daily Pace</span>
+            <input type="text" value="2h / day" class="rounded-md bg-surface/90 border border-outline-variant px-2.5 py-1 font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-0">
+          </label>
+          <div class="flex items-center justify-end gap-1.5">
+            <button type="button" class="px-2.5 py-1.5 rounded-full bg-surface text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors">
+              <span data-design-text-token="label-sm">Reset</span>
+            </button>
+            <button type="button" class="px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container transition-colors">
+              <span data-design-text-token="label-sm">Save Target</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Synced Daily To-Do List (Dec 17) -->
+      <section aria-label="Daily To-Do Items" class="rounded-lg bg-surface-container-low p-3 border border-outline-variant flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-label-sm text-on-surface uppercase" data-design-text-token="label-sm">Daily To-Do · Dec 17</span>
+          <span id="drawer-todo-count" class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">2/4 done</span>
+        </div>
+        <div id="drawer-todo-list" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+          <button type="button" onclick="toggleDrawerTodo(this)" class="drawer-todo-item group text-left flex items-start gap-2 p-2 rounded-md bg-surface border border-outline-variant hover:bg-surface-container transition-colors">
+            <span class="todo-check circle-check is-checked mt-0.5 shrink-0" aria-hidden="true"><span class="circle-check-icon material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;">check</span></span>
+            <span class="todo-text font-body text-body-md text-on-surface-variant line-through" data-design-text-token="body-md">Wire Pydantic tool-call validator</span>
+          </button>
+          <button type="button" onclick="toggleDrawerTodo(this)" class="drawer-todo-item group text-left flex items-start gap-2 p-2 rounded-md bg-surface border border-outline-variant hover:bg-surface-container transition-colors">
+            <span class="todo-check circle-check is-checked mt-0.5 shrink-0" aria-hidden="true"><span class="circle-check-icon material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;">check</span></span>
+            <span class="todo-text font-body text-body-md text-on-surface-variant line-through" data-design-text-token="body-md">Benchmark jitter under 429 bursts</span>
+          </button>
+          <button type="button" onclick="toggleDrawerTodo(this)" class="drawer-todo-item group text-left flex items-start gap-2 p-2 rounded-md bg-surface border border-outline-variant hover:bg-surface-container transition-colors">
+            <span class="todo-check circle-check mt-0.5 shrink-0" aria-hidden="true"><span class="circle-check-icon material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;">check</span></span>
+            <span class="todo-text font-body text-body-md text-on-surface" data-design-text-token="body-md">Run 12 chaos integration tests</span>
+          </button>
+          <button type="button" onclick="toggleDrawerTodo(this)" class="drawer-todo-item group text-left flex items-start gap-2 p-2 rounded-md bg-surface border border-outline-variant hover:bg-surface-container transition-colors">
+            <span class="todo-check circle-check mt-0.5 shrink-0" aria-hidden="true"><span class="circle-check-icon material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;">check</span></span>
+            <span class="todo-text font-body text-body-md text-on-surface" data-design-text-token="body-md">Draft 32k compaction summary spec</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- High-Density List of 4 Reminder Cards -->
+      <section id="reminders-list" aria-label="Active Reminders" class="flex flex-col gap-2">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-container-low p-3 border border-outline-variant flex flex-col gap-1.5">
+          <header class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <h2 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">3.1 ReAct Loop</h2>
+              <span class="font-mono text-label-sm text-on-error-container tabular-nums shrink-0" data-design-text-token="label-sm">Due Today · 6:00 PM</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <span class="px-2 py-0.5 rounded-full bg-error text-on-error font-mono text-label-sm" data-design-text-token="label-sm">Critical</span>
+              <span class="px-2 py-0.5 rounded-full bg-surface text-on-surface-variant border border-outline-variant font-mono text-label-sm" data-design-text-token="label-sm">Once</span>
+            </div>
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Complete exponential backoff and tool schema validation chaos tests before evening checkpoint.
+          </p>
+          <footer class="flex items-center justify-between gap-2 pt-1.5 border-t border-outline-variant">
+            <a href="../curriculum-workspace/CurriculumWorkspace.html" class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono text-label-sm" data-design-text-token="label-sm">3 · 3.1</a>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="this.closest(&#39;article&#39;).classList.toggle(&#39;opacity-50&#39;)" class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm"><span data-design-text-token="label-sm">Complete</span></button>
+              <button type="button" class="px-2.5 py-0.5 rounded-full bg-surface text-on-surface-variant border border-outline-variant hover:text-on-surface font-label text-label-sm"><span data-design-text-token="label-sm">Snooze</span></button>
+              <button type="button" aria-label="Edit reminder" class="w-6 h-6 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:text-on-surface inline-flex items-center justify-center"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">edit</span></button>
+              <button type="button" onclick="this.closest(&#39;article&#39;).remove()" aria-label="Delete reminder" class="w-6 h-6 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:text-on-error-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button>
+            </div>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-container-low p-3 border border-outline-variant flex flex-col gap-1.5">
+          <header class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <h2 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Context Compaction Benchmark</h2>
+              <span class="font-mono text-label-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">Dec 19 · 9:00 AM</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <span class="px-2 py-0.5 rounded-full bg-accent text-on-accent font-mono text-label-sm" data-design-text-token="label-sm">High</span>
+              <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono text-label-sm" data-design-text-token="label-sm">Daily</span>
+            </div>
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Measure token retention and latency across 32k context compaction summaries.
+          </p>
+          <footer class="flex items-center justify-between gap-2 pt-1.5 border-t border-outline-variant">
+            <a href="../curriculum-workspace/CurriculumWorkspace.html" class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono text-label-sm" data-design-text-token="label-sm">3 · 3.1</a>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="this.closest(&#39;article&#39;).classList.toggle(&#39;opacity-50&#39;)" class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm"><span data-design-text-token="label-sm">Complete</span></button>
+              <button type="button" class="px-2.5 py-0.5 rounded-full bg-surface text-on-surface-variant border border-outline-variant hover:text-on-surface font-label text-label-sm"><span data-design-text-token="label-sm">Snooze</span></button>
+              <button type="button" aria-label="Edit reminder" class="w-6 h-6 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:text-on-surface inline-flex items-center justify-center"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">edit</span></button>
+              <button type="button" onclick="this.closest(&#39;article&#39;).remove()" aria-label="Delete reminder" class="w-6 h-6 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:text-on-error-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button>
+            </div>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-container-low p-3 border border-outline-variant flex flex-col gap-1.5">
+          <header class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <h2 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">MCP Server Handshake</h2>
+              <span class="font-mono text-label-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">Dec 21 · 2:30 PM</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <span class="px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-mono text-label-sm" data-design-text-token="label-sm">Medium</span>
+              <span class="px-2 py-0.5 rounded-full bg-surface text-on-surface-variant border border-outline-variant font-mono text-label-sm" data-design-text-token="label-sm">Once</span>
+            </div>
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Verify JSON-RPC stdio transport and Human-in-the-Loop approval gate before tool execution.
+          </p>
+          <footer class="flex items-center justify-between gap-2 pt-1.5 border-t border-outline-variant">
+            <a href="../curriculum-workspace/CurriculumWorkspace.html" class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono text-label-sm" data-design-text-token="label-sm">3 · 3.2</a>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="this.closest(&#39;article&#39;).classList.toggle(&#39;opacity-50&#39;)" class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm"><span data-design-text-token="label-sm">Complete</span></button>
+              <button type="button" class="px-2.5 py-0.5 rounded-full bg-surface text-on-surface-variant border border-outline-variant hover:text-on-surface font-label text-label-sm"><span data-design-text-token="label-sm">Snooze</span></button>
+              <button type="button" aria-label="Edit reminder" class="w-6 h-6 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:text-on-surface inline-flex items-center justify-center"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">edit</span></button>
+              <button type="button" onclick="this.closest(&#39;article&#39;).remove()" aria-label="Delete reminder" class="w-6 h-6 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:text-on-error-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button>
+            </div>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-container-low p-3 border border-outline-variant flex flex-col gap-1.5">
+          <header class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <h2 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">HITL Approval Audit Trail</h2>
+              <span class="font-mono text-label-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">Dec 23 · 11:00 AM</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <span class="px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-mono text-label-sm" data-design-text-token="label-sm">Medium</span>
+              <span class="px-2 py-0.5 rounded-full bg-surface text-on-surface-variant border border-outline-variant font-mono text-label-sm" data-design-text-token="label-sm">Once</span>
+            </div>
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Log operator sign-off timestamps and diff payloads for Clinical / Billing review mode.
+          </p>
+          <footer class="flex items-center justify-between gap-2 pt-1.5 border-t border-outline-variant">
+            <a href="../curriculum-workspace/CurriculumWorkspace.html" class="px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-mono text-label-sm" data-design-text-token="label-sm">3 · 3.2 Optional</a>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="this.closest(&#39;article&#39;).classList.toggle(&#39;opacity-50&#39;)" class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm"><span data-design-text-token="label-sm">Complete</span></button>
+              <button type="button" class="px-2.5 py-0.5 rounded-full bg-surface text-on-surface-variant border border-outline-variant hover:text-on-surface font-label text-label-sm"><span data-design-text-token="label-sm">Snooze</span></button>
+              <button type="button" aria-label="Edit reminder" class="w-6 h-6 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:text-on-surface inline-flex items-center justify-center"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">edit</span></button>
+              <button type="button" onclick="this.closest(&#39;article&#39;).remove()" aria-label="Delete reminder" class="w-6 h-6 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:text-on-error-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button>
+            </div>
+          </footer>
+        </article>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Interactive New Reminder Modal -->
+  <div id="new-reminder-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-primary/25 backdrop-blur-md">
+    <div class="w-full max-w-md rounded-xl bg-surface p-gutter-lg border border-outline-variant shadow-[0_24px_64px_rgba(20,21,24,0.16)] flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">New Reminder</h2>
+        <button type="button" onclick="closeReminderModal()" aria-label="Close modal" class="w-8 h-8 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-1">
+          <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Title</span>
+          <input id="rem-title-input" type="text" placeholder="e.g. 4.1 Quantization Lab" class="rounded-md bg-surface-container-low border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Due Date &amp; Time</span>
+            <input id="rem-due-input" type="text" value="Dec 23 · 4:00 PM" class="rounded-md bg-surface-container-low border border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Priority</span>
+            <select id="rem-priority-input" class="rounded-md bg-surface-container-low border border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-0">
+              <option>High</option>
+              <option>Critical</option>
+              <option>Medium</option>
+            </select>
+          </label>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Requirement Description</span>
+          <textarea id="rem-desc-input" rows="2" placeholder="Verify latency targets and eval suite..." class="rounded-md bg-surface-container-low border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-0"></textarea>
+        </label>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+        <button type="button" onclick="closeReminderModal()" class="px-gutter-md py-2 rounded-full bg-surface-container text-on-surface font-label text-label-sm">Cancel</button>
+        <button type="button" onclick="saveNewReminder()" class="px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container">Add Reminder</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleDrawerTodo(btn) {
+      var check = btn.querySelector('.todo-check');
+      var text = btn.querySelector('.todo-text');
+      var isDone = check && check.classList.contains('is-checked');
+      if (check) check.classList.toggle('is-checked', !isDone);
+      text.classList.toggle('line-through', !isDone);
+      text.classList.toggle('text-on-surface-variant', !isDone);
+      text.classList.toggle('text-on-surface', isDone);
+      var items = document.querySelectorAll('#drawer-todo-list .drawer-todo-item');
+      var done = 0;
+      items.forEach(function (el) {
+        var c = el.querySelector('.todo-check');
+        if (c && c.classList.contains('is-checked')) done++;
+      });
+      document.getElementById('drawer-todo-count').textContent = done + '/' + items.length + ' done';
+      var pct = items.length ? Math.round((done / items.length) * 100) : 0;
+      var todoPill = document.getElementById('drawer-todo-pill');
+      if (todoPill) todoPill.style.setProperty('--todo-pct', pct + '%');
+    }
+
+    function setSchema(name, btn) {
+      var layer = document.getElementById('schema-gradient-layer');
+      layer.classList.remove('bg-schema-solar', 'bg-schema-rose', 'bg-schema-mint', 'bg-schema-mist');
+      layer.classList.add('bg-schema-' + name);
+      document.querySelectorAll('.schema-btn').forEach(function (el) {
+        el.classList.remove('bg-primary', 'text-on-primary');
+        el.classList.add('text-on-surface-variant');
+      });
+      btn.classList.remove('text-on-surface-variant');
+      btn.classList.add('bg-primary', 'text-on-primary');
+    }
+    function openReminderModal() { document.getElementById('new-reminder-modal').removeAttribute('hidden'); }
+    function closeReminderModal() { document.getElementById('new-reminder-modal').setAttribute('hidden', ''); }
+    function saveNewReminder() {
+      var title = document.getElementById('rem-title-input').value.trim() || 'New Study Checkpoint';
+      var due = document.getElementById('rem-due-input').value.trim() || 'Dec 23 · 4:00 PM';
+      var prio = document.getElementById('rem-priority-input').value;
+      var desc = document.getElementById('rem-desc-input').value.trim() || 'Complete module review and integration checks.';
+      var card = document.createElement('article');
+      card.className = 'rounded-lg bg-surface-container-low p-3 border border-outline-variant flex flex-col gap-1.5';
+      card.innerHTML = '<header class="flex items-start justify-between gap-2"><h2 class="font-title text-title-md text-on-surface">' + title + '</h2><span class="px-2 py-0.5 rounded-full bg-accent text-on-accent font-mono text-label-sm">' + prio + '</span></header><p class="font-body text-body-md text-on-surface-variant">' + desc + '</p><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">' + due + '</span>';
+      document.getElementById('reminders-list').prepend(card);
+      closeReminderModal();
+    }
+  </script>
+
+
+</body></html>
