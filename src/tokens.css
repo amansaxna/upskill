@@ -10,6 +10,8 @@
   --outline:#737782; --outline-variant:#e2e4ea;
   --font-head:"Plus Jakarta Sans",system-ui,sans-serif; --font-body:Inter,system-ui,sans-serif;
   --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --shadow-soft:0 8px 26px rgba(20,21,24,.05);
+  --shadow-hover:0 12px 30px rgba(20,21,24,.1);
   --s-xs:4px; --s-sm:8px; --s-md:16px; --s-lg:24px; --s-xl:32px; --s-section:48px;
   --r-sm:6px; --r:12px; --r-md:16px; --r-lg:22px; --r-xl:28px; --r-full:9999px;
 }

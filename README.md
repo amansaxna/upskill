@@ -17,7 +17,15 @@ agents/ skills/ instructions/ memory/   agentic baseline
 python3 scripts/build_curriculum.py      # after editing docs/roadmap.md
 python3 -m http.server -d src 8000       # open http://localhost:8000
 ```
-Site progress is saved in your browser (localStorage). Hosting: `src/` is static — deploy to GitHub Pages, Netlify or Cloudflare Pages (publish dir `src`).
+Site progress is saved in your browser (localStorage). GitHub Pages deploys the full `src/` directory on pushes to `main`.
+
+Hosted pages:
+
+- `index.html` — curriculum overview
+- `phases.html` — all roadmap phases and items
+- `workspace.html` — local completion tracker
+- `calendar.html` — incomplete-item review list
+- `reminders.html` — module evidence paths
 
 ## Agents
 Start with [AGENTS.md](AGENTS.md).
