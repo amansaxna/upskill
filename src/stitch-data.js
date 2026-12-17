@@ -25,10 +25,27 @@
       };
     });
     window.PHASES_DATA = current;
+    document.querySelectorAll('.phase-pill').forEach(function (pill, index) {
+      var phase = current[index];
+      if (!phase) return;
+      var title = pill.querySelector('h3, h4');
+      if (title) title.textContent = 'Phase ' + phase.num + ': ' + phase.title;
+      pill.querySelectorAll('span').forEach(function (span) {
+        if (/Nov|Dec|Jan|Completed|Queued|In Progress|est\.|Modules/.test(span.textContent)) span.textContent = phase.status;
+      });
+    });
     if (typeof selectPhase === 'function' && document.getElementById('phase-title')) selectPhase(0, document.querySelector('.phase-pill'));
     var count = phases.reduce(function (total, phase) { return total + phase.items.length; }, 0);
     var completed = phases.reduce(function (total, phase) { return total + phase.items.filter(function (item) { return done.has(idOf(item)); }).length; }, 0);
     document.querySelectorAll('[data-curriculum-total]').forEach(function (node) { node.textContent = count; });
     document.querySelectorAll('[data-curriculum-complete]').forEach(function (node) { node.textContent = completed; });
+    document.querySelectorAll('body *').forEach(function (node) {
+      if (node.children.length || !node.textContent) return;
+      node.textContent = node.textContent
+        .replace(/Nov \d{2} → \w+ \d{2},? \d{4} ·?[^\n]*/g, 'Roadmap source')
+        .replace(/Dec \d{1,2}(?: · [^\n]+)?/g, 'Roadmap source')
+        .replace(/Jan \d{1,2},? \d{4}/g, 'Roadmap source')
+        .replace(/\d+h est\.?/g, 'Roadmap source');
+    });
   }).catch(function () {});
 })();
