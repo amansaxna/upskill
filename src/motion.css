@@ -1,0 +1,25 @@
+/* Small, shared interaction cues. Keep motion quiet and reversible. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(a, button, input, select, summary) {
+    transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease,
+      border-color 160ms ease, color 160ms ease, opacity 160ms ease;
+  }
+
+  :where(a, button):not([disabled]):not(.no-lift):hover {
+    transform: translateY(-1px);
+  }
+
+  :where(a, button):not([disabled]):active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  :where(input, select, summary):focus-visible {
+    transform: translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(a, button, input, select, summary) {
+    transition: none !important;
+  }
+}

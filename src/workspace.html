@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="motion.css">
   <link rel="icon" type="image/svg+xml" href="site-mark.svg">
   <title>Curriculum Workspace — Curriculum OS</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -314,11 +315,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <!-- Target CRUD Widget -->
-            <a href="reminders.html" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant hover:bg-surface-container transition-colors">
-              <span class="material-symbols-outlined text-on-surface text-[15px]" aria-hidden="true">edit_calendar</span>
-              <span class="font-mono text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">Jan 31, 2027 · 2h/d</span>
-              <span class="font-label text-label-sm text-on-tertiary-container" data-design-text-token="label-sm">Set</span>
-            </a>
           </div>
         </div>
 
@@ -354,13 +350,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-label text-label-sm hidden group-hover:inline" data-design-text-token="label-sm">Crushing It!</span>
             </a>
 
-            <a href="reminders.html" aria-label="Open Reminders Drawer (3 active)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-container transition-colors shadow-[0_2px_8px_rgba(20,21,24,0.06)]">
-              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">notifications</span>
-              <span class="font-label text-label-sm" data-design-text-token="label-sm">Reminders</span>
-              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-error text-on-error font-mono tabular-nums text-label-sm">
-                <span data-design-text-token="label-sm">3</span>
-              </span>
-            </a>
           </div>
         </div>
       </div>
