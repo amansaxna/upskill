@@ -68,6 +68,7 @@
       document.getElementById('active-chapter-title').textContent = firstOpen.title.split(':').slice(1).join(':').trim();
       document.getElementById('active-chapter-status').textContent = firstOpen.status;
     }
+    renderLanding(phases, current, completed, count);
     document.querySelectorAll('body *').forEach(function (node) {
       if (node.children.length || !node.textContent) return;
       node.textContent = node.textContent
@@ -77,4 +78,49 @@
         .replace(/\d+h est\.?/g, 'Roadmap source');
     });
   }).catch(function () {});
+
+  function renderLanding(phases, current, completed, total) {
+    if (document.body.dataset.page !== 'home') return;
+    var flow = document.getElementById('extended-brag-flow');
+    if (!flow) return;
+    var primary = phases.reduce(function (sum, phase) { return sum + phase.items.filter(function (item) { return item.tag === 'Primary'; }).length; }, 0);
+    var optional = total - primary;
+    var phaseCards = phases.map(function (phase, index) {
+      var complete = phase.items.filter(function (item) { return done.has(idOf(item)); }).length;
+      return '<a href="phases.html#phase-' + phase.id + '" class="rounded-xl bg-surface-container-low/90 border border-outline-variant p-4 flex flex-col gap-2 hover:bg-surface transition-colors">' +
+        '<span class="font-mono text-label-sm text-on-surface-variant">Phase ' + phase.id + '</span>' +
+        '<h3 class="font-headline text-title-md text-on-surface">' + esc(phase.title) + '</h3>' +
+        '<span class="font-mono text-label-sm text-on-surface-variant">' + complete + '/' + phase.items.length + ' complete</span>' +
+        '<div class="w-full h-1 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full rounded-full bg-primary" style="width:' + (phase.items.length ? complete / phase.items.length * 100 : 0) + '%"></div></div>' +
+      '</a>';
+    }).join('');
+    flow.innerHTML =
+      '<section class="chapter-section rounded-2xl bg-surface/86 backdrop-blur-xl border border-surface p-5 md:p-7 flex flex-col gap-5">' +
+        '<div class="max-w-3xl flex flex-col gap-4"><span class="font-mono text-label-sm text-on-surface-variant">upskill with AI</span><h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface">Learn the work. Build the proof.</h1><p class="font-body text-body-lg text-on-surface-variant">A local-first curriculum workspace for moving from foundations to deployed AI, ML, and forward-deployed engineering systems.</p><div class="flex flex-wrap gap-2"><a href="phases.html" class="px-3 py-2 rounded-full bg-primary text-on-primary font-mono text-label-sm">Browse the curriculum</a><a href="workspace.html" class="px-3 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-mono text-label-sm">Open local workspace</a></div></div>' +
+      '</section>' +
+      '<section class="chapter-section rounded-2xl bg-surface/86 backdrop-blur-xl border border-surface p-5 md:p-7 flex flex-col gap-5">' +
+        '<div><span class="font-mono text-label-sm text-on-surface-variant">The workflow</span><h2 class="font-headline text-headline-lg text-on-surface mt-2">One module at a time</h2></div>' +
+        '<div class="grid grid-cols-1 md:grid-cols-4 gap-2.5">' +
+          '<article class="rounded-lg bg-surface-container-low p-4 border border-outline-variant"><span class="font-mono text-label-sm text-on-surface-variant">01</span><h3 class="font-title text-title-md text-on-surface mt-3">Choose</h3><p class="font-body text-body-md text-on-surface-variant">Use the roadmap to choose a primary item or a role-specific extension.</p></article>' +
+          '<article class="rounded-lg bg-surface-container-low p-4 border border-outline-variant"><span class="font-mono text-label-sm text-on-surface-variant">02</span><h3 class="font-title text-title-md text-on-surface mt-3">Build</h3><p class="font-body text-body-md text-on-surface-variant">Complete the mini-build described by the module.</p></article>' +
+          '<article class="rounded-lg bg-surface-container-low p-4 border border-outline-variant"><span class="font-mono text-label-sm text-on-surface-variant">03</span><h3 class="font-title text-title-md text-on-surface mt-3">Record</h3><p class="font-body text-body-md text-on-surface-variant">Keep code in build, results in eval, and takeaways in notes.</p></article>' +
+          '<article class="rounded-lg bg-surface-container-low p-4 border border-outline-variant"><span class="font-mono text-label-sm text-on-surface-variant">04</span><h3 class="font-title text-title-md text-on-surface mt-3">Review</h3><p class="font-body text-body-md text-on-surface-variant">Mark local progress and return to the next open item.</p></article>' +
+        '</div>' +
+      '</section>' +
+      '<section class="chapter-section rounded-2xl bg-surface/86 backdrop-blur-xl border border-surface p-5 md:p-7 flex flex-col gap-5">' +
+        '<div class="flex flex-wrap items-end justify-between gap-3"><div><span class="font-mono text-label-sm text-on-surface-variant">Current structure</span><h2 class="font-headline text-headline-lg text-on-surface mt-2">The curriculum in view</h2></div><span class="font-mono text-label-sm text-on-surface-variant">' + phases.length + ' phases · ' + total + ' items</span></div>' +
+        '<div class="grid grid-cols-2 md:grid-cols-4 gap-2.5"><div class="rounded-lg bg-surface-container-low p-4 border border-outline-variant"><strong class="font-mono text-mono-lg text-on-surface">' + phases.length + '</strong><p class="font-body text-body-md text-on-surface-variant">phases</p></div><div class="rounded-lg bg-surface-container-low p-4 border border-outline-variant"><strong class="font-mono text-mono-lg text-on-surface">' + total + '</strong><p class="font-body text-body-md text-on-surface-variant">roadmap items</p></div><div class="rounded-lg bg-surface-container-low p-4 border border-outline-variant"><strong class="font-mono text-mono-lg text-on-surface">' + primary + '</strong><p class="font-body text-body-md text-on-surface-variant">primary items</p></div><div class="rounded-lg bg-surface-container-low p-4 border border-outline-variant"><strong class="font-mono text-mono-lg text-on-surface">' + optional + '</strong><p class="font-body text-body-md text-on-surface-variant">optional items</p></div></div>' +
+      '</section>' +
+      '<section class="chapter-section rounded-2xl bg-surface/86 backdrop-blur-xl border border-surface p-5 md:p-7 flex flex-col gap-5">' +
+        '<div class="flex flex-wrap items-end justify-between gap-3"><div><span class="font-mono text-label-sm text-on-surface-variant">Progress</span><h2 class="font-headline text-headline-lg text-on-surface mt-2">What is marked locally</h2></div><span class="font-mono text-label-sm text-on-surface-variant">' + completed + '/' + total + ' complete</span></div>' +
+        '<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full rounded-full bg-primary" style="width:' + (total ? completed / total * 100 : 0) + '%"></div></div><p class="font-body text-body-md text-on-surface-variant">This progress lives in this browser. It is not committed to Git and is not shared with the hosted repository.</p>' +
+      '</section>' +
+      '<section class="chapter-section rounded-2xl bg-surface/86 backdrop-blur-xl border border-surface p-5 md:p-7 flex flex-col gap-5">' +
+        '<div class="flex items-end justify-between gap-3"><div><span class="font-mono text-label-sm text-on-surface-variant">Phase map</span><h2 class="font-headline text-headline-lg text-on-surface mt-2">Follow the full path</h2></div><a href="phases.html" class="font-mono text-label-sm text-on-surface-variant hover:text-on-surface">Open phases</a></div><div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">' + phaseCards + '</div>' +
+      '</section>';
+    document.querySelectorAll('body *').forEach(function (node) {
+      if (node.children.length || !node.textContent) return;
+      if (node.textContent.indexOf('Curriculum OS') >= 0) node.textContent = node.textContent.replace(/Curriculum OS/g, 'upskill with AI');
+    });
+  }
 })();

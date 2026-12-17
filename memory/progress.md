@@ -1,6 +1,7 @@
 # Progress
 | Date | Min | Module | Result | Next |
 |---|---|---|---|---|
+| 2026-12-17 | 30 | landing page | replaced Stitch sample landing content with upskill with AI narrative and current 7-phase, 52-item curriculum data | review phases page |
 | 2026-12-17 | 20 | Stitch UI port | restored Stitch page templates and interactions; connected phase/module state to current curriculum data and local progress | browser review of all five pages |
 | 2026-12-17 | 25 | static site | rebuilt Stitch-inspired page set from current curriculum data; removed unsupported dates, statuses, estimates, and claims; verified Pages artifact | review hosted site after deployment |
 | 2026-12-17 | 10 | repo UI skills | added Brag, Unslop, Taste, and Hallmark packages; registered usage in AGENTS.md | Module 0.1 foundations |
