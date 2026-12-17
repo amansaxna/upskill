@@ -7,3 +7,5 @@ node_modules/
 *.gguf
 *.safetensors
 mlruns/
+*.api.key
+public/

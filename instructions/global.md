@@ -5,3 +5,4 @@
 - Secrets: `.env` only, never committed. Provide `.env.example`.
 - Site: `src/` is plain static HTML/JS; no build step. Run `python3 -m http.server -d src 8000`.
 - Time: log minutes per session in `memory/progress.md`.
+- Automation: use `make help`. Small targets first; new `scripts/` file only past ~15 lines or real logic.
