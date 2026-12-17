@@ -11,7 +11,7 @@ DATA  := src/data/curriculum.json
 BUILDER := scripts/build_curriculum.py
 LOG   := memory/progress.md
 
-.PHONY: help sync check serve open status log clean all lint-design design-pull pages
+.PHONY: help sync check serve open status log clean all lint-design design-pull pages test-unit test-ui
 .PHONY: _guard-roadmap
 
 help: ## List targets
@@ -53,6 +53,12 @@ design-pull: ## Reminder: re-pull Stitch screens via MCP into design/stitch/
 
 pages: lint-design ## Build GitLab Pages artifact locally into public/
 	rm -rf public && mkdir public && cp -r $(SRC)/. public/
+
+test-unit: ## Run static and state contract tests
+	$(PY) -m unittest discover -s tests -v
+
+test-ui: ## Run Playwright browser smoke tests against local site
+	$(PY) scripts/ui_smoke.py
 
 clean: ## Remove caches
 	find . -name __pycache__ -type d -prune -exec rm -rf {} +

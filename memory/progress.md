@@ -14,6 +14,7 @@
 | 2026-12-17 | 8 | destructive-action verification | exported local data, reset it with confirmation, repopulated a task, and reset again to verify the zero state; added persistent delete affordances for roadmap reminders | review hosted site after deployment |
 | 2026-12-17 | 5 | clean default state | changed first-load rendering to show only the curriculum; generated to-dos and roadmap reminders now require explicit local user action | review hosted site after deployment |
 | 2026-12-17 | 4 | empty fallback state | cleared Stitch sample lists when curriculum data cannot load, so direct-file and offline opens never show fake local tasks or reminders | review hosted site after deployment |
+| 2026-12-17 | 15 | test coverage | added unit contract tests and an optional Playwright UI smoke suite for zero state, navigation, reset/export, calendar, and reminder timers; local browser pass reported only the Tailwind CDN warning | install Playwright and run make test-ui |
 | 2026-12-17 | 10 | repo UI skills | added Brag, Unslop, Taste, and Hallmark packages; registered usage in AGENTS.md | Module 0.1 foundations |
 | 2026-12-17 | 8 | curriculum review | removed hard gate; regrouped 52 items into FDE core and role-based extensions | Module 0.1 foundations |
 | 2026-12-17 | - | repo created | scaffold | Module 0.1 foundations |

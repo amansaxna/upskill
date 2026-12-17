@@ -50,7 +50,7 @@
     if (statModules) statModules.textContent = completed + ' / ' + count + ' items';
     if (statPhase) statPhase.textContent = currentPhase ? currentPhase.num + ' · ' + currentPhase.title : 'Roadmap';
     if (statSub) statSub.textContent = firstOpen ? firstOpen.title : 'All roadmap items complete';
-    if (statRem) statRem.textContent = firstOpen ? firstOpen.title : 'No open item';
+    if (statRem) statRem.textContent = 'No reminder scheduled';
     current.forEach(function (phase) {
       var fraction = document.getElementById('p' + phase.num + '-frac');
       var bar = document.getElementById('p' + phase.num + '-bar');
