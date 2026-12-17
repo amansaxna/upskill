@@ -21,3 +21,7 @@
   @keyframes confirm-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
 }
 @media (prefers-reduced-motion: reduce) { .confirm-card { animation: none; } }
+.reminder-toast { position: fixed; right: 1rem; bottom: 1rem; z-index: 70; display: flex; align-items: flex-start; gap: .65rem; width: min(22rem, calc(100vw - 2rem)); padding: .8rem; border: 1px solid #f47a92; border-radius: .9rem; color: #141518; background: #fff; box-shadow: 0 14px 36px rgba(20,21,24,.18); }
+.reminder-toast svg { width: 1.2rem; height: 1.2rem; flex: 0 0 auto; fill: #7a1e34; }
+.reminder-toast strong { display: block; font: 700 .8rem var(--font-head, sans-serif); }
+.reminder-toast span { display: block; margin-top: .15rem; font: 400 .75rem/1.35 var(--font-body, sans-serif); }
