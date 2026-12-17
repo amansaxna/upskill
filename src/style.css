@@ -1,0 +1,10 @@
+:root{color-scheme:light dark;--b:#8884;--a:#2563eb}
+body{font:16px/1.5 system-ui,sans-serif;max-width:820px;margin:0 auto;padding:1rem}
+header{position:sticky;top:0;background:Canvas;padding:.5rem 0;border-bottom:1px solid var(--b)}
+h1{margin:0}h2{margin:2rem 0 .5rem}
+details{border:1px solid var(--b);border-radius:8px;padding:.5rem .75rem;margin:.5rem 0}
+summary{cursor:pointer;display:flex;gap:.5rem;align-items:baseline}
+.tag{font-size:.75rem;border:1px solid var(--b);border-radius:4px;padding:0 .35rem}
+.Primary{border-color:var(--a);color:var(--a)}
+ul{margin:.5rem 0 0 1.5rem}
+input[type=checkbox]{width:1.1rem;height:1.1rem}

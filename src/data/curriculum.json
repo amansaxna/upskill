@@ -1,0 +1,493 @@
+[
+ {
+  "id": 0,
+  "title": "Arithmetic & Fundamentals (Gate)",
+  "items": [
+   {
+    "tag": "Primary",
+    "module": "0.1",
+    "title": "Arithmetic & CS Fundamentals Gate (Must Pass Before Phase 1)",
+    "details": [
+     "*Core:* Mental math, fractions, percentages, powers/logs, binary/hex, basic stats (mean, median, variance, probability), and Big-O intuition.",
+     "*Done Criteria:* Timed self-check with 90%+ accuracy on back-of-the-envelope calculations (e.g., VRAM math, token cost, latency budgets, and complexity estimates)."
+    ]
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "title": "Data Fluency & Applied ML Foundations",
+  "items": [
+   {
+    "tag": "Primary",
+    "module": "1.0",
+    "title": "Advanced SQL & Production Data Pipelines",
+    "details": [
+     "*Topics:* PostgreSQL schema design, indexing & `EXPLAIN ANALYZE`, CTEs, window functions (`ROW_NUMBER`, `RANK`, `LAG/LEAD`), deduplication, and strict input data validation (Pydantic / Pandera) before data hits a model.",
+     "*Mini-Build:* Build a raw-to-clean PostgreSQL ingestion pipeline for messy event/transaction logs with automated schema validation and 5 analytical SQL queries."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "1.1",
+    "title": "Classical ML vs. LLMs & Asymmetric Error Costs \u2014 High-Stakes Event Classifier",
+    "details": [
+     "*Core:* Build a Python API (`scikit-learn` / `LightGBM`) for event classification and benchmark accuracy, latency, and cost per 10k rows vs. an LLM.",
+     "*Done Criteria:* Benchmark table + confusion matrix explaining your Precision/Recall threshold choice."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "1.1",
+    "title": "`[+ SLM Extension]`: Local SLM Benchmark Column",
+    "details": [
+     "Add a 3rd benchmark column using a local SLM (e.g., Gemma 4, Qwen 3, or Phi-4 Mini) via Ollama/llama.cpp to map the accuracy/latency/cost curve."
+    ]
+   },
+   {
+    "tag": "Optional",
+    "module": "1.1",
+    "title": "`[Healthcare Extension]`: Synthetic Triage / Readmission Tuning",
+    "details": [
+     "Swap in a public synthetic triage or readmission dataset (e.g., Synthea) and tune the decision threshold to minimize False Negatives."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "1.2",
+    "title": "Embeddings, Vector Math & Semantic Mapping \u2014 Semantic Deduplicator & Taxonomy Mapper",
+    "details": [
+     "*Core:* Ingest 500\u20131,000 messy records, cluster near-duplicates, and map free-text to a standardized taxonomy with an adjustable similarity threshold.",
+     "*Done Criteria:* Working CLI or mini web UI explaining why records matched or missed without hiding the math."
+    ]
+   },
+   {
+    "tag": "Optional",
+    "module": "1.2",
+    "title": "`[Healthcare Extension]`: General vs. Biomedical Embeddings",
+    "details": [
+     "Benchmark a general embedding model against a biomedical embedding model on synthetic clinical shorthand mapped to ICD-10 descriptions."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "1.3",
+    "title": "PyTorch Mechanics & Neural Network Foundations *(Optional for pure FDE)*",
+    "details": [
+     "*Topics:* Tensors, broadcasting, autograd, loss functions, backpropagation, and writing a minimal training/evaluation loop from scratch to bridge `scikit-learn` and LoRA fine-tuning.",
+     "*Mini-Build:* Rebuild your Module 1.1 classifier as a small multi-layer perceptron (MLP) in raw PyTorch, logging training/validation loss curves and comparing against LightGBM."
+    ]
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "title": "Core AI Engineering (Extraction & Hybrid RAG)",
+  "items": [
+   {
+    "tag": "Primary",
+    "module": "2.1",
+    "title": "Structured Outputs, Edge Cases & Streaming \u2014 Messy Document-to-Database Extractor",
+    "details": [
+     "*Core:* Full-stack app extracting structured JSON (Pydantic/Zod) from messy PDFs/text with retries, fallbacks, streaming UI, and low-confidence review flags.",
+     "*Done Criteria:* 0% malformed JSON crashes across 30 messy test inputs, with per-document latency and token cost logged."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "2.1",
+    "title": "`[+ UX for AI / LUIs]`: Language User Interfaces & Human-Override UX",
+    "details": [
+     "*Topics:* Streaming affordances, surfacing model uncertainty/confidence states, inline citation/evidence previews, and frictionless human-override controls.",
+     "*Mini-Build:* Upgrade your Module 2.1 frontend so low-confidence extracted fields highlight inline with one-click accept/edit controls and clear partial-failure states."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "2.1",
+    "title": "`[+ VLM Extension]`: Vision-Language Model Input Path",
+    "details": [
+     "Add a second input path accepting images/scanned PDFs directly via a VLM and compare table/layout accuracy against standard PDF text extraction."
+    ]
+   },
+   {
+    "tag": "Optional",
+    "module": "2.1",
+    "title": "`[Healthcare Extension]`: Clinical Negation Test Suite",
+    "details": [
+     "Add a test suite of synthetic clinical notes specifically verifying negation handling (e.g., \"patient denies chest pain\" is not extracted as active)."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "2.2",
+    "title": "Production Hybrid RAG \u2014 Citation-Locked Policy & Docs Assistant",
+    "details": [
+     "*Core:* Hybrid search (BM25 + vector) + cross-encoder reranking + metadata filtering over dense docs with clickable inline citations and clean refusals.",
+     "*Done Criteria:* Zero unsupported claims across a 20-question eval set including 5 unanswerable trap questions."
+    ]
+   },
+   {
+    "tag": "Optional",
+    "module": "2.2",
+    "title": "`[Healthcare Extension]`: CMS / Payer Coverage Guidelines",
+    "details": [
+     "Add a second document collection of public CMS/insurance coverage guidelines to test exact-match keyword retrieval on drug names and procedure codes."
+    ]
+   },
+   {
+    "tag": "Optional",
+    "module": "2.3",
+    "title": "Real-Time Voice & Audio: Streaming Voice-to-Extractor",
+    "details": [
+     "*Topics:* Streaming STT (Whisper / Deepgram Nova-3), speaker diarization, VAD, and TTS latency budgets.",
+     "*Mini-Build:* Pipe a 2-minute recorded or live conversation into your Module 2.1 extractor to output structured JSON (or SOAP notes in Healthcare mode)."
+    ]
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "title": "Integration Engineering, Agents & MCP",
+  "items": [
+   {
+    "tag": "Primary",
+    "module": "3.1",
+    "title": "Raw Agent Loop & Resilient System Integration \u2014 Multi-Tool Ops Agent (Zero Frameworks)",
+    "details": [
+     "*Core:* Plain-code ReAct loop calling 3 tools (SQLite DB, REST API, file/report generator) with step budgets, trace logging, and graceful 500/timeout recovery.",
+     "*Done Criteria:* Clean execution trace for every run + verified error recovery when a downstream tool fails."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "3.1",
+    "title": "`[+ Course Pattern]`: Chat Templates, Special Tokens & Agentic Reflection",
+    "details": [
+     "*Topics:* Inspecting raw chat templates and special tokens that drive tool calling under the hood, plus self-reflection/critique loops before final output.",
+     "*Mini-Build:* Add a pre-output reflection step to your raw ReAct loop that critiques tool results for missing constraints and retries once if needed."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "3.1",
+    "title": "`[+ Production Pattern]`: Context Engineering & Compaction",
+    "details": [
+     "*Topics:* Token-budget management, preventing context rot in long sessions, and summarizing/pruning stale tool outputs while preserving core state.",
+     "*Mini-Build:* Add a context-compaction manager to your raw ReAct loop so multi-turn sessions stay within a strict token ceiling."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "3.1",
+    "title": "Reading Unfamiliar Codebases & Production Debugging",
+    "details": [
+     "*Topics:* Navigating unfamiliar open-source AI/MCP repos, reproducing customer bugs locally, interactive debugging (`pdb` / IDE breakpoints), reading async stack traces, and writing minimal regression tests.",
+     "*Mini-Build:* Clone an open-source AI/MCP repo (e.g., an MCP server or LiteLLM/LangGraph sample), reproduce a real or injected bug with a debugger, and write a clean fix + unit test."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "3.1",
+    "title": "`[+ Reasoning Model Extension]`: Tiered Routing Inside ReAct",
+    "details": [
+     "Use a fast model/SLM for routine tool calls, and escalate to a Reasoning Model (test-time compute) only on tool failures, conflicts, or multi-step root-cause planning."
+    ]
+   },
+   {
+    "tag": "Optional",
+    "module": "3.1",
+    "title": "`[Healthcare Extension]`: Simplified HL7 FHIR Mock Database",
+    "details": [
+     "Structure the mock SQLite database using simplified HL7 FHIR resources (`Patient`, `Observation`, `MedicationRequest`)."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "3.2",
+    "title": "Model Context Protocol (MCP) & Human-in-the-Loop (HITL) \u2014 Service-Desk Action Agent over MCP",
+    "details": [
+     "*Core:* Wrap a mock CRM/ticketing DB behind an MCP server; auto-run reads, pause writes for UI approval cards.",
+     "*Done Criteria:* Write mutations are architecturally impossible without explicit UI approval, and human edits are stored as feedback."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "3.2",
+    "title": "`[+ Course Pattern]`: Agent Memory Architectures (Short-Term vs. Long-Term)",
+    "details": [
+     "*Topics:* Separating single-session working memory from cross-session persistent memory (user preferences, entity facts, episodic recall) with TTL and user-scoped isolation.",
+     "*Mini-Build:* Add a persistent long-term memory store (SQLite/Postgres + vector lookup) to your MCP agent so it recalls prior user preferences and resolved tickets across sessions."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "3.2",
+    "title": "`[+ Production Pattern]`: Durable Execution & Async Queues",
+    "details": [
+     "*Topics:* Persisting agent state across server restarts/timeouts, idempotent write-backs, and async job queues (PostgreSQL state tables, Redis/Celery, Inngest, or Temporal).",
+     "*Mini-Build:* Persist paused HITL approval workflows to DB/queue so an agent resumes cleanly even if the backend restarts hours later."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "3.2",
+    "title": "`[+ Multi-Agent Coordination]`: Router + Specialist Sub-Agents",
+    "details": [
+     "Add a graph-based router (e.g., LangGraph) that delegates tasks to specialized sub-agents (e.g., Retrieval Agent vs. Action/Write Agent) with shared state and handoff limits."
+    ]
+   },
+   {
+    "tag": "Optional",
+    "module": "3.2",
+    "title": "`[+ Protocol Extension]`: A2A (Agent-to-Agent) Protocol *(Learn after MCP)*",
+    "details": [
+     "*Topics:* Agent Cards (`/.well-known/agent-card.json`), task lifecycle states, cross-vendor agent delegation, and signed-card trust boundaries (A2A v1.0).",
+     "*Mini-Build:* Expose one specialist agent as an A2A server with an Agent Card and have a second client agent delegate a task to it over HTTP."
+    ]
+   },
+   {
+    "tag": "Optional",
+    "module": "3.2",
+    "title": "`[Healthcare Extension]`: Clinical / Billing Review Mode",
+    "details": [
+     "Add a mode where the agent drafts structured codes or chart updates and requires a signed human-approval token before writing back."
+    ]
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "title": "Inference Optimization, Privacy & Distillation",
+  "items": [
+   {
+    "tag": "Primary",
+    "module": "4.1",
+    "title": "Local/Quantized Inference & Privacy Routing \u2014 Hybrid Privacy & Cost-Routing Gateway",
+    "details": [
+     "*Core:* Local proxy that detects/redacts PII locally, routes simple tasks to a local 3B\u20138B quantized model, and sends only scrubbed complex prompts to cloud APIs.",
+     "*Done Criteria:* Network logs confirm zero raw PII leaves localhost + latency and cost-per-1,000-requests comparison."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "4.1",
+    "title": "`[+ Production Pattern]`: Prompt Caching & Semantic Caching",
+    "details": [
+     "*Topics:* Provider prompt caching (for repeated system prompts/docs) and embedding-based semantic caching (Redis/SQLite) to cut latency and LLM bills by 50\u201380%.",
+     "*Mini-Build:* Add prompt caching + a semantic cache layer to your gateway and log cache hit rates and cost savings."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "4.1",
+    "title": "`[+ GPU & CUDA Basics Extension]`: GPU Profiling, OOM Debugging & Sizing",
+    "details": [
+     "*Topics:* CPU vs. GPU parallelism, Host/Device transfers, Tensor Cores, prefill (compute-bound) vs. decode (memory-bandwidth-bound), KV cache growth, `nvidia-smi`, and `torch.cuda` memory profiling.",
+     "*Mini-Build:* Build a VRAM/GPU-sizing calculator (T4/L4 vs. A10G vs. A100/H100), profile your inference runs, and intentionally trigger and fix a CUDA OOM error."
+    ]
+   },
+   {
+    "tag": "Optional",
+    "module": "4.1",
+    "title": "`[+ SLM Architecture Extension]`: Dense vs. MoE SLMs & Speculative Decoding",
+    "details": [
+     "Expand the local routing layer to benchmark Dense vs. Mixture-of-Experts (MoE) SLMs (e.g., Gemma 4 26B A4B) and Speculative Decoding throughput."
+    ]
+   },
+   {
+    "tag": "Optional",
+    "module": "4.1",
+    "title": "`[Healthcare Extension]`: HIPAA Safe Harbor Preset",
+    "details": [
+     "Add a HIPAA Safe Harbor rule preset redacting all 18 PHI identifiers (DOB, MRN, etc.) so the gateway works for hospital pilots."
+    ]
+   },
+   {
+    "tag": "Optional",
+    "module": "4.2",
+    "title": "Fine-Tuning & Distillation (LoRA) \u2014 Distilled Schema-Extraction Small Model *(Primary for ML Engineer roles)*",
+    "details": [
+     "*Core:* Generate 300\u2013500 strict JSON extraction pairs with a frontier model, fine-tune a 3B\u20138B open-weights model with LoRA, and benchmark vs. base and frontier.",
+     "*Done Criteria:* Fine-tuned small model beats the untuned base model on schema accuracy locally at a fraction of cloud cost."
+    ]
+   },
+   {
+    "tag": "Optional",
+    "module": "4.2",
+    "title": "MLOps Experiment Tracking & Model Registry (MLflow) *(Primary for ML Engineer roles)*",
+    "details": [
+     "*Topics:* Reproducible training runs, logging hyperparameters/metrics/dataset versions, and model registry stage transitions (`Staging` -> `Production`) via MLflow (or Weights & Biases).",
+     "*Mini-Build:* Wire your LoRA fine-tuning and Phase 1.1 classical ML runs into a local MLflow server so every adapter weight and eval metric is versioned and comparable."
+    ]
+   },
+   {
+    "tag": "Optional",
+    "module": "4.2",
+    "title": "`[+ Reasoning Distillation Extension]`: Chain-of-Thought Trace Subset",
+    "details": [
+     "Include a small subset of chain-of-thought / reasoning traces from your frontier teacher model to test how reasoning distillation improves edge cases."
+    ]
+   },
+   {
+    "tag": "Optional",
+    "module": "4.2",
+    "title": "`[Healthcare Extension]`: Clinical-Note-to-JSON Dataset Mix",
+    "details": [
+     "Include 100 synthetic clinical-note-to-JSON pairs in your training dataset to test domain adaptation on specialized medical terminology."
+    ]
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "title": "Forward Deployed Engineering (Evals, Security & Delivery)",
+  "items": [
+   {
+    "tag": "Primary",
+    "module": "5.1",
+    "title": "Eval-Driven Development & Observability \u2014 Automated CI Eval & Trace Harness",
+    "details": [
+     "*Core:* Wire your Phase 2 (RAG) or Phase 3 (MCP Agent) project into a 30+ case eval suite (Promptfoo) with Langfuse/OpenTelemetry trace logging.",
+     "*Done Criteria:* Single CLI/CI command grading accuracy, latency, and safety\u2014failing the build on regressions."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "5.1",
+    "title": "`[+ Production Pattern]`: Automated Feedback-to-Eval Flywheel",
+    "details": [
+     "*Topics:* Turning production user corrections, thumbs-down ratings, and HITL edits into permanent regression tests so eval suites never go stale.",
+     "*Mini-Build:* Wire your Module 3.2 HITL edits so rejected/edited outputs automatically export as new test cases into your Promptfoo eval suite."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "5.1",
+    "title": "`[+ Multi-Model Extension]`: Model-Tier Trace Tagging",
+    "details": [
+     "Tag Langfuse/OpenTelemetry traces by model tier (Classical ML vs. SLM vs. VLM vs. Reasoning LLM) so eval reports break down cost and failure rates per tier."
+    ]
+   },
+   {
+    "tag": "Optional",
+    "module": "5.1",
+    "title": "`[+ Course Pattern]`: Programmatic Prompt Optimization (DSPy) & Public Benchmark Evals",
+    "details": [
+     "*Topics:* Defining typed DSPy Signatures/Modules, compiling prompts against a metric using `BootstrapFewShot` / `MIPROv2` / `GEPA`, and evaluating agents on a public benchmark subset (e.g., GAIA).",
+     "*Mini-Build:* Optimize one extraction or RAG module with DSPy against your held-out eval split and benchmark your agent on 10\u201320 GAIA Level-1 questions."
+    ]
+   },
+   {
+    "tag": "Optional",
+    "module": "5.1",
+    "title": "Live Drift Detection (Evidently) & A/B Canary Monitoring",
+    "details": [
+     "*Topics:* Input data drift vs. concept drift (Evidently), production latency/error-rate alerts, and traffic splitting (shadow & canary rollouts comparing Prompt/Model v1 vs. v2).",
+     "*Mini-Build:* Add a scheduled drift report job and a 90/10 traffic-split router to your eval harness to safely compare two model/prompt versions before promotion."
+    ]
+   },
+   {
+    "tag": "Optional",
+    "module": "5.1",
+    "title": "`[Healthcare Extension]`: Clinical Safety Judge Rubric",
+    "details": [
+     "Add a clinical safety rubric to your LLM-as-a-Judge grader penalizing omitted allergies, hallucinated dosages, or out-of-scope medical advice."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "5.2",
+    "title": "AI Security, RBAC & The FDE Handover Pack \u2014 Hardened Multi-Tenant Deployment + FDE Handover Brief",
+    "details": [
+     "*Core:* Add RBAC / multi-tenant isolation and input/output guardrails to your best project + write a 2-page Client Handover & Failure Analysis Brief.",
+     "*Done Criteria:* Red-team tests confirm prompt injections & cross-tenant queries are blocked/logged; non-technical stakeholder can read the ROI brief in 3 minutes."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "5.2",
+    "title": "`[+ Hosting & Deployment]`: Containerized Live Deployment",
+    "details": [
+     "Dockerize the app + MCP server, deploy to a live cloud environment (e.g., Fly.io, Railway, Cloud Run, or VPS) with CI/CD, secrets management, health checks, and HTTPS."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "5.2",
+    "title": "Customer Discovery, Scoping Under Ambiguity & UAT Plan",
+    "details": [
+     "*Topics:* Running discovery with non-technical SMEs, turning vague asks into a strict 2-week MVP scope & Definition of Done, speed vs. quality vs. scope trade-offs, and User Acceptance Testing (UAT).",
+     "*Mini-Build:* Add a 1-page Scoping & UAT Plan to your FDE Handover Brief with concrete acceptance criteria and a feedback loop back to the core product team."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "5.2",
+    "title": "`[+ FDE Delivery]`: 90-Day Adoption Plan & Mock Client Discovery Drills",
+    "details": [
+     "*Topics:* Post-launch change management, 30/60/90-day adoption milestones, demo craft, and running structured client discovery/decomposition calls.",
+     "*Mini-Build:* Append a 90-Day Adoption Plan to your Handover Brief and complete 2 timed mock client discovery/scoping drills (e.g., turning a vague executive ask into an architecture + SOW)."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "5.2",
+    "title": "`[+ Guardrail Micro-Model Extension]`: Local Sub-50ms Guardrail Classifier",
+    "details": [
+     "Implement input/output prompt-injection and toxicity checks using a dedicated lightweight local guardrail classifier instead of a slow cloud LLM."
+    ]
+   },
+   {
+    "tag": "Optional",
+    "module": "5.2",
+    "title": "Enterprise Cloud AI Gateways, Kubernetes & VPC Basics",
+    "details": [
+     "*Topics:* One major cloud (AWS, GCP, or Azure), managed AI gateways (AWS Bedrock / Vertex AI / Azure AI Foundry) with IAM/managed identity, VPC private-endpoint networking, and Kubernetes basics (Pods, Deployments, Services, HPA autoscaling).",
+     "*Mini-Build:* Deploy your containerized service to one major cloud behind an IAM-authenticated gateway and diagram the private VPC architecture."
+    ]
+   },
+   {
+    "tag": "Optional",
+    "module": "5.2",
+    "title": "`[+ Enterprise IaC]`: Infrastructure-as-Code (Terraform) & Secrets Management (Vault) *(Primary for Enterprise FDEs)*",
+    "details": [
+     "*Topics:* Provisioning reproducible cloud/VPC infrastructure via Terraform, managing API keys and credentials via HashiCorp Vault or cloud secret managers, and air-gapped deployment patterns.",
+     "*Mini-Build:* Write a minimal Terraform config that spins up your containerized app + managed secret store reproducibly in one command."
+    ]
+   },
+   {
+    "tag": "Optional",
+    "module": "5.2",
+    "title": "`[Healthcare Extension]`: Regulated Environment Appendix",
+    "details": [
+     "Append a 1-page Regulated Environment Appendix mapping data residency, PHI boundaries, and role permissions (Doctor vs. Billing Coder vs. Admin)."
+    ]
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "title": "End-to-End Capstone",
+  "items": [
+   {
+    "tag": "Primary",
+    "module": "6.1",
+    "title": "End-to-End Deployed Flagship Capstone",
+    "details": [
+     "*Core:* Unify your MCP server, durable multi-agent HITL orchestration, hybrid local-SLM/cloud caching router, automated CI eval flywheel, RBAC guardrails, and live Docker/Cloud hosting into one cohesive public repo.",
+     "*Done Criteria:* Live URL + GitHub repo with a config toggle for General SaaS mode vs. Healthcare mode, full trace dashboard, and a 3-minute demo video + FDE ROI brief."
+    ]
+   },
+   {
+    "tag": "Primary",
+    "module": "6.1",
+    "title": "Reusable Pattern Extraction (Template / SDK)",
+    "details": [
+     "*Topics:* Turning one-off client glue code into reusable product infrastructure (the core FDE-vs-consultant differentiator).",
+     "*Mini-Build:* Package one core layer of your Capstone (e.g., your MCP server, Privacy Gateway, or CI Eval harness) as a clean, configurable template/package with a 5-minute quickstart README."
+    ]
+   }
+  ]
+ }
+]
