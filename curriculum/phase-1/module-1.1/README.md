@@ -8,7 +8,7 @@ Status: [ ] not started
 - *Core:* Build a Python API (`scikit-learn` / `LightGBM`) for event classification and benchmark accuracy, latency, and cost per 10k rows vs. an LLM.
 - *Done Criteria:* Benchmark table + confusion matrix explaining your Precision/Recall threshold choice.
 
-## [Primary] `[+ SLM Extension]`: Local SLM Benchmark Column
+## [Optional] `[+ SLM Extension]`: Local SLM Benchmark Column
 - Add a 3rd benchmark column using a local SLM (e.g., Gemma 4, Qwen 3, or Phi-4 Mini) via Ollama/llama.cpp to map the accuracy/latency/cost curve.
 
 ## [Optional] `[Healthcare Extension]`: Synthetic Triage / Readmission Tuning

@@ -12,7 +12,7 @@ Status: [ ] not started
 - *Topics:* Streaming affordances, surfacing model uncertainty/confidence states, inline citation/evidence previews, and frictionless human-override controls.
 - *Mini-Build:* Upgrade your Module 2.1 frontend so low-confidence extracted fields highlight inline with one-click accept/edit controls and clear partial-failure states.
 
-## [Primary] `[+ VLM Extension]`: Vision-Language Model Input Path
+## [Optional] `[+ VLM Extension]`: Vision-Language Model Input Path
 - Add a second input path accepting images/scanned PDFs directly via a VLM and compare table/layout accuracy against standard PDF text extraction.
 
 ## [Optional] `[Healthcare Extension]`: Clinical Negation Test Suite

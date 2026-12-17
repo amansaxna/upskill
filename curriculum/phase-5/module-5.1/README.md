@@ -12,7 +12,7 @@ Status: [ ] not started
 - *Topics:* Turning production user corrections, thumbs-down ratings, and HITL edits into permanent regression tests so eval suites never go stale.
 - *Mini-Build:* Wire your Module 3.2 HITL edits so rejected/edited outputs automatically export as new test cases into your Promptfoo eval suite.
 
-## [Primary] `[+ Multi-Model Extension]`: Model-Tier Trace Tagging
+## [Optional] `[+ Multi-Model Extension]`: Model-Tier Trace Tagging
 - Tag Langfuse/OpenTelemetry traces by model tier (Classical ML vs. SLM vs. VLM vs. Reasoning LLM) so eval reports break down cost and failure rates per tier.
 
 ## [Optional] `[+ Course Pattern]`: Programmatic Prompt Optimization (DSPy) & Public Benchmark Evals

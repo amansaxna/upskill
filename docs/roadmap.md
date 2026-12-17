@@ -1,14 +1,14 @@
-# FDE Core Roadmap (zero → mastery)
+# FDE Learning Roadmap (foundations → practice → delivery)
 
 # AI / ML / FDE Master Curriculum Checklist (Complete 2026 Edition)
 
-> **Structure:** Core-First + Healthcare-Extended + Model-Extended + Production & FDE Audited  
-> **Tags:** `[Primary]` = Must-do core spine | `[Optional]` = Toggle based on target role (Healthcare, ML Engineer, Enterprise FDE, or Voice)
+> **Structure:** FDE core path with role-based tracks and advanced extensions. Complete the foundations first, then move through the phases at your own pace; no phase pass gate blocks progress.
+> **Tags:** `[Primary]` = Core FDE path | `[Optional]` = Role-specific or advanced extension (Healthcare, ML Engineer, Enterprise FDE, Voice, or model engineering)
 
 ---
 
-## Phase 0: Arithmetic & Fundamentals (Gate)
-- [ ] **`[Primary]` Module 0.1: Arithmetic & CS Fundamentals Gate (Must Pass Before Phase 1)**
+## Phase 0: Arithmetic & CS Foundations
+- [ ] **`[Primary]` Module 0.1: Arithmetic & CS Fundamentals**
   - *Core:* Mental math, fractions, percentages, powers/logs, binary/hex, basic stats (mean, median, variance, probability), and Big-O intuition.
   - *Done Criteria:* Timed self-check with 90%+ accuracy on back-of-the-envelope calculations (e.g., VRAM math, token cost, latency budgets, and complexity estimates).
 
@@ -21,7 +21,7 @@
 - [ ] **`[Primary]` Module 1.1: Classical ML vs. LLMs & Asymmetric Error Costs — High-Stakes Event Classifier**
   - *Core:* Build a Python API (`scikit-learn` / `LightGBM`) for event classification and benchmark accuracy, latency, and cost per 10k rows vs. an LLM.
   - *Done Criteria:* Benchmark table + confusion matrix explaining your Precision/Recall threshold choice.
-- [ ] **`[Primary]` Module 1.1 `[+ SLM Extension]`: Local SLM Benchmark Column**
+- [ ] **`[Optional]` Module 1.1 `[+ SLM Extension]`: Local SLM Benchmark Column**
   - Add a 3rd benchmark column using a local SLM (e.g., Gemma 4, Qwen 3, or Phi-4 Mini) via Ollama/llama.cpp to map the accuracy/latency/cost curve.
 - [ ] **`[Optional]` Module 1.1 `[Healthcare Extension]`: Synthetic Triage / Readmission Tuning**
   - Swap in a public synthetic triage or readmission dataset (e.g., Synthea) and tune the decision threshold to minimize False Negatives.
@@ -30,7 +30,7 @@
   - *Done Criteria:* Working CLI or mini web UI explaining why records matched or missed without hiding the math.
 - [ ] **`[Optional]` Module 1.2 `[Healthcare Extension]`: General vs. Biomedical Embeddings**
   - Benchmark a general embedding model against a biomedical embedding model on synthetic clinical shorthand mapped to ICD-10 descriptions.
-- [ ] **`[Primary]` Module 1.3: PyTorch Mechanics & Neural Network Foundations** *(Optional for pure FDE)*
+- [ ] **`[Optional]` Module 1.3: PyTorch Mechanics & Neural Network Foundations** *(Core for ML Engineer roles; optional for pure FDE)*
   - *Topics:* Tensors, broadcasting, autograd, loss functions, backpropagation, and writing a minimal training/evaluation loop from scratch to bridge `scikit-learn` and LoRA fine-tuning.
   - *Mini-Build:* Rebuild your Module 1.1 classifier as a small multi-layer perceptron (MLP) in raw PyTorch, logging training/validation loss curves and comparing against LightGBM.
 
@@ -43,7 +43,7 @@
 - [ ] **`[Primary]` Module 2.1 `[+ UX for AI / LUIs]`: Language User Interfaces & Human-Override UX**
   - *Topics:* Streaming affordances, surfacing model uncertainty/confidence states, inline citation/evidence previews, and frictionless human-override controls.
   - *Mini-Build:* Upgrade your Module 2.1 frontend so low-confidence extracted fields highlight inline with one-click accept/edit controls and clear partial-failure states.
-- [ ] **`[Primary]` Module 2.1 `[+ VLM Extension]`: Vision-Language Model Input Path**
+- [ ] **`[Optional]` Module 2.1 `[+ VLM Extension]`: Vision-Language Model Input Path**
   - Add a second input path accepting images/scanned PDFs directly via a VLM and compare table/layout accuracy against standard PDF text extraction.
 - [ ] **`[Optional]` Module 2.1 `[Healthcare Extension]`: Clinical Negation Test Suite**
   - Add a test suite of synthetic clinical notes specifically verifying negation handling (e.g., "patient denies chest pain" is not extracted as active).
@@ -59,32 +59,32 @@
 ---
 
 ## Phase 3: Integration Engineering, Agents & MCP
-- [ ] **`[Primary]` Module 3.1: Raw Agent Loop & Resilient System Integration — Multi-Tool Ops Agent (Zero Frameworks)**
-  - *Core:* Plain-code ReAct loop calling 3 tools (SQLite DB, REST API, file/report generator) with step budgets, trace logging, and graceful 500/timeout recovery.
-  - *Done Criteria:* Clean execution trace for every run + verified error recovery when a downstream tool fails.
-- [ ] **`[Primary]` Module 3.1 `[+ Course Pattern]`: Chat Templates, Special Tokens & Agentic Reflection**
-  - *Topics:* Inspecting raw chat templates and special tokens that drive tool calling under the hood, plus self-reflection/critique loops before final output.
-  - *Mini-Build:* Add a pre-output reflection step to your raw ReAct loop that critiques tool results for missing constraints and retries once if needed.
-- [ ] **`[Primary]` Module 3.1 `[+ Production Pattern]`: Context Engineering & Compaction**
-  - *Topics:* Token-budget management, preventing context rot in long sessions, and summarizing/pruning stale tool outputs while preserving core state.
-  - *Mini-Build:* Add a context-compaction manager to your raw ReAct loop so multi-turn sessions stay within a strict token ceiling.
 - [ ] **`[Primary]` Module 3.1: Reading Unfamiliar Codebases & Production Debugging**
   - *Topics:* Navigating unfamiliar open-source AI/MCP repos, reproducing customer bugs locally, interactive debugging (`pdb` / IDE breakpoints), reading async stack traces, and writing minimal regression tests.
   - *Mini-Build:* Clone an open-source AI/MCP repo (e.g., an MCP server or LiteLLM/LangGraph sample), reproduce a real or injected bug with a debugger, and write a clean fix + unit test.
-- [ ] **`[Primary]` Module 3.1 `[+ Reasoning Model Extension]`: Tiered Routing Inside ReAct**
+- [ ] **`[Primary]` Module 3.1: Raw Agent Loop & Resilient System Integration — Multi-Tool Ops Agent (Zero Frameworks)**
+  - *Core:* Plain-code ReAct loop calling 3 tools (SQLite DB, REST API, file/report generator) with step budgets, trace logging, and graceful 500/timeout recovery.
+  - *Done Criteria:* Clean execution trace for every run + verified error recovery when a downstream tool fails.
+- [ ] **`[Optional]` Module 3.1 `[+ Course Pattern]`: Chat Templates, Special Tokens & Agentic Reflection**
+  - *Topics:* Inspecting raw chat templates and special tokens that drive tool calling under the hood, plus self-reflection/critique loops before final output.
+  - *Mini-Build:* Add a pre-output reflection step to your raw ReAct loop that critiques tool results for missing constraints and retries once if needed.
+- [ ] **`[Optional]` Module 3.1 `[+ Production Pattern]`: Context Engineering & Compaction**
+  - *Topics:* Token-budget management, preventing context rot in long sessions, and summarizing/pruning stale tool outputs while preserving core state.
+  - *Mini-Build:* Add a context-compaction manager to your raw ReAct loop so multi-turn sessions stay within a strict token ceiling.
+- [ ] **`[Optional]` Module 3.1 `[+ Reasoning Model Extension]`: Tiered Routing Inside ReAct**
   - Use a fast model/SLM for routine tool calls, and escalate to a Reasoning Model (test-time compute) only on tool failures, conflicts, or multi-step root-cause planning.
 - [ ] **`[Optional]` Module 3.1 `[Healthcare Extension]`: Simplified HL7 FHIR Mock Database**
   - Structure the mock SQLite database using simplified HL7 FHIR resources (`Patient`, `Observation`, `MedicationRequest`).
 - [ ] **`[Primary]` Module 3.2: Model Context Protocol (MCP) & Human-in-the-Loop (HITL) — Service-Desk Action Agent over MCP**
   - *Core:* Wrap a mock CRM/ticketing DB behind an MCP server; auto-run reads, pause writes for UI approval cards.
   - *Done Criteria:* Write mutations are architecturally impossible without explicit UI approval, and human edits are stored as feedback.
-- [ ] **`[Primary]` Module 3.2 `[+ Course Pattern]`: Agent Memory Architectures (Short-Term vs. Long-Term)**
+- [ ] **`[Optional]` Module 3.2 `[+ Course Pattern]`: Agent Memory Architectures (Short-Term vs. Long-Term)**
   - *Topics:* Separating single-session working memory from cross-session persistent memory (user preferences, entity facts, episodic recall) with TTL and user-scoped isolation.
   - *Mini-Build:* Add a persistent long-term memory store (SQLite/Postgres + vector lookup) to your MCP agent so it recalls prior user preferences and resolved tickets across sessions.
-- [ ] **`[Primary]` Module 3.2 `[+ Production Pattern]`: Durable Execution & Async Queues**
+- [ ] **`[Optional]` Module 3.2 `[+ Production Pattern]`: Durable Execution & Async Queues**
   - *Topics:* Persisting agent state across server restarts/timeouts, idempotent write-backs, and async job queues (PostgreSQL state tables, Redis/Celery, Inngest, or Temporal).
   - *Mini-Build:* Persist paused HITL approval workflows to DB/queue so an agent resumes cleanly even if the backend restarts hours later.
-- [ ] **`[Primary]` Module 3.2 `[+ Multi-Agent Coordination]`: Router + Specialist Sub-Agents**
+- [ ] **`[Optional]` Module 3.2 `[+ Multi-Agent Coordination]`: Router + Specialist Sub-Agents**
   - Add a graph-based router (e.g., LangGraph) that delegates tasks to specialized sub-agents (e.g., Retrieval Agent vs. Action/Write Agent) with shared state and handoff limits.
 - [ ] **`[Optional]` Module 3.2 `[+ Protocol Extension]`: A2A (Agent-to-Agent) Protocol** *(Learn after MCP)*
   - *Topics:* Agent Cards (`/.well-known/agent-card.json`), task lifecycle states, cross-vendor agent delegation, and signed-card trust boundaries (A2A v1.0).
@@ -98,16 +98,16 @@
 - [ ] **`[Primary]` Module 4.1: Local/Quantized Inference & Privacy Routing — Hybrid Privacy & Cost-Routing Gateway**
   - *Core:* Local proxy that detects/redacts PII locally, routes simple tasks to a local 3B–8B quantized model, and sends only scrubbed complex prompts to cloud APIs.
   - *Done Criteria:* Network logs confirm zero raw PII leaves localhost + latency and cost-per-1,000-requests comparison.
-- [ ] **`[Primary]` Module 4.1 `[+ Production Pattern]`: Prompt Caching & Semantic Caching**
+- [ ] **`[Optional]` Module 4.1 `[+ Production Pattern]`: Prompt Caching & Semantic Caching**
   - *Topics:* Provider prompt caching (for repeated system prompts/docs) and embedding-based semantic caching (Redis/SQLite) to cut latency and LLM bills by 50–80%.
   - *Mini-Build:* Add prompt caching + a semantic cache layer to your gateway and log cache hit rates and cost savings.
-- [ ] **`[Primary]` Module 4.1 `[+ GPU & CUDA Basics Extension]`: GPU Profiling, OOM Debugging & Sizing**
+- [ ] **`[Optional]` Module 4.1 `[+ GPU & CUDA Basics Extension]`: GPU Profiling, OOM Debugging & Sizing**
   - *Topics:* CPU vs. GPU parallelism, Host/Device transfers, Tensor Cores, prefill (compute-bound) vs. decode (memory-bandwidth-bound), KV cache growth, `nvidia-smi`, and `torch.cuda` memory profiling.
   - *Mini-Build:* Build a VRAM/GPU-sizing calculator (T4/L4 vs. A10G vs. A100/H100), profile your inference runs, and intentionally trigger and fix a CUDA OOM error.
 - [ ] **`[Optional]` Module 4.1 `[+ SLM Architecture Extension]`: Dense vs. MoE SLMs & Speculative Decoding**
   - Expand the local routing layer to benchmark Dense vs. Mixture-of-Experts (MoE) SLMs (e.g., Gemma 4 26B A4B) and Speculative Decoding throughput.
 - [ ] **`[Optional]` Module 4.1 `[Healthcare Extension]`: HIPAA Safe Harbor Preset**
-  - Add a HIPAA Safe Harbor rule preset redacting all 18 PHI identifiers (DOB, MRN, etc.) so the gateway works for hospital pilots.
+  - Add a HIPAA Safe Harbor rule preset redacting all 18 PHI identifiers (DOB, MRN, etc.) as a learning exercise; this preset alone does not establish HIPAA compliance or authorize hospital deployment.
 - [ ] **`[Optional]` Module 4.2: Fine-Tuning & Distillation (LoRA) — Distilled Schema-Extraction Small Model** *(Primary for ML Engineer roles)*
   - *Core:* Generate 300–500 strict JSON extraction pairs with a frontier model, fine-tune a 3B–8B open-weights model with LoRA, and benchmark vs. base and frontier.
   - *Done Criteria:* Fine-tuned small model beats the untuned base model on schema accuracy locally at a fraction of cloud cost.
@@ -128,7 +128,7 @@
 - [ ] **`[Primary]` Module 5.1 `[+ Production Pattern]`: Automated Feedback-to-Eval Flywheel**
   - *Topics:* Turning production user corrections, thumbs-down ratings, and HITL edits into permanent regression tests so eval suites never go stale.
   - *Mini-Build:* Wire your Module 3.2 HITL edits so rejected/edited outputs automatically export as new test cases into your Promptfoo eval suite.
-- [ ] **`[Primary]` Module 5.1 `[+ Multi-Model Extension]`: Model-Tier Trace Tagging**
+- [ ] **`[Optional]` Module 5.1 `[+ Multi-Model Extension]`: Model-Tier Trace Tagging**
   - Tag Langfuse/OpenTelemetry traces by model tier (Classical ML vs. SLM vs. VLM vs. Reasoning LLM) so eval reports break down cost and failure rates per tier.
 - [ ] **`[Optional]` Module 5.1 `[+ Course Pattern]`: Programmatic Prompt Optimization (DSPy) & Public Benchmark Evals**
   - *Topics:* Defining typed DSPy Signatures/Modules, compiling prompts against a metric using `BootstrapFewShot` / `MIPROv2` / `GEPA`, and evaluating agents on a public benchmark subset (e.g., GAIA).
@@ -149,7 +149,7 @@
 - [ ] **`[Primary]` Module 5.2 `[+ FDE Delivery]`: 90-Day Adoption Plan & Mock Client Discovery Drills**
   - *Topics:* Post-launch change management, 30/60/90-day adoption milestones, demo craft, and running structured client discovery/decomposition calls.
   - *Mini-Build:* Append a 90-Day Adoption Plan to your Handover Brief and complete 2 timed mock client discovery/scoping drills (e.g., turning a vague executive ask into an architecture + SOW).
-- [ ] **`[Primary]` Module 5.2 `[+ Guardrail Micro-Model Extension]`: Local Sub-50ms Guardrail Classifier**
+- [ ] **`[Optional]` Module 5.2 `[+ Guardrail Micro-Model Extension]`: Local Sub-50ms Guardrail Classifier**
   - Implement input/output prompt-injection and toxicity checks using a dedicated lightweight local guardrail classifier instead of a slow cloud LLM.
 - [ ] **`[Optional]` Module 5.2: Enterprise Cloud AI Gateways, Kubernetes & VPC Basics**
   - *Topics:* One major cloud (AWS, GCP, or Azure), managed AI gateways (AWS Bedrock / Vertex AI / Azure AI Foundry) with IAM/managed identity, VPC private-endpoint networking, and Kubernetes basics (Pods, Deployments, Services, HPA autoscaling).

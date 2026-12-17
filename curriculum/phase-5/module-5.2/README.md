@@ -19,7 +19,7 @@ Status: [ ] not started
 - *Topics:* Post-launch change management, 30/60/90-day adoption milestones, demo craft, and running structured client discovery/decomposition calls.
 - *Mini-Build:* Append a 90-Day Adoption Plan to your Handover Brief and complete 2 timed mock client discovery/scoping drills (e.g., turning a vague executive ask into an architecture + SOW).
 
-## [Primary] `[+ Guardrail Micro-Model Extension]`: Local Sub-50ms Guardrail Classifier
+## [Optional] `[+ Guardrail Micro-Model Extension]`: Local Sub-50ms Guardrail Classifier
 - Implement input/output prompt-injection and toxicity checks using a dedicated lightweight local guardrail classifier instead of a slow cloud LLM.
 
 ## [Optional] Enterprise Cloud AI Gateways, Kubernetes & VPC Basics
