@@ -23,4 +23,5 @@ Site progress is saved in your browser (localStorage). Hosting: `src/` is static
 Start with [AGENTS.md](AGENTS.md).
 
 ## Phases
-0 Gate · 1 Data & ML · 2 Extraction & RAG · 3 Agents & MCP · 4 Inference & Distillation · 5 FDE: Evals, Security, Delivery · 6 Capstone
+0 Foundations · 1 Data & ML · 2 Extraction & RAG · 3 Agents & MCP · 4 Inference & Distillation · 5 FDE: Evals, Security, Delivery · 6 Capstone
+# upskill
