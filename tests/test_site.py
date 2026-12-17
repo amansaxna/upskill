@@ -36,7 +36,8 @@ class SiteContractTests(unittest.TestCase):
 
     def test_default_state_has_no_generated_local_items(self):
         stitch = (SRC / "stitch-data.js").read_text()
-        self.assertIn("var activeItems = [];", stitch)
+        self.assertIn("var customTasks = JSON.parse", stitch)
+        self.assertIn("Local tasks/reminders appear only after the user creates them explicitly.", stitch)
         self.assertIn("No local tasks yet", stitch)
         self.assertIn("No local reminders yet", stitch)
 

@@ -61,7 +61,8 @@
     var deletedReminders = new Set(JSON.parse(localStorage.getItem('upskill-deleted-reminders') || '[]'));
     // New browsers stay empty: the roadmap is the only default content.
     // Local tasks/reminders appear only after the user creates them explicitly.
-    var activeItems = [];
+    var customTasks = JSON.parse(localStorage.getItem('upskill-calendar-custom-todos') || '[]');
+    var activeItems = customTasks.map(function (task) { return { module: 'Local task', title: task.title, details: ['User-created local task'], tag: 'Local' }; });
     var todoList = document.getElementById('daily-todo-list');
     if (todoList && activeItems.length) {
       todoList.innerHTML = activeItems.map(function (item) { return '<div class="todo-item group flex items-start gap-2 p-1.5 rounded-md bg-surface border border-outline-variant" data-roadmap-id="' + esc(idOf(item)) + '"><button type="button" class="todo-check circle-check mt-0.5 shrink-0" aria-label="Mark task as done"><span class="circle-check-icon material-symbols-outlined">check</span></button><div class="flex-1 min-w-0"><span class="todo-text font-body text-body-md text-on-surface">' + esc(item.module + ': ' + item.title) + '</span><div class="flex flex-wrap items-center gap-1.5"><span class="font-mono text-label-sm text-on-surface-variant">Roadmap item</span></div></div></div>'; }).join('');

@@ -121,11 +121,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       100% { transform: translate3d(-16px, 14px, 0) scale(1.02); }
     }
     @keyframes causticSweep {
-      0% { transform: translate3d(-4%, -3%, 0) rotate(0deg); opacity: 0.45; }
-      50% { transform: translate3d(4%, 3%, 0) rotate(3deg); opacity: 0.72; }
-      100% { transform: translate3d(-2%, 4%, 0) rotate(-2deg); opacity: 0.5; }
+      0% { transform: translate3d(-4%, -3%, 0) rotate(0deg); opacity: 0.47; }
+      50% { transform: translate3d(4%, 3%, 0) rotate(3deg); opacity: 0.54; }
+      100% { transform: translate3d(-2%, 4%, 0) rotate(-2deg); opacity: 0.49; }
     }
-    .motion-mesh-drift { animation: meshDrift 20s ease-in-out infinite alternate; will-change: transform; }
+    .motion-mesh-drift { animation: meshDrift 48s ease-in-out infinite alternate; will-change: transform; }
     .motion-caustic-sweep { animation: causticSweep 24s ease-in-out infinite alternate; will-change: transform, opacity; }
 
     .bg-schema-solar {
@@ -974,6 +974,7 @@ syncCalendarAndReminders();</code></pre>
       if (preset === 'fresh') {
         localStorage.removeItem('upskill-progress');
         localStorage.removeItem('upskill-calendar-todos');
+        localStorage.removeItem('upskill-calendar-custom-todos');
         localStorage.removeItem('upskill-reminder-todos');
         localStorage.setItem('upskill-data-reset', '1');
         location.reload();

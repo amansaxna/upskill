@@ -1,6 +1,6 @@
 (function () {
   var pending = null;
-  var storageKeys = ['upskill-progress', 'upskill-session', 'upskill-calendar-todos', 'upskill-reminder-todos', 'upskill-reminders', 'upskill-deleted-reminders', 'upskill-criteria', 'curriculum_os'];
+  var storageKeys = ['upskill-progress', 'upskill-session', 'upskill-calendar-todos', 'upskill-calendar-custom-todos', 'upskill-reminder-todos', 'upskill-reminders', 'upskill-deleted-reminders', 'upskill-criteria', 'curriculum_os'];
   if (document.body && document.body.dataset.page !== 'home') {
     var tools = document.createElement('div');
     tools.className = 'local-data-tools';

@@ -119,11 +119,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       100% { transform: translate3d(-12px, 10px, 0) scale(1); }
     }
     @keyframes causticSweep {
-      0% { transform: translate3d(-3%, -2%, 0); opacity: 0.4; }
-      50% { transform: translate3d(3%, 2%, 0); opacity: 0.65; }
-      100% { transform: translate3d(-2%, 3%, 0); opacity: 0.45; }
+      0% { transform: translate3d(-3%, -2%, 0); opacity: 0.46; }
+      50% { transform: translate3d(3%, 2%, 0); opacity: 0.53; }
+      100% { transform: translate3d(-2%, 3%, 0); opacity: 0.48; }
     }
-    .motion-mesh-drift { animation: meshDrift 20s ease-in-out infinite alternate; will-change: transform; }
+    .motion-mesh-drift { animation: meshDrift 48s ease-in-out infinite alternate; will-change: transform; }
     .motion-caustic-sweep { animation: causticSweep 24s ease-in-out infinite alternate; will-change: transform, opacity; }
 
     .bg-schema-solar {
@@ -207,6 +207,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Animated Dimmed & Blurred Light Alabaster Workspace Background -->
     <div id="schema-gradient-layer" class="fixed inset-0 z-0 pointer-events-none select-none bg-schema-solar motion-mesh-drift" aria-hidden="true"></div>
     <div class="fixed inset-0 z-0 pointer-events-none bg-caustic-sheen motion-caustic-sweep" aria-hidden="true"></div>
+    <canvas id="hover-crosshair-grid" class="fixed inset-0 z-0 pointer-events-none" aria-hidden="true"></canvas>
     <div class="fixed inset-0 z-0 pointer-events-none select-none p-3 opacity-45 blur-[2px] flex flex-col gap-3" aria-hidden="true">
       <div class="h-12 rounded-xl bg-surface border border-outline-variant"></div>
       <div class="grid grid-cols-12 gap-3">
@@ -566,4 +567,4 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
-</body><script src="stitch-data.js"></script></html>
+</body><script src="stitch-data.js"></script><script src="hover-grid.js"></script></html>

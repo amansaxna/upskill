@@ -1,6 +1,8 @@
 # Progress
 | Date | Min | Module | Result | Next |
 |---|---|---|---|---|
+| 2026-12-17 | 15 | shared hover state | added the landing page crosshair hover grid as a shared layer on phases, workspace, calendar, and reminders; lint, unit tests, and script syntax pass | refactor remaining inline page copy into loaded data sources |
+| 2026-12-17 | 10 | ambient background motion | slowed Solar, Rose, and Mint mesh drift to a quiet 48-second cycle with a smaller opacity swing across all five pages; lint and unit tests pass | review the tint in-browser |
 | 2026-12-17 | 30 | landing page | replaced Stitch sample landing content with upskill with AI narrative and current 7-phase, 52-item curriculum data | review phases page |
 | 2026-12-17 | 20 | Stitch UI port | restored Stitch page templates and interactions; connected phase/module state to current curriculum data and local progress | browser review of all five pages |
 | 2026-12-17 | 25 | static site | rebuilt Stitch-inspired page set from current curriculum data; removed unsupported dates, statuses, estimates, and claims; verified Pages artifact | review hosted site after deployment |
@@ -15,6 +17,7 @@
 | 2026-12-17 | 5 | clean default state | changed first-load rendering to show only the curriculum; generated to-dos and roadmap reminders now require explicit local user action | review hosted site after deployment |
 | 2026-12-17 | 4 | empty fallback state | cleared Stitch sample lists when curriculum data cannot load, so direct-file and offline opens never show fake local tasks or reminders | review hosted site after deployment |
 | 2026-12-17 | 15 | test coverage | added unit contract tests and an optional Playwright UI smoke suite for zero state, navigation, reset/export, calendar, and reminder timers; local browser pass reported only the Tailwind CDN warning | install Playwright and run make test-ui |
+| 2026-12-17 | 20 | requirement UI suite | inventoried all HTML behaviors, mapped them in `docs/requirements.md`, made local tasks refresh-persistent across Calendar/Reminders, and ran the full Playwright suite successfully against a local server | review hosted site after deployment |
 | 2026-12-17 | 10 | repo UI skills | added Brag, Unslop, Taste, and Hallmark packages; registered usage in AGENTS.md | Module 0.1 foundations |
 | 2026-12-17 | 8 | curriculum review | removed hard gate; regrouped 52 items into FDE core and role-based extensions | Module 0.1 foundations |
 | 2026-12-17 | - | repo created | scaffold | Module 0.1 foundations |

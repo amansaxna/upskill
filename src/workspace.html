@@ -119,11 +119,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       100% { transform: translate3d(-14px, 10px, 0) scale(1.01); }
     }
     @keyframes causticSweep {
-      0% { transform: translate3d(-3%, -2%, 0) rotate(0deg); opacity: 0.4; }
-      50% { transform: translate3d(3%, 2%, 0) rotate(2deg); opacity: 0.68; }
-      100% { transform: translate3d(-2%, 3%, 0) rotate(-1.5deg); opacity: 0.45; }
+      0% { transform: translate3d(-3%, -2%, 0) rotate(0deg); opacity: 0.46; }
+      50% { transform: translate3d(3%, 2%, 0) rotate(2deg); opacity: 0.53; }
+      100% { transform: translate3d(-2%, 3%, 0) rotate(-1.5deg); opacity: 0.48; }
     }
-    .motion-mesh-drift { animation: meshDrift 18s ease-in-out infinite alternate; will-change: transform; }
+    .motion-mesh-drift { animation: meshDrift 48s ease-in-out infinite alternate; will-change: transform; }
     .motion-caustic-sweep { animation: causticSweep 24s ease-in-out infinite alternate; will-change: transform, opacity; }
 
     .bg-schema-solar {
@@ -279,6 +279,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Animated Luminous Tinted-Glass Backdrop -->
     <div id="schema-gradient-layer" class="fixed inset-0 z-0 pointer-events-none bg-schema-solar motion-mesh-drift"></div>
     <div class="fixed inset-0 z-0 pointer-events-none bg-caustic-sheen motion-caustic-sweep"></div>
+    <canvas id="hover-crosshair-grid" class="fixed inset-0 z-0 pointer-events-none" aria-hidden="true"></canvas>
 
     <!-- 1. COLLAPSIBLE FULL-WIDTH TOP METADATA BAR (Collapsed by default; pushes workspace down when expanded) -->
     <header id="top-header" class="header-collapsible is-collapsed relative z-20 w-full px-3 pt-2.5 pb-1.5">
@@ -1013,4 +1014,4 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
-</body><script src="stitch-data.js"></script></html>
+</body><script src="stitch-data.js"></script><script src="hover-grid.js"></script></html>
