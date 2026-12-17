@@ -11,6 +11,11 @@ PAGES = ["index.html", "phases.html", "workspace.html", "calendar.html", "remind
 
 
 class SiteContractTests(unittest.TestCase):
+    def test_requirements_document_exists(self):
+        requirements = (ROOT / "docs/requirements.md").read_text()
+        for requirement_id in ("R-01", "R-02", "R-03", "R-04", "R-05", "R-06"):
+            self.assertIn(requirement_id, requirements)
+
     def test_all_pages_and_shared_assets_exist(self):
         for page in PAGES:
             html = (SRC / page).read_text()
@@ -18,6 +23,11 @@ class SiteContractTests(unittest.TestCase):
             self.assertIn('href="motion.css"', html)
             self.assertIn('confirm-modal.js', html)
             self.assertIn('confirm-modal.css', html)
+
+    def test_product_name_is_used_in_page_titles(self):
+        for page in PAGES:
+            html = (SRC / page).read_text()
+            self.assertIn("upskill with AI", html)
 
     def test_curriculum_shape_is_source_of_truth(self):
         phases = json.loads((SRC / "data/curriculum.json").read_text())
