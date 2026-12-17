@@ -975,6 +975,7 @@ syncCalendarAndReminders();</code></pre>
         localStorage.removeItem('upskill-progress');
         localStorage.removeItem('upskill-calendar-todos');
         localStorage.removeItem('upskill-reminder-todos');
+        localStorage.setItem('upskill-data-reset', '1');
         location.reload();
         return;
       }

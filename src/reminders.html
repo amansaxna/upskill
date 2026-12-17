@@ -496,20 +496,62 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     function openReminderModal() { document.getElementById('new-reminder-modal').removeAttribute('hidden'); }
     function closeReminderModal() { document.getElementById('new-reminder-modal').setAttribute('hidden', ''); }
+    function parseReminderDue(value) {
+      var match = value.match(/in\s+(\d+)\s*(second|seconds|minute|minutes|hour|hours)/i);
+      if (!match) return null;
+      var amount = Number(match[1]);
+      var unit = match[2].toLowerCase();
+      var multiplier = unit.indexOf('hour') === 0 ? 3600000 : unit.indexOf('minute') === 0 ? 60000 : 1000;
+      return Date.now() + amount * multiplier;
+    }
+    function showReminderToast(reminder) {
+      var toast = document.createElement('div');
+      toast.className = 'reminder-toast';
+      toast.setAttribute('role', 'alert');
+      toast.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7v4l-2 2v1h18v-1l-2-2v-4a7 7 0 0 0-7-7Zm0 19a2.3 2.3 0 0 0 2.2-1.7H9.8A2.3 2.3 0 0 0 12 22Z"/></svg><div><strong>Reminder due</strong><span>' + reminder.title + '</span></div>';
+      document.body.appendChild(toast);
+      window.setTimeout(function () { toast.remove(); }, 10000);
+      if (navigator.vibrate) navigator.vibrate([120, 80, 120]);
+      try { var AudioContext = window.AudioContext || window.webkitAudioContext; var ctx = new AudioContext(); var oscillator = ctx.createOscillator(); var gain = ctx.createGain(); oscillator.frequency.value = 880; gain.gain.value = 0.04; oscillator.connect(gain); gain.connect(ctx.destination); oscillator.start(); oscillator.stop(ctx.currentTime + 0.18); } catch (error) { /* sound is optional */ }
+    }
+    function scheduleReminder(reminder) {
+      if (!reminder.dueAt || reminder.fired) return;
+      var delay = reminder.dueAt - Date.now();
+      if (delay <= 0) return;
+      window.setTimeout(function () { showReminderToast(reminder); reminder.fired = true; var all = JSON.parse(localStorage.getItem('upskill-reminders') || '[]'); localStorage.setItem('upskill-reminders', JSON.stringify(all.map(function (item) { return item.id === reminder.id ? reminder : item; }))); }, delay);
+    }
     function saveNewReminder() {
       var title = document.getElementById('rem-title-input').value.trim() || 'New Study Checkpoint';
       var due = document.getElementById('rem-due-input').value.trim() || 'Dec 23 · 4:00 PM';
       var prio = document.getElementById('rem-priority-input').value;
       var desc = document.getElementById('rem-desc-input').value.trim() || 'Complete module review and integration checks.';
+      localStorage.removeItem('upskill-data-reset');
+      var reminder = { id: 'rem-' + Date.now(), title: title, due: due, dueAt: parseReminderDue(due), priority: prio, description: desc, fired: false };
       var card = document.createElement('article');
       card.className = 'rounded-lg bg-surface-container-low p-3 border border-outline-variant flex flex-col gap-1.5';
       card.innerHTML = '<header class="flex items-start justify-between gap-2"><h2 class="font-title text-title-md text-on-surface">' + title + '</h2><span class="px-2 py-0.5 rounded-full bg-accent text-on-accent font-mono text-label-sm">' + prio + '</span></header><p class="font-body text-body-md text-on-surface-variant">' + desc + '</p><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">' + due + '</span>';
       document.getElementById('reminders-list').prepend(card);
       var saved = JSON.parse(localStorage.getItem('upskill-reminders') || '[]');
-      saved.unshift({ title: title, due: due, priority: prio, description: desc });
+      saved.unshift(reminder);
       localStorage.setItem('upskill-reminders', JSON.stringify(saved));
+      scheduleReminder(reminder);
       closeReminderModal();
     }
+
+    (function restoreSavedReminders() {
+      var saved = JSON.parse(localStorage.getItem('upskill-reminders') || '[]');
+      saved.forEach(function (reminder) {
+        scheduleReminder(reminder);
+        if (!document.getElementById('reminders-list')) return;
+        var card = document.createElement('article');
+        card.className = 'rounded-lg bg-surface-container-low p-3 border border-outline-variant flex flex-col gap-1.5';
+        card.innerHTML = '<header class="flex items-start justify-between gap-2"><h2 class="font-title text-title-md text-on-surface"></h2><button type="button" data-delete-key="' + reminder.id + '" aria-label="Delete reminder" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-surface border border-outline-variant text-on-surface-variant"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button></header><p class="font-body text-body-md text-on-surface-variant"></p><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums"></span>';
+        card.querySelector('h2').textContent = reminder.title;
+        card.querySelector('p').textContent = reminder.description;
+        card.querySelector('span:last-child').textContent = reminder.due;
+        document.getElementById('reminders-list').prepend(card);
+      });
+    }());
 
     (function restoreReminderTodos() {
       var saved = JSON.parse(localStorage.getItem('upskill-reminder-todos') || '{}');

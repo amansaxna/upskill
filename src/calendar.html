@@ -781,6 +781,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var input = document.getElementById('new-todo-input');
       var val = input.value.trim();
       if (!val) return;
+      localStorage.removeItem('upskill-data-reset');
       var list = document.getElementById('daily-todo-list');
       var divider = document.getElementById('todo-done-divider');
       var item = document.createElement('div');

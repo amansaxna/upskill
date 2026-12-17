@@ -58,6 +58,7 @@
     var target = pending;
     if (target && target.resetAll) {
       storageKeys.forEach(function (key) { localStorage.removeItem(key); });
+      localStorage.setItem('upskill-data-reset', '1');
       window.location.reload();
       return;
     }

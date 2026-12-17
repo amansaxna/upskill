@@ -59,7 +59,7 @@
       if (bar) bar.style.width = phase.pct + '%';
     });
     var deletedReminders = new Set(JSON.parse(localStorage.getItem('upskill-deleted-reminders') || '[]'));
-    var activeItems = phases.flatMap(function (phase) { return phase.items; }).filter(function (item) { return !done.has(idOf(item)); }).slice(0, 8);
+    var activeItems = localStorage.getItem('upskill-data-reset') === '1' ? [] : phases.flatMap(function (phase) { return phase.items; }).filter(function (item) { return !done.has(idOf(item)); }).slice(0, 8);
     var todoList = document.getElementById('daily-todo-list');
     if (todoList && activeItems.length) {
       todoList.innerHTML = activeItems.map(function (item) { return '<div class="todo-item group flex items-start gap-2 p-1.5 rounded-md bg-surface border border-outline-variant" data-roadmap-id="' + esc(idOf(item)) + '"><button type="button" class="todo-check circle-check mt-0.5 shrink-0" aria-label="Mark task as done"><span class="circle-check-icon material-symbols-outlined">check</span></button><div class="flex-1 min-w-0"><span class="todo-text font-body text-body-md text-on-surface">' + esc(item.module + ': ' + item.title) + '</span><div class="flex flex-wrap items-center gap-1.5"><span class="font-mono text-label-sm text-on-surface-variant">Roadmap item</span></div></div></div>'; }).join('');
@@ -73,9 +73,31 @@
           window.location.reload();
         });
       });
+    } else if (todoList) {
+      todoList.innerHTML = '<p class="empty-state font-body text-body-md text-on-surface-variant">No local tasks yet. Add one below or open a curriculum item.</p>';
+    }
+    var drawerTodoList = document.getElementById('drawer-todo-list');
+    if (drawerTodoList && activeItems.length) {
+      drawerTodoList.innerHTML = activeItems.map(function (item) { return '<button type="button" class="drawer-todo-item group text-left flex items-start gap-2 p-2 rounded-md bg-surface border border-outline-variant hover:bg-surface-container transition-colors" data-roadmap-id="' + esc(idOf(item)) + '"><span class="todo-check circle-check mt-0.5 shrink-0" aria-hidden="true"><span class="circle-check-icon material-symbols-outlined">check</span></span><span class="todo-text font-body text-body-md text-on-surface" data-design-text-token="body-md">' + esc(item.module + ': ' + item.title) + '</span></button>'; }).join('');
+      drawerTodoList.querySelectorAll('[data-roadmap-id]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var key = button.getAttribute('data-roadmap-id');
+          if (!key) return;
+          done.add(key);
+          localStorage.setItem(progressKey, JSON.stringify(Array.from(done)));
+          window.location.reload();
+        });
+      });
+      var drawerCount = document.getElementById('drawer-todo-count');
+      if (drawerCount) drawerCount.textContent = '0/' + activeItems.length + ' open';
+    } else if (drawerTodoList) {
+      drawerTodoList.innerHTML = '<p class="font-body text-body-md text-on-surface-variant">No local reminders or tasks yet.</p>';
+      var emptyCount = document.getElementById('drawer-todo-count');
+      if (emptyCount) emptyCount.textContent = '0 open';
     }
     var reminderList = document.getElementById('reminders-list');
     if (reminderList && activeItems.length) reminderList.innerHTML = activeItems.filter(function (item) { return !deletedReminders.has(idOf(item)); }).slice(0, 4).map(function (item) { return '<article class="rounded-lg bg-surface-container-low p-3 border border-outline-variant flex flex-col gap-1.5"><header class="flex items-start justify-between gap-2"><h2 class="font-title text-title-md text-on-surface">' + esc(item.module + ': ' + item.title) + '</h2><button type="button" data-delete-key="' + esc(idOf(item)) + '" aria-label="Delete reminder" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:text-on-error-container"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button></header><p class="font-body text-body-md text-on-surface-variant">' + esc((item.details[0] || 'See the roadmap item for details.').replace(/^\*[^*]+\*:?\s*/, '')) + '</p><span class="font-mono text-label-sm text-on-surface-variant">Roadmap item</span></article>'; }).join('');
+    else if (reminderList) reminderList.innerHTML = '<p class="font-body text-body-md text-on-surface-variant">No local reminders yet. Create one to see it here.</p>';
     if (document.getElementById('active-chapter-title') && firstOpen) {
       document.getElementById('active-chapter-num').textContent = firstOpen.title.split(':')[0];
       document.getElementById('active-chapter-title').textContent = firstOpen.title.split(':').slice(1).join(':').trim();
