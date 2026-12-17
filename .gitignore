@@ -9,3 +9,9 @@ node_modules/
 mlruns/
 *.api.key
 public/
+
+# UI skill runtime output
+.taste-skill/
+.hallmark/
+brag-output/
+brag-output-*/
