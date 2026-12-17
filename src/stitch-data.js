@@ -60,7 +60,19 @@
     });
     var activeItems = phases.flatMap(function (phase) { return phase.items; }).filter(function (item) { return !done.has(idOf(item)); }).slice(0, 8);
     var todoList = document.getElementById('daily-todo-list');
-    if (todoList && activeItems.length) todoList.innerHTML = activeItems.map(function (item) { return '<div class="todo-item group flex items-start gap-2 p-1.5 rounded-md bg-surface border border-outline-variant"><button type="button" class="todo-check circle-check mt-0.5 shrink-0" aria-label="Mark task as done"><span class="circle-check-icon material-symbols-outlined">check</span></button><div class="flex-1 min-w-0"><span class="todo-text font-body text-body-md text-on-surface">' + esc(item.module + ': ' + item.title) + '</span><div class="flex flex-wrap items-center gap-1.5"><span class="font-mono text-label-sm text-on-surface-variant">Roadmap item</span></div></div></div>'; }).join('');
+    if (todoList && activeItems.length) {
+      todoList.innerHTML = activeItems.map(function (item) { return '<div class="todo-item group flex items-start gap-2 p-1.5 rounded-md bg-surface border border-outline-variant" data-roadmap-id="' + esc(idOf(item)) + '"><button type="button" class="todo-check circle-check mt-0.5 shrink-0" aria-label="Mark task as done"><span class="circle-check-icon material-symbols-outlined">check</span></button><div class="flex-1 min-w-0"><span class="todo-text font-body text-body-md text-on-surface">' + esc(item.module + ': ' + item.title) + '</span><div class="flex flex-wrap items-center gap-1.5"><span class="font-mono text-label-sm text-on-surface-variant">Roadmap item</span></div></div></div>'; }).join('');
+      todoList.querySelectorAll('[data-roadmap-id] .todo-check').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var row = button.closest('[data-roadmap-id]');
+          var key = row && row.getAttribute('data-roadmap-id');
+          if (!key) return;
+          done.add(key);
+          localStorage.setItem(progressKey, JSON.stringify(Array.from(done)));
+          window.location.reload();
+        });
+      });
+    }
     var reminderList = document.getElementById('reminders-list');
     if (reminderList && activeItems.length) reminderList.innerHTML = activeItems.slice(0, 4).map(function (item) { return '<article class="rounded-lg bg-surface-container-low p-3 border border-outline-variant flex flex-col gap-1.5"><header class="flex items-start justify-between gap-2"><h2 class="font-title text-title-md text-on-surface">' + esc(item.module + ': ' + item.title) + '</h2><span class="px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-mono text-label-sm">' + esc(item.tag) + '</span></header><p class="font-body text-body-md text-on-surface-variant">' + esc((item.details[0] || 'See the roadmap item for details.').replace(/^\*[^*]+\*:?\s*/, '')) + '</p><span class="font-mono text-label-sm text-on-surface-variant">Roadmap item</span></article>'; }).join('');
     if (document.getElementById('active-chapter-title') && firstOpen) {
@@ -95,6 +107,7 @@
       '</a>';
     }).join('');
     flow.innerHTML =
+      '<nav id="chapter-sticky-nav" aria-label="Page chapters" class="sticky top-3 z-30 w-full flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-full bg-surface/92 backdrop-blur-xl border border-outline-variant shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_10px_28px_rgba(20,21,24,0.08)]"><span class="font-mono text-label-sm text-on-surface-variant">Curriculum overview</span><button id="toggle-extended-flow-btn" type="button" onclick="toggleExtendedFlow(false)" aria-expanded="true" aria-controls="extended-brag-flow" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface border border-outline-variant font-label text-label-sm transition-colors"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">close_fullscreen</span><span>Minimal View</span></button></nav>' +
       '<section class="chapter-section rounded-2xl bg-surface/86 backdrop-blur-xl border border-surface p-5 md:p-7 flex flex-col gap-5">' +
         '<div class="max-w-3xl flex flex-col gap-4"><span class="font-mono text-label-sm text-on-surface-variant">upskill with AI</span><h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface">Learn the work. Build the proof.</h1><p class="font-body text-body-lg text-on-surface-variant">An in-depth, build-first curriculum for turning AI foundations into working systems you can explain, evaluate, and ship.</p><div class="flex flex-wrap gap-2"><a href="phases.html" class="px-3 py-2 rounded-full bg-primary text-on-primary font-mono text-label-sm">Browse the curriculum</a><a href="workspace.html" class="px-3 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-mono text-label-sm">Open local workspace</a></div></div>' +
       '</section>' +

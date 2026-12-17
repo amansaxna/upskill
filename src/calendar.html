@@ -239,6 +239,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span id="header-productivity-pill" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">
               Productivity: 2/4 (50%)
             </span>
+            <span id="day-progress" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface-variant tabular-nums" title="Local day progress"><span>Day</span><span class="w-14 h-1.5 rounded-full bg-surface-container-high overflow-hidden"><span id="day-progress-bar" class="block h-full rounded-full bg-primary" style="width:0%"></span></span><span id="day-progress-label">0%</span></span>
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5">
@@ -725,7 +726,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         else list.appendChild(item);
       }
       syncTodoDividerAndCounts();
+      var calendarState = JSON.parse(localStorage.getItem('upskill-calendar-todos') || '{}');
+      var label = item.querySelector('.todo-text');
+      if (label) calendarState[label.textContent.trim()] = item.getAttribute('data-status') === 'done';
+      localStorage.setItem('upskill-calendar-todos', JSON.stringify(calendarState));
     }
+
+    function updateDayProgress() {
+      var now = new Date();
+      var pct = Math.max(0, Math.min(100, ((now.getHours() * 60 + now.getMinutes()) / 1440) * 100));
+      var bar = document.getElementById('day-progress-bar');
+      var label = document.getElementById('day-progress-label');
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      if (label) label.textContent = Math.round(pct) + '%';
+    }
+    updateDayProgress();
+    window.setInterval(updateDayProgress, 60000);
+    (function restoreCalendarTodos() {
+      var saved = JSON.parse(localStorage.getItem('upskill-calendar-todos') || '{}');
+      document.querySelectorAll('#daily-todo-list .todo-item').forEach(function (item) {
+        var label = item.querySelector('.todo-text');
+        if (!label || saved[label.textContent.trim()] !== true) return;
+        item.setAttribute('data-status', 'done');
+        var check = item.querySelector('.todo-check');
+        if (check) check.classList.add('is-checked');
+        label.classList.add('line-through', 'text-on-surface-variant');
+        label.classList.remove('text-on-surface');
+      });
+      syncTodoDividerAndCounts();
+    }());
 
     function moveTodo(item, dir) {
       if (!item) return;

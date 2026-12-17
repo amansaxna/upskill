@@ -7,6 +7,7 @@
 | 2026-12-17 | 8 | site mark | restored the Stitch deployed-code mark as a shared SVG for browser tabs and dark header buttons; pushed to main | review hosted site after deployment |
 | 2026-12-17 | 5 | Stitch parity | restored the original Material Symbols header rendering so the page icon matches the Stitch source exactly; kept the SVG for browser tabs | review hosted site after deployment |
 | 2026-12-17 | 12 | header and motion polish | removed local-engine, guest, reminder, and target-date header clutter; retained Minimal View; refined landing copy and added reduced-motion-safe interaction cues | review hosted site after deployment |
+| 2026-12-17 | 25 | browser workflow audit | verified zero-progress first load, Minimal View, local session refresh, calendar navigation, day-progress bar, task persistence, and reminder creation; fixed session persistence, fresh reset, injected todo actions, criteria persistence, and reminder state | review hosted site after deployment |
 | 2026-12-17 | 10 | repo UI skills | added Brag, Unslop, Taste, and Hallmark packages; registered usage in AGENTS.md | Module 0.1 foundations |
 | 2026-12-17 | 8 | curriculum review | removed hard gate; regrouped 52 items into FDE core and role-based extensions | Module 0.1 foundations |
 | 2026-12-17 | - | repo created | scaffold | Module 0.1 foundations |

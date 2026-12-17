@@ -977,7 +977,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function toggleCriterion(btn) {
       var check = btn.querySelector('.crit-check');
       if (check) check.classList.toggle('is-checked');
+      var state = JSON.parse(localStorage.getItem('upskill-criteria') || '{}');
+      var index = Array.prototype.indexOf.call(document.querySelectorAll('.crit-check'), check);
+      state[index] = check && check.classList.contains('is-checked');
+      localStorage.setItem('upskill-criteria', JSON.stringify(state));
     }
+
+    (function restoreCriteria() {
+      var state = JSON.parse(localStorage.getItem('upskill-criteria') || '{}');
+      document.querySelectorAll('.crit-check').forEach(function (check, index) {
+        if (state[index] === true) check.classList.add('is-checked');
+        if (state[index] === false) check.classList.remove('is-checked');
+      });
+    }());
 
     function openNoteModal() {
       document.getElementById('new-note-modal').removeAttribute('hidden');

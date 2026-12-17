@@ -925,20 +925,43 @@ syncCalendarAndReminders();</code></pre>
 
     function activateLocalSession() {
       var handle = document.getElementById('local-handle-input').value.trim() || 'builder@local';
+      var pace = document.getElementById('local-pace-input').value;
+      localStorage.setItem('upskill-session', JSON.stringify({ handle: handle, pace: pace }));
       var pill = document.getElementById('auth-status-pill');
-      pill.textContent = 'Local Session: ' + handle;
-      pill.classList.remove('bg-error-container', 'text-on-error-container');
-      pill.classList.add('bg-tertiary-container', 'text-on-tertiary-container');
+      if (pill) {
+        pill.textContent = 'Local Session: ' + handle;
+        pill.classList.remove('bg-error-container', 'text-on-error-container');
+        pill.classList.add('bg-tertiary-container', 'text-on-tertiary-container');
+      }
       document.getElementById('onboarding-headline').textContent = 'Welcome back, ' + handle;
       document.getElementById('login-btn-label').textContent = 'Session Active ✓';
       document.getElementById('local-storage-readout').textContent = "localStorage['curriculum_os:" + handle + "'] · synced";
+      updatePacePreview();
     }
 
     function updatePacePreview() {
       var pace = document.getElementById('local-pace-input').value;
       var days = pace === '3h / day' ? '28 Days' : pace === '1h / day' ? '74 Days' : '42 Days';
       document.getElementById('stat-days').textContent = days + ' · ' + pace;
+      var session = JSON.parse(localStorage.getItem('upskill-session') || '{}');
+      session.pace = pace;
+      localStorage.setItem('upskill-session', JSON.stringify(session));
     }
+
+    (function restoreLocalSession() {
+      var session = JSON.parse(localStorage.getItem('upskill-session') || '{}');
+      var handle = document.getElementById('local-handle-input');
+      var pace = document.getElementById('local-pace-input');
+      if (handle && session.handle) handle.value = session.handle;
+      if (pace && session.pace) pace.value = session.pace;
+      if (session.handle) {
+        var headline = document.getElementById('onboarding-headline');
+        var label = document.getElementById('login-btn-label');
+        if (headline) headline.textContent = 'Welcome back, ' + session.handle;
+        if (label) label.textContent = 'Session Active ✓';
+        updatePacePreview();
+      }
+    }());
 
     function setPhaseProgress(idx, done, total) {
       document.getElementById('p' + idx + '-frac').textContent = done + '/' + total;
@@ -946,6 +969,13 @@ syncCalendarAndReminders();</code></pre>
     }
 
     function applySamplePreset(preset, btn) {
+      if (preset === 'fresh') {
+        localStorage.removeItem('upskill-progress');
+        localStorage.removeItem('upskill-calendar-todos');
+        localStorage.removeItem('upskill-reminder-todos');
+        location.reload();
+        return;
+      }
       document.querySelectorAll('.preset-btn').forEach(function (el) {
         el.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
         el.classList.add('bg-surface-container-low', 'text-on-surface', 'border-outline-variant');
