@@ -58,6 +58,7 @@
       if (fraction) fraction.textContent = complete + '/' + phase.modules.length;
       if (bar) bar.style.width = phase.pct + '%';
     });
+    var deletedReminders = new Set(JSON.parse(localStorage.getItem('upskill-deleted-reminders') || '[]'));
     var activeItems = phases.flatMap(function (phase) { return phase.items; }).filter(function (item) { return !done.has(idOf(item)); }).slice(0, 8);
     var todoList = document.getElementById('daily-todo-list');
     if (todoList && activeItems.length) {
@@ -74,7 +75,7 @@
       });
     }
     var reminderList = document.getElementById('reminders-list');
-    if (reminderList && activeItems.length) reminderList.innerHTML = activeItems.slice(0, 4).map(function (item) { return '<article class="rounded-lg bg-surface-container-low p-3 border border-outline-variant flex flex-col gap-1.5"><header class="flex items-start justify-between gap-2"><h2 class="font-title text-title-md text-on-surface">' + esc(item.module + ': ' + item.title) + '</h2><span class="px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-mono text-label-sm">' + esc(item.tag) + '</span></header><p class="font-body text-body-md text-on-surface-variant">' + esc((item.details[0] || 'See the roadmap item for details.').replace(/^\*[^*]+\*:?\s*/, '')) + '</p><span class="font-mono text-label-sm text-on-surface-variant">Roadmap item</span></article>'; }).join('');
+    if (reminderList && activeItems.length) reminderList.innerHTML = activeItems.filter(function (item) { return !deletedReminders.has(idOf(item)); }).slice(0, 4).map(function (item) { return '<article class="rounded-lg bg-surface-container-low p-3 border border-outline-variant flex flex-col gap-1.5"><header class="flex items-start justify-between gap-2"><h2 class="font-title text-title-md text-on-surface">' + esc(item.module + ': ' + item.title) + '</h2><button type="button" data-delete-key="' + esc(idOf(item)) + '" aria-label="Delete reminder" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:text-on-error-container"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button></header><p class="font-body text-body-md text-on-surface-variant">' + esc((item.details[0] || 'See the roadmap item for details.').replace(/^\*[^*]+\*:?\s*/, '')) + '</p><span class="font-mono text-label-sm text-on-surface-variant">Roadmap item</span></article>'; }).join('');
     if (document.getElementById('active-chapter-title') && firstOpen) {
       document.getElementById('active-chapter-num').textContent = firstOpen.title.split(':')[0];
       document.getElementById('active-chapter-title').textContent = firstOpen.title.split(':').slice(1).join(':').trim();

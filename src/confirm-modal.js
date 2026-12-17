@@ -1,6 +1,6 @@
 (function () {
   var pending = null;
-  var storageKeys = ['upskill-progress', 'upskill-session', 'upskill-calendar-todos', 'upskill-reminder-todos', 'upskill-reminders', 'upskill-criteria', 'curriculum_os'];
+  var storageKeys = ['upskill-progress', 'upskill-session', 'upskill-calendar-todos', 'upskill-reminder-todos', 'upskill-reminders', 'upskill-deleted-reminders', 'upskill-criteria', 'curriculum_os'];
   if (document.body && document.body.dataset.page !== 'home') {
     var tools = document.createElement('div');
     tools.className = 'local-data-tools';
@@ -62,6 +62,12 @@
       return;
     }
     if (target) {
+      var deleteKey = target.getAttribute('data-delete-key');
+      if (deleteKey) {
+        var deleted = JSON.parse(localStorage.getItem('upskill-deleted-reminders') || '[]');
+        if (deleted.indexOf(deleteKey) === -1) deleted.push(deleteKey);
+        localStorage.setItem('upskill-deleted-reminders', JSON.stringify(deleted));
+      }
       var scope = target.closest('article, .todo-item, [data-delete-scope]');
       if (scope) scope.remove();
       else target.setAttribute('disabled', 'true');
