@@ -1,6 +1,8 @@
 # Progress
 | Date | Min | Module | Result | Next |
 |---|---|---|---|---|
+| 2026-12-17 | 3 | ambient gradient travel | increased the drift travel range to roughly 16–20% while keeping the 90-second cycle and low opacity swing | review the motion in-browser |
+| 2026-12-17 | 5 | ambient gradient travel | expanded the mesh to 140% viewport coverage and slowed its full-screen drift to a subtle 90-second cycle across all five pages | review the motion in-browser |
 | 2026-12-17 | 15 | shared hover state | added the landing page crosshair hover grid as a shared layer on phases, workspace, calendar, and reminders; lint, unit tests, and script syntax pass | refactor remaining inline page copy into loaded data sources |
 | 2026-12-17 | 10 | ambient background motion | slowed Solar, Rose, and Mint mesh drift to a quiet 48-second cycle with a smaller opacity swing across all five pages; lint and unit tests pass | review the tint in-browser |
 | 2026-12-17 | 30 | landing page | replaced Stitch sample landing content with upskill with AI narrative and current 7-phase, 52-item curriculum data | review phases page |

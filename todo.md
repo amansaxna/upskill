@@ -1,0 +1,1 @@
+1. Export Data (Entire curriculem , personal noytes , nd other items, from this someone shoudl be able to retrucut everything 
