@@ -1,3 +1,1222 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>upskillWithAI · curriculum workspace</title><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="style.css"></head>
-<body data-page="home"><div class="shell"><nav class="topbar"><a class="brand" href="index.html">upskillWithAI</a><div class="navlinks"><a href="phases.html">Phases</a><a href="workspace.html">Workspace</a><a href="calendar.html">Review</a></div><a class="btn" href="workspace.html">Open workspace</a></nav><main><section class="hero"><div><p class="kicker">AI / ML / FDE curriculum</p><h1>Build the systems you want to ship.</h1><p class="lede">A seven-phase path from arithmetic and CS foundations to a deployed FDE capstone. Every count below comes from the roadmap.</p><a class="btn" href="phases.html">Browse the phases</a></div><div class="hero-card"><span class="meta">current path</span><strong id="heroProgress">Loading…</strong><p>Progress stays in this browser.</p></div></section><section class="section"><div class="section-head"><div><p class="kicker">Roadmap at a glance</p><h2>One source. Seven phases.</h2></div><a href="phases.html">See all phases</a></div><div class="stats" id="stats"></div><div class="phase-grid" id="phaseGrid"></div></section><section class="section split"><div><p class="kicker">How to use it</p><h2>Start with foundations, then choose your depth.</h2></div><div class="plain-list"><p><b>Core path</b><br>Primary items define the FDE spine.</p><p><b>Extensions</b><br>Optional items stay available for role-specific work.</p><p><b>Evidence</b><br>Each module points to build, eval, and notes work.</p></div></section></main><footer>Source: <a href="https://github.com/amansaxna/upskill">upskillWithAI repository</a>. No account or sync service is used.</footer></div><script src="app.js"></script></body></html>
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curriculum OS — Local-First AI / ML / FDE Onboarding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2f9826eb9cad0aae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#141518',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2A2C32',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#F47A92',
+        'on-secondary': '#373737',
+        'secondary-container': '#FDE8ED',
+        'on-secondary-container': '#7A1E34',
+        'tertiary': '#7A5AF8',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#EDE6FE',
+        'on-tertiary-container': '#3B228A',
+        'accent': '#FFD859',
+        'on-accent': '#141518',
+        'error': '#E5484D',
+        'on-error': '#181818',
+        'error-container': '#FFE5E5',
+        'on-error-container': '#8C1D22',
+        'background': '#F4F4F6',
+        'on-background': '#141518',
+        'surface': '#FFFFFF',
+        'surface-dim': '#EAECEF',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F8FA',
+        'surface-container': '#F1F2F5',
+        'surface-container-high': '#E7E9EE',
+        'surface-container-highest': '#DCDFE6',
+        'on-surface': '#141518',
+        'on-surface-variant': '#5C606B',
+        'outline': '#737782',
+        'outline-variant': '#E2E4EA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '22px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-md': ['19px', { lineHeight: '25px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '-0.05px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    .chapter-section { scroll-margin-top: 76px; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+
+    @keyframes meshDrift {
+      0% { transform: translate3d(0px, 0px, 0) scale(1); }
+      50% { transform: translate3d(22px, -16px, 0) scale(1.05); }
+      100% { transform: translate3d(-16px, 14px, 0) scale(1.02); }
+    }
+    @keyframes causticSweep {
+      0% { transform: translate3d(-4%, -3%, 0) rotate(0deg); opacity: 0.45; }
+      50% { transform: translate3d(4%, 3%, 0) rotate(3deg); opacity: 0.72; }
+      100% { transform: translate3d(-2%, 4%, 0) rotate(-2deg); opacity: 0.5; }
+    }
+    .motion-mesh-drift { animation: meshDrift 20s ease-in-out infinite alternate; will-change: transform; }
+    .motion-caustic-sweep { animation: causticSweep 24s ease-in-out infinite alternate; will-change: transform, opacity; }
+
+    .bg-schema-solar {
+      background:
+        radial-gradient(ellipse 70% 65% at 18% 18%, rgba(233, 220, 250, 0.72) 0%, rgba(233, 220, 250, 0.44) 28%, rgba(233, 220, 250, 0.16) 54%, rgba(233, 220, 250, 0) 78%),
+        radial-gradient(ellipse 72% 68% at 82% 76%, rgba(255, 216, 89, 0.46) 0%, rgba(255, 216, 89, 0.26) 30%, rgba(255, 225, 130, 0.1) 56%, rgba(255, 216, 89, 0) 80%),
+        radial-gradient(ellipse 85% 75% at 50% 48%, rgba(255, 255, 255, 0.78) 0%, rgba(250, 249, 252, 0.42) 45%, rgba(244, 244, 246, 0) 82%),
+        #F4F4F6;
+    }
+    .bg-schema-rose {
+      background:
+        radial-gradient(ellipse 72% 66% at 76% 24%, rgba(244, 122, 146, 0.36) 0%, rgba(244, 145, 165, 0.2) 30%, rgba(250, 212, 220, 0.08) 58%, rgba(246, 243, 245, 0) 82%),
+        radial-gradient(ellipse 70% 68% at 22% 78%, rgba(250, 212, 220, 0.62) 0%, rgba(250, 222, 228, 0.34) 32%, rgba(246, 243, 245, 0) 76%),
+        radial-gradient(ellipse 80% 70% at 50% 48%, rgba(255, 255, 255, 0.74) 0%, rgba(250, 247, 248, 0.35) 48%, rgba(246, 243, 245, 0) 82%),
+        #F6F3F5;
+    }
+    .bg-schema-mint {
+      background:
+        radial-gradient(ellipse 72% 66% at 24% 22%, rgba(167, 243, 208, 0.56) 0%, rgba(188, 246, 219, 0.32) 30%, rgba(209, 250, 229, 0.12) 56%, rgba(243, 248, 246, 0) 80%),
+        radial-gradient(ellipse 70% 68% at 80% 78%, rgba(209, 250, 229, 0.66) 0%, rgba(224, 252, 238, 0.34) 34%, rgba(243, 248, 246, 0) 78%),
+        radial-gradient(ellipse 82% 72% at 50% 48%, rgba(255, 255, 255, 0.76) 0%, rgba(246, 250, 248, 0.36) 46%, rgba(243, 248, 246, 0) 82%),
+        #F3F8F6;
+    }
+    .bg-caustic-sheen {
+      background:
+        radial-gradient(ellipse 68% 58% at 26% 30%, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.34) 32%, rgba(255, 255, 255, 0.1) 58%, rgba(255, 255, 255, 0) 80%),
+        radial-gradient(ellipse 65% 56% at 72% 74%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.24) 34%, rgba(255, 255, 255, 0.06) 60%, rgba(255, 255, 255, 0) 82%);
+    }
+    .mesh-card-rose {
+      background:
+        radial-gradient(ellipse 80% 75% at 54% 46%, rgba(244, 122, 146, 0.42) 0%, rgba(248, 174, 190, 0.28) 36%, rgba(250, 212, 220, 0.14) 64%, rgba(253, 242, 245, 0) 86%),
+        radial-gradient(ellipse 85% 80% at 20% 25%, rgba(253, 232, 237, 0.78) 0%, rgba(253, 242, 245, 0.48) 44%, rgba(255, 255, 255, 0.9) 100%);
+    }
+    .mesh-card-solar {
+      background:
+        radial-gradient(ellipse 80% 75% at 78% 58%, rgba(255, 214, 70, 0.52) 0%, rgba(255, 224, 118, 0.32) 32%, rgba(248, 226, 210, 0.16) 60%, rgba(236, 226, 252, 0) 85%),
+        radial-gradient(ellipse 85% 80% at 20% 25%, rgba(236, 226, 252, 0.74) 0%, rgba(244, 238, 254, 0.45) 42%, rgba(255, 255, 255, 0.88) 100%);
+    }
+    .todo-progress-gradient {
+      background:
+        radial-gradient(ellipse 75% 120% at calc(var(--todo-pct, 50%) * 0.65) 50%, rgba(255, 216, 89, 0.86) 0%, rgba(255, 229, 128, 0.52) 38%, rgba(255, 255, 255, 0.18) 72%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(ellipse 75% 120% at 88% 50%, rgba(167, 243, 208, 0.88) 0%, rgba(209, 250, 229, 0.54) 42%, rgba(255, 255, 255, 0.9) 85%, #FFFFFF 100%);
+    }
+    .phase-ring-glow-done {
+      filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.55));
+    }
+    .phase-ring-glow-active {
+      filter: drop-shadow(0 0 6px rgba(122, 90, 248, 0.45));
+    }
+    .mesh-card-mint {
+      background:
+        radial-gradient(ellipse 80% 75% at 30% 35%, rgba(167, 243, 208, 0.54) 0%, rgba(209, 250, 229, 0.34) 36%, rgba(224, 252, 238, 0.14) 64%, rgba(243, 248, 246, 0) 86%),
+        radial-gradient(ellipse 85% 80% at 78% 74%, rgba(209, 250, 229, 0.72) 0%, rgba(243, 248, 246, 0.48) 44%, rgba(255, 255, 255, 0.92) 100%);
+    }
+    .mesh-card-lavender {
+      background:
+        radial-gradient(ellipse 80% 75% at 72% 30%, rgba(196, 181, 253, 0.48) 0%, rgba(233, 220, 250, 0.34) 36%, rgba(244, 238, 254, 0.14) 64%, rgba(248, 247, 252, 0) 86%),
+        radial-gradient(ellipse 85% 80% at 24% 72%, rgba(233, 220, 250, 0.72) 0%, rgba(248, 247, 252, 0.48) 44%, rgba(255, 255, 255, 0.92) 100%);
+    }
+    .brag-stage {
+      position: relative;
+      perspective: 1200px;
+      min-height: 256px;
+    }
+    .brag-card {
+      position: absolute;
+      inset: 0;
+      background-color: #FFFFFF;
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 340ms ease, filter 340ms ease;
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+    .brag-card.is-active {
+      z-index: 30;
+      opacity: 1;
+      visibility: visible;
+      transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+      pointer-events: auto;
+    }
+    .brag-card.is-next {
+      z-index: 20;
+      opacity: 1;
+      visibility: visible;
+      filter: brightness(0.97) saturate(0.92);
+      transform: translate3d(24px, 10px, -60px) rotateY(-6deg) scale(0.94);
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .brag-card.is-prev {
+      z-index: 15;
+      opacity: 1;
+      visibility: visible;
+      filter: brightness(0.95) saturate(0.88);
+      transform: translate3d(-20px, 14px, -110px) rotateY(6deg) scale(0.9);
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .brag-card.is-back {
+      z-index: 10;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(0, 20px, -160px) scale(0.86);
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .motion-mesh-drift, .motion-caustic-sweep { animation: none; }
+      .brag-card { transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-screen w-full overflow-x-hidden flex flex-col justify-between">
+    <!-- Animated Glossy Tinted-Glass Backdrop -->
+    <div id="schema-gradient-layer" class="fixed inset-0 z-0 pointer-events-none bg-schema-solar motion-mesh-drift"></div>
+    <div class="fixed inset-0 z-0 pointer-events-none bg-caustic-sheen motion-caustic-sweep"></div>
+    <canvas id="hover-crosshair-grid" class="fixed inset-0 z-0 pointer-events-none" aria-hidden="true"></canvas>
+
+    <!-- Collapsible Compact Top Bar -->
+    <header class="relative z-20 w-full max-w-7xl mx-auto px-3 pt-3">
+      <nav id="header-shell" class="w-full flex flex-wrap items-center gap-2.5 px-3.5 py-2 rounded-full bg-surface/84 backdrop-blur-xl border border-outline-variant shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_24px_rgba(20,21,24,0.06)]" aria-label="Primary">
+        <button id="header-collapse-btn" type="button" onclick="toggleTopHeader()" aria-expanded="true" aria-controls="header-expanded-content" title="Toggle Curriculum OS Header" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary shadow-[0_2px_10px_rgba(20,21,24,0.18)] hover:scale-105 transition-transform shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">deployed_code</span>
+        </button>
+
+        <div id="header-expanded-content" class="flex-1 min-w-0 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <a href="#" class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">Curriculum OS</a>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="inline-block w-2 h-2 rounded-full bg-secondary text-on-background" aria-hidden="true"></span>
+              <span>Local-First Engine · Zero Cloud</span>
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="auth-status-pill" class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-mono text-label-sm" data-design-text-token="label-sm">Unauthenticated · Local Guest</span>
+            <a href="../curriculum-workspace/CurriculumWorkspace.html" class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm border border-outline-variant hover:bg-surface-container transition-colors">
+              <span data-design-text-token="label-sm">Workspace</span>
+            </a>
+            <a href="../full-calendar/FullCalendar.html" class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm border border-outline-variant hover:bg-surface-container transition-colors">
+              <span data-design-text-token="label-sm">Calendar</span>
+            </a>
+
+            <!-- Secondary Settings (Solar, Rose, Mint) Behind Expand Icon with Tooltip -->
+            <div class="relative inline-flex items-center">
+              <button type="button" onclick="toggleThemeMenu()" aria-expanded="false" aria-controls="theme-popover" aria-label="Expand theme settings" class="peer inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">tune</span>
+              </button>
+              <span role="tooltip" class="pointer-events-none opacity-0 peer-hover:opacity-100 peer-focus-visible:opacity-100 transition-opacity absolute top-full right-0 mt-1.5 px-2 py-0.5 rounded-md bg-primary text-on-primary font-mono text-label-sm whitespace-nowrap z-30 shadow-md">
+                Themes: Solar · Rose · Mint
+              </span>
+              <div id="theme-popover" hidden class="absolute top-full right-0 mt-2 p-1.5 rounded-xl bg-surface/95 backdrop-blur-xl border border-outline-variant shadow-[0_12px_32px_rgba(20,21,24,0.12)] flex items-center gap-1 z-40">
+                <button type="button" onclick="setSchema(&#39;solar&#39;, this)" class="schema-btn px-2.5 py-1 rounded-full bg-primary text-on-primary font-mono text-label-sm transition-colors" data-design-text-token="label-sm">Solar</button>
+                <button type="button" onclick="setSchema(&#39;rose&#39;, this)" class="schema-btn px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-label-sm transition-colors" data-design-text-token="label-sm">Rose</button>
+                <button type="button" onclick="setSchema(&#39;mint&#39;, this)" class="schema-btn px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-label-sm transition-colors" data-design-text-token="label-sm">Mint</button>
+              </div>
+            </div>
+
+            <a href="../full-calendar/FullCalendar.html#daily-todo-list" aria-label="Daily To-Do progress" style="--todo-pct: 50%;" class="group inline-flex items-center gap-1.5 px-3 py-1 rounded-full todo-progress-gradient backdrop-blur-md border border-outline-variant text-on-surface hover:brightness-[0.98] transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_2px_8px_rgba(20,21,24,0.06)]">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">checklist</span>
+              <span class="font-label text-label-sm group-hover:hidden" data-design-text-token="label-sm">Daily To-Do</span>
+              <span class="font-label text-label-sm hidden group-hover:inline" data-design-text-token="label-sm">Crushing It!</span>
+            </a>
+            <a href="../reminders-drawer/RemindersDrawer.html" aria-label="Open Reminders Drawer (3 active)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface text-on-surface font-label text-label-sm border border-outline-variant hover:bg-surface-container transition-colors shadow-[0_2px_8px_rgba(20,21,24,0.06)]">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">notifications</span>
+              <span data-design-text-token="label-sm">Reminders</span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-error text-on-error font-mono tabular-nums text-label-sm">
+                <span data-design-text-token="label-sm">3</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- High-Density Interactive Local Onboarding Narrative -->
+    <main class="relative z-10 w-full max-w-7xl mx-auto px-3 py-3 flex flex-col gap-3 my-auto">
+      <!-- Collapsed Re-open Bar (Visible when Extended Showcase is closed) -->
+      <div id="minimal-mode-banner" hidden class="w-full flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-full bg-surface/84 backdrop-blur-xl border border-outline-variant shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_6px_18px_rgba(20,21,24,0.05)]">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">Minimal Landing View · Quick Local Onboarding</span>
+        </div>
+        <button type="button" onclick="toggleExtendedFlow(true)" aria-expanded="false" aria-controls="extended-brag-flow" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm hover:opacity-95 transition-opacity">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-sm">Show Course Showcase</span>
+        </button>
+      </div>
+
+      <!-- Extended Multi-Page Scroll Narrative (Ethiack-style chapters + Rotational Deck) -->
+      <div id="extended-brag-flow" class="flex flex-col gap-5">
+        <!-- Sticky Chapter Index Bar -->
+        <nav id="chapter-sticky-nav" aria-label="Page chapters" class="sticky top-3 z-30 w-full flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-full bg-surface/92 backdrop-blur-xl border border-outline-variant shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_10px_28px_rgba(20,21,24,0.08)]">
+          <div class="flex flex-wrap items-center gap-1">
+            <a href="#chapter-01" data-chapter-link="chapter-01" class="chapter-nav-link px-2.5 py-1 rounded-full bg-primary text-on-primary font-mono text-label-sm transition-colors" data-design-text-token="label-sm">01 · Index.page</a>
+            <a href="#chapter-02" data-chapter-link="chapter-02" class="chapter-nav-link px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-mono text-label-sm transition-colors" data-design-text-token="label-sm">02 · System.section</a>
+            <a href="#chapter-03" data-chapter-link="chapter-03" class="chapter-nav-link px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-mono text-label-sm transition-colors" data-design-text-token="label-sm">03 · Proof.loop</a>
+            <a href="#chapter-04" data-chapter-link="chapter-04" class="chapter-nav-link px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-mono text-label-sm transition-colors" data-design-text-token="label-sm">04 · Start.local</a>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span id="chapter-scroll-indicator" class="hidden sm:inline-flex px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">01 / 04</span>
+            <button id="toggle-extended-flow-btn" type="button" onclick="toggleExtendedFlow(false)" aria-expanded="true" aria-controls="extended-brag-flow" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface border border-outline-variant font-label text-label-sm transition-colors">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">close_fullscreen</span>
+              <span data-design-text-token="label-sm">Minimal View</span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- CHAPTER 01: Index.page — Hero Narrative + 3D Rotational Curriculum Showcase -->
+        <section id="chapter-01" class="chapter-section rounded-2xl bg-surface/86 backdrop-blur-xl border border-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_16px_40px_rgba(20,21,24,0.07)] p-5 md:p-7 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+                <span>01 · INDEX.PAGE · CURRICULUM OVERVIEW</span>
+              </span>
+              <span class="hidden sm:inline font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">AI · ML · FDE Mastery</span>
+            </div>
+            <a href="#chapter-02" class="inline-flex items-center gap-1 font-mono text-label-sm text-on-surface hover:underline" data-design-text-token="label-sm">
+              <span>Scroll to System</span>
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">south</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <!-- Left: Narrative Story & Deck Controls (5 cols) -->
+            <div class="lg:col-span-5 flex flex-col gap-3.5">
+              <h2 class="font-display text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                AI / ML / FDE Mastery, Tracked 100% Locally
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant leading-relaxed" data-design-text-token="body-md">
+                Seven structured phases and 44 modules—from Arithmetic &amp; Fundamentals to End-to-End Production Capstone &amp; Deployment—with full local CRUD persistence in your browser.
+              </p>
+
+              <!-- Verified Counts -->
+              <div class="grid grid-cols-3 gap-2">
+                <div class="rounded-xl bg-surface-container-low/90 border border-outline-variant px-3 py-2">
+                  <p class="font-display text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">44</p>
+                  <p class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Modules</p>
+                </div>
+                <div class="rounded-xl bg-surface-container-low/90 border border-outline-variant px-3 py-2">
+                  <p class="font-display text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">7</p>
+                  <p class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Phases (0–6)</p>
+                </div>
+                <div class="rounded-xl bg-surface-container-low/90 border border-outline-variant px-3 py-2">
+                  <p class="font-display text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">100%</p>
+                  <p class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Local-First</p>
+                </div>
+              </div>
+
+              <!-- Rotational Deck Controls & Topic Pills -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div class="inline-flex items-center gap-1.5">
+                  <button type="button" onclick="rotateBragDeck(-1)" aria-label="Previous showcase card" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low hover:bg-surface-container border border-outline-variant text-on-surface font-mono text-label-sm transition-colors">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_back</span>
+                    <span data-design-text-token="label-sm">Prev</span>
+                  </button>
+                  <span id="brag-deck-counter" class="px-2.5 py-1 rounded-full bg-surface border border-outline-variant font-mono text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">01 / 04</span>
+                  <button type="button" onclick="rotateBragDeck(1)" aria-label="Next showcase card" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary text-on-primary font-mono text-label-sm hover:opacity-95 transition-opacity">
+                    <span data-design-text-token="label-sm">Next</span>
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-1" role="tablist" aria-label="Curriculum phase highlights">
+                  <button type="button" onclick="goToBragCard(0)" class="brag-pill px-2 py-0.5 rounded-full bg-primary text-on-primary font-mono text-label-sm transition-colors" data-design-text-token="label-sm">01</button>
+                  <button type="button" onclick="goToBragCard(1)" class="brag-pill px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-mono text-label-sm transition-colors" data-design-text-token="label-sm">02</button>
+                  <button type="button" onclick="goToBragCard(2)" class="brag-pill px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-mono text-label-sm transition-colors" data-design-text-token="label-sm">03</button>
+                  <button type="button" onclick="goToBragCard(3)" class="brag-pill px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-mono text-label-sm transition-colors" data-design-text-token="label-sm">04</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: 3D Rotational Card Stage (7 cols) -->
+            <div class="lg:col-span-7 pr-4 sm:pr-6">
+              <div id="brag-card-stage" class="brag-stage" aria-live="polite">
+                <!-- Card 0: Phases 0–1 -->
+                <article onclick="goToBragCard(0)" class="brag-card is-active rounded-2xl mesh-card-solar p-4 md:p-5 border border-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_18px_36px_rgba(20,21,24,0.09)] flex flex-col justify-between gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface text-on-surface font-mono text-label-sm shadow-sm" data-design-text-token="label-sm">01 · PHASES 0–1</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface text-on-surface border border-outline-variant font-mono text-label-sm" data-design-text-token="label-sm">10 Modules</span>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                      Arithmetic, Fundamentals &amp; Applied ML
+                    </h3>
+                    <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                      Covers Phase 0 (Arithmetic &amp; Fundamentals, including 0.1 Linear Algebra &amp; Calc) and Phase 1 (Data Fluency &amp; Applied ML).
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant/60">
+                    <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">Phase 0: 4/4 · Phase 1: 6/6</span>
+                    <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">Phases 00–01</span>
+                  </div>
+                </article>
+
+                <!-- Card 1: Phases 2–3 -->
+                <article onclick="goToBragCard(1)" class="brag-card is-next rounded-2xl mesh-card-rose p-4 md:p-5 border border-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_18px_36px_rgba(20,21,24,0.09)] flex flex-col justify-between gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface text-on-surface font-mono text-label-sm shadow-sm" data-design-text-token="label-sm">02 · PHASES 2–3</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface text-on-surface border border-outline-variant font-mono text-label-sm" data-design-text-token="label-sm">10 Modules</span>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                      Core AI, Hybrid RAG, Agents &amp; MCP
+                    </h3>
+                    <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                      Covers Phase 2 (Core AI &amp; Hybrid RAG) and Phase 3 (Integration, Agents &amp; MCP, including 3.1 Raw Agent Loop).
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant/60">
+                    <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">Phase 2: 6 Modules · Phase 3: 4 Modules</span>
+                    <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">Phases 02–03</span>
+                  </div>
+                </article>
+
+                <!-- Card 2: Phases 4–5 -->
+                <article onclick="goToBragCard(2)" class="brag-card is-back rounded-2xl mesh-card-mint p-4 md:p-5 border border-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_18px_36px_rgba(20,21,24,0.09)] flex flex-col justify-between gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface text-on-surface font-mono text-label-sm shadow-sm" data-design-text-token="label-sm">03 · PHASES 4–5</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface text-on-surface border border-outline-variant font-mono text-label-sm" data-design-text-token="label-sm">14 Modules</span>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                      Inference, Privacy, Distillation &amp; FDE Evals
+                    </h3>
+                    <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                      Covers Phase 4 (Inference, Privacy &amp; Distillation) and Phase 5 (FDE Evals, Security &amp; Delivery).
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant/60">
+                    <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">Phase 4: 6 Modules · Phase 5: 8 Modules</span>
+                    <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">Phases 04–05</span>
+                  </div>
+                </article>
+
+                <!-- Card 3: Phase 6 -->
+                <article onclick="goToBragCard(3)" class="brag-card is-prev rounded-2xl mesh-card-lavender p-4 md:p-5 border border-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_18px_36px_rgba(20,21,24,0.09)] flex flex-col justify-between gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface text-on-surface font-mono text-label-sm shadow-sm" data-design-text-token="label-sm">04 · PHASE 6</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface text-on-surface border border-outline-variant font-mono text-label-sm" data-design-text-token="label-sm">10 Modules</span>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                      End-to-End Production Capstone &amp; Deployment
+                    </h3>
+                    <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                      Culminates in Phase 6 (End-to-End Production Capstone &amp; Deployment, including 6.2 Production Eval Gate).
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant/60">
+                    <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">Phase 6: 10 Modules</span>
+                    <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">Capstone</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CHAPTER 02: Method.section — Real Curriculum OS Workspace Views -->
+        <section id="chapter-02" class="chapter-section rounded-2xl bg-surface/86 backdrop-blur-xl border border-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_16px_40px_rgba(20,21,24,0.06)] p-5 md:p-7 flex flex-col gap-5">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div class="flex flex-col gap-1.5 max-w-2xl">
+              <span class="inline-flex w-fit items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">02 · SYSTEM.SECTION · LOCAL WORKFLOW</span>
+              <h2 class="font-display text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                Everything You Need to Pace, Track, and Review—In One Local Workspace.
+              </h2>
+            </div>
+            <a href="#chapter-03" class="inline-flex items-center gap-1 font-mono text-label-sm text-on-surface hover:underline" data-design-text-token="label-sm">
+              <span>Scroll to Architecture</span>
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">south</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Pillar 1: Workspace -->
+            <article class="rounded-2xl mesh-card-solar p-5 border border-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_12px_28px_rgba(20,21,24,0.05)] flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-surface text-on-surface font-mono text-label-sm" data-design-text-token="label-sm">01 · WORKSPACE</span>
+                <span class="material-symbols-outlined text-on-surface text-[20px]" aria-hidden="true">folder_open</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                  Modules &amp; Study Notes
+                </h3>
+                <p class="font-body text-body-md text-on-surface leading-relaxed text-balance" data-design-text-token="body-md">
+                  Track module completion across Phases 0–6 and keep your notes organized locally in the browser.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-outline-variant/60 flex items-center justify-between">
+                <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">Phases 0–6</span>
+                <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">44 Modules</span>
+              </div>
+            </article>
+
+            <!-- Pillar 2: Calendar -->
+            <article class="rounded-2xl mesh-card-rose p-5 border border-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_12px_28px_rgba(20,21,24,0.05)] flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-surface text-on-surface font-mono text-label-sm" data-design-text-token="label-sm">02 · CALENDAR</span>
+                <span class="material-symbols-outlined text-on-surface text-[20px]" aria-hidden="true">calendar_month</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                  Daily Pace &amp; To-Do List
+                </h3>
+                <p class="font-body text-body-md text-on-surface leading-relaxed" data-design-text-token="body-md">
+                  Set your daily study pace (1h, 2h, or 3h / day) and monitor your Daily To-Do progress on the calendar.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-outline-variant/60 flex items-center justify-between">
+                <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">Full Calendar</span>
+                <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">1h–3h / day</span>
+              </div>
+            </article>
+
+            <!-- Pillar 3: Reminders -->
+            <article class="rounded-2xl mesh-card-mint p-5 border border-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_12px_28px_rgba(20,21,24,0.05)] flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-surface text-on-surface font-mono text-label-sm" data-design-text-token="label-sm">03 · REMINDERS</span>
+                <span class="material-symbols-outlined text-on-surface text-[20px]" aria-hidden="true">notifications</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                  Target Horizon &amp; Alerts
+                </h3>
+                <p class="font-body text-body-md text-on-surface leading-relaxed" data-design-text-token="body-md">
+                  Keep upcoming module checkpoints and target dates visible in the Reminders Drawer with local CRUD.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-outline-variant/60 flex items-center justify-between">
+                <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">Reminders Drawer</span>
+                <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">Local CRUD</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- CHAPTER 03: Proof.loop — Local-First Storage & Sample Presets -->
+        <section id="chapter-03" class="chapter-section rounded-2xl bg-surface/86 backdrop-blur-xl border border-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_16px_40px_rgba(20,21,24,0.06)] p-5 md:p-7 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">03 · PROOF.LOOP · LOCAL-FIRST ARCHITECTURE</span>
+            <a href="#chapter-04" class="inline-flex items-center gap-1 font-mono text-label-sm text-on-surface hover:underline" data-design-text-token="label-sm">
+              <span>Jump to Local Onboarding</span>
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">south</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <!-- Left: 4 Real System Facts (6 cols) -->
+            <div class="lg:col-span-6 grid grid-cols-2 gap-3">
+              <article class="rounded-xl bg-surface-container-low border border-outline-variant p-4 flex flex-col justify-between gap-2">
+                <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">CURRICULUM SCOPE</span>
+                <p class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">44 Modules</p>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Organized across 7 sequential phases from Phase 0 to Phase 6.</p>
+              </article>
+
+              <article class="rounded-xl bg-surface-container-low border border-outline-variant p-4 flex flex-col justify-between gap-2">
+                <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">STORAGE ENGINE</span>
+                <p class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">Local-First</p>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Persisted in browser storage with zero external servers.</p>
+              </article>
+
+              <article class="rounded-xl bg-surface-container-low border border-outline-variant p-4 flex flex-col justify-between gap-2">
+                <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">SAMPLE PRESETS</span>
+                <p class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">3 Modes</p>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Seed 0% Fresh, 34% Agents, or 82% Capstone locally in one click.</p>
+              </article>
+
+              <article class="rounded-xl bg-surface-container-low border border-outline-variant p-4 flex flex-col justify-between gap-2">
+                <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">COLOR SCHEMAS</span>
+                <p class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">3 Themes</p>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Switch live between Solar Amber, Rose Coral, and Mint.</p>
+              </article>
+            </div>
+
+            <!-- Right: Local Session Flow Block (6 cols) -->
+            <div class="lg:col-span-6 rounded-2xl bg-primary text-on-primary p-5 border border-primary-container shadow-[0_16px_36px_rgba(20,21,24,0.16)] flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/15">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-secondary" aria-hidden="true"></span>
+                  <span class="font-mono text-label-sm text-on-primary" data-design-text-token="label-sm">localStorage[&#39;curriculum_os&#39;] · flow</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-white/10 font-mono text-label-sm text-on-primary" data-design-text-token="label-sm">Zero Cloud</span>
+              </div>
+
+              <pre class="font-mono text-mono-sm text-on-primary/95 leading-relaxed overflow-x-auto"><code>// 100% Local Browser Session
+initLocalSession(handle, dailyPace);
+seedSamplePreset(&#34;fresh&#34; | &#34;mid&#34; | &#34;capstone&#34;);
+trackPhases(0..6); // 44 modules total
+syncCalendarAndReminders();</code></pre>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/15">
+                <span class="font-mono text-label-sm text-on-primary/85" data-design-text-token="label-sm">Zero external telemetry · Stored in browser</span>
+                <a href="#chapter-04" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface text-on-surface font-label text-label-sm hover:opacity-95 transition-opacity">
+                  <span data-design-text-token="label-sm">Initialize Local Session</span>
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_downward</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- CHAPTER 04: Start.local — Minimal Local Onboarding & Live Phases 0–6 -->
+      <div id="chapter-04" class="chapter-section flex flex-col gap-3">
+        <!-- Top Row: Prominent Local Login Prompt + Narrative Intro -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
+        <!-- Prominent "Log in to start your journey" Local Auth Card (7 cols) -->
+        <article class="lg:col-span-7 rounded-xl mesh-card-solar p-4 border border-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_12px_32px_rgba(20,21,24,0.06)] flex flex-col justify-between gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-surface text-on-surface font-mono text-label-sm shadow-[0_2px_6px_rgba(20,21,24,0.06)]" data-design-text-token="label-sm">STEP 01 · LOCAL SESSION</span>
+            <span class="font-mono text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">Runs 100% locally in your browser</span>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <h1 id="onboarding-headline" class="font-display text-display-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Log in to start your journey
+            </h1>
+            <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+              Curriculum OS runs completely locally on your device — no external servers, no account sync fees, and full CRUD persistence in local browser storage. Sign in with a local profile handle to initialize your AI / ML / FDE Mastery workspace.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end pt-1">
+            <label class="sm:col-span-5 flex flex-col gap-0.5">
+              <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">Local Handle</span>
+              <input id="local-handle-input" type="text" value="builder@local" class="rounded-md bg-surface/92 border border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-0">
+            </label>
+            <label class="sm:col-span-3 flex flex-col gap-0.5">
+              <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">Daily Pace</span>
+              <select id="local-pace-input" onchange="updatePacePreview()" class="rounded-md bg-surface/92 border border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-0">
+                <option value="2h / day">2h / day</option>
+                <option value="3h / day">3h / day</option>
+                <option value="1h / day">1h / day</option>
+              </select>
+            </label>
+            <div class="sm:col-span-4 flex items-center gap-1.5">
+              <button type="button" onclick="activateLocalSession()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container transition-colors">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">login</span>
+                <span id="login-btn-label" data-design-text-token="label-sm">Log in Locally</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 02: Local Sample Value Generator (5 cols) -->
+        <article class="lg:col-span-5 rounded-xl bg-surface/85 backdrop-blur-xl p-4 border border-outline-variant shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_12px_32px_rgba(20,21,24,0.05)] flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">STEP 02 · SEED LOCAL DATA</span>
+            <span id="sample-preset-badge" class="px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-mono text-label-sm" data-design-text-token="label-sm">Active: Phase 3</span>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Generate Sample Values Locally</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Want to explore the system before logging your own chapters? Seed realistic progress, notes, and reminders directly into local state.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" onclick="applySamplePreset(&#39;fresh&#39;, this)" class="preset-btn px-2 py-1.5 rounded-md bg-surface-container-low hover:bg-surface-container border border-outline-variant font-mono text-label-sm text-on-surface transition-colors" data-design-text-token="label-sm">0% Fresh</button>
+            <button type="button" onclick="applySamplePreset(&#39;mid&#39;, this)" class="preset-btn px-2 py-1.5 rounded-md bg-primary text-on-primary border border-primary font-mono text-label-sm transition-colors" data-design-text-token="label-sm">34% Agents</button>
+            <button type="button" onclick="applySamplePreset(&#39;capstone&#39;, this)" class="preset-btn px-2 py-1.5 rounded-md bg-surface-container-low hover:bg-surface-container border border-outline-variant font-mono text-label-sm text-on-surface transition-colors" data-design-text-token="label-sm">82% Capstone</button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant">
+            <button type="button" onclick="randomizeLocalSample()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container border border-outline-variant text-on-surface font-label text-label-sm transition-colors">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">casino</span>
+              <span data-design-text-token="label-sm">Generate Sample Values</span>
+            </button>
+            <a href="../curriculum-workspace/CurriculumWorkspace.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm hover:opacity-90 transition-opacity">
+              <span data-design-text-token="label-sm">Launch Workspace →</span>
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Middle Row: Live Local State Telemetry (4 Compact Glass Cards) -->
+      <section aria-label="Live local curriculum state" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <article class="rounded-xl bg-surface/85 backdrop-blur-xl p-3 border border-outline-variant shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_24px_rgba(20,21,24,0.05)] flex items-center gap-3">
+          <div class="relative w-12 h-12 shrink-0 flex items-center justify-center">
+            <svg class="w-12 h-12 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="5" class="text-surface-container-high"></circle>
+              <circle id="ring-progress-circle" cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="107.8" class="text-primary"></circle>
+            </svg>
+            <span id="stat-pct" class="absolute font-mono text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">34%</span>
+          </div>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span class="font-mono text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Local Progress</span>
+            <h2 id="stat-modules" class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">15 / 44 Modules</h2>
+          </div>
+        </article>
+
+        <article class="rounded-xl bg-surface/85 backdrop-blur-xl p-3 border border-outline-variant shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_24px_rgba(20,21,24,0.05)] flex flex-col justify-between gap-1">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Target Horizon</span>
+            <span class="material-symbols-outlined text-on-surface text-[16px]" aria-hidden="true">timer</span>
+          </div>
+          <h2 id="stat-days" class="font-mono text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">42 Days · 2h / day</h2>
+          <span class="font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Target: Jan 31, 2027</span>
+        </article>
+
+        <article class="rounded-xl mesh-card-rose p-3 border border-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_24px_rgba(20,21,24,0.05)] flex flex-col justify-between gap-1">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-label-sm text-on-surface uppercase" data-design-text-token="label-sm">Active Focus</span>
+            <span class="px-2 py-0.5 rounded-full bg-surface text-on-surface font-mono text-label-sm" data-design-text-token="label-sm">Local State</span>
+          </div>
+          <h2 id="stat-phase" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">3 · Agents &amp; MCP</h2>
+          <span id="stat-sub" class="font-mono text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">3.1: Raw Agent Loop</span>
+        </article>
+
+        <article class="rounded-xl bg-surface/85 backdrop-blur-xl p-3 border border-outline-variant shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_24px_rgba(20,21,24,0.05)] flex flex-col justify-between gap-1">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Next Reminder</span>
+            <span class="material-symbols-outlined text-on-error-container text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">notifications_active</span>
+          </div>
+          <h2 id="stat-rem" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">3.1 ReAct Loop</h2>
+          <span class="font-mono text-label-sm text-on-error-container tabular-nums" data-design-text-token="label-sm">Due Today 6:00 PM</span>
+        </article>
+      </section>
+
+      <!-- Bottom Row: Step 03 — Live 7-Phase Narrative Preview Matrix (0–6) -->
+      <section aria-label="Phases 0 to 6 live preview" class="rounded-xl bg-surface/84 backdrop-blur-xl p-3.5 border border-outline-variant shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_rgba(20,21,24,0.05)] flex flex-col gap-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-outline-variant">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">STEP 03 · LIVE CURRICULUM PREVIEW</span>
+            <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">Phases 0–6</span>
+          </div>
+          <span id="local-storage-readout" class="font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">localStorage[&#39;curriculum_os&#39;] · ready</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+          <a href="../curriculum-workspace/CurriculumWorkspace.html" class="rounded-lg bg-surface-container-low/90 hover:bg-surface border border-emerald-500/35 p-2.5 flex flex-col gap-1.5 transition-colors">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="relative w-7 h-7 shrink-0 flex items-center justify-center phase-ring-glow-done">
+                  <svg class="w-7 h-7 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" class="text-emerald-500/20"></circle>
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="0" class="text-emerald-500"></circle>
+                  </svg>
+                  <span class="absolute inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-500 text-white shadow-[0_2px_6px_rgba(16,185,129,0.4)]">
+                    <span class="material-symbols-outlined text-[11px]" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;" aria-hidden="true">check</span>
+                  </span>
+                </div>
+                <span class="font-body text-body-md text-on-surface truncate" data-design-text-token="body-md">0 · Arithmetic &amp; Fundamentals</span>
+              </div>
+              <span id="p0-frac" class="px-1.5 py-0.5 rounded-full bg-emerald-500/15 font-mono text-label-sm text-emerald-800 tabular-nums shrink-0" data-design-text-token="label-sm">4/4</span>
+            </div>
+            <div class="w-full h-1 rounded-full bg-surface-container-high overflow-hidden"><div id="p0-bar" class="h-full w-full bg-emerald-500 rounded-full"></div></div>
+          </a>
+
+          <a href="../curriculum-workspace/CurriculumWorkspace.html" class="rounded-lg bg-surface-container-low/90 hover:bg-surface border border-emerald-500/35 p-2.5 flex flex-col gap-1.5 transition-colors">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="relative w-7 h-7 shrink-0 flex items-center justify-center phase-ring-glow-done">
+                  <svg class="w-7 h-7 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" class="text-emerald-500/20"></circle>
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="0" class="text-emerald-500"></circle>
+                  </svg>
+                  <span class="absolute inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-500 text-white shadow-[0_2px_6px_rgba(16,185,129,0.4)]">
+                    <span class="material-symbols-outlined text-[11px]" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 600;" aria-hidden="true">check</span>
+                  </span>
+                </div>
+                <span class="font-body text-body-md text-on-surface truncate" data-design-text-token="body-md">1 · Data Fluency &amp; Applied ML</span>
+              </div>
+              <span id="p1-frac" class="px-1.5 py-0.5 rounded-full bg-emerald-500/15 font-mono text-label-sm text-emerald-800 tabular-nums shrink-0" data-design-text-token="label-sm">6/6</span>
+            </div>
+            <div class="w-full h-1 rounded-full bg-surface-container-high overflow-hidden"><div id="p1-bar" class="h-full w-full bg-emerald-500 rounded-full"></div></div>
+          </a>
+
+          <a href="../curriculum-workspace/CurriculumWorkspace.html" class="rounded-lg bg-surface-container-low/90 hover:bg-surface border border-outline-variant p-2.5 flex flex-col gap-1.5 transition-colors">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="relative w-7 h-7 shrink-0 flex items-center justify-center phase-ring-glow-active">
+                  <svg class="w-7 h-7 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" class="text-surface-container-high"></circle>
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="29" class="text-secondary"></circle>
+                  </svg>
+                  <span class="absolute font-mono text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">2</span>
+                </div>
+                <span class="font-body text-body-md text-on-surface truncate" data-design-text-token="body-md">Core AI &amp; Hybrid RAG</span>
+              </div>
+              <span id="p2-frac" class="font-mono text-label-sm text-on-secondary-container tabular-nums shrink-0" data-design-text-token="label-sm">4/6</span>
+            </div>
+            <div class="w-full h-1 rounded-full bg-surface-container-high overflow-hidden"><div id="p2-bar" class="h-full w-2/3 bg-secondary rounded-full"></div></div>
+          </a>
+
+          <a href="../curriculum-workspace/CurriculumWorkspace.html" class="rounded-lg mesh-card-rose border border-outline-variant p-2.5 flex flex-col gap-1.5 transition-colors">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="relative w-7 h-7 shrink-0 flex items-center justify-center phase-ring-glow-active">
+                  <svg class="w-7 h-7 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" class="text-surface/70"></circle>
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="66" class="text-primary"></circle>
+                  </svg>
+                  <span class="absolute inline-flex items-center justify-center w-4 h-4 rounded-full bg-primary text-on-primary font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+                </div>
+                <span class="font-title text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Integration, Agents &amp; MCP</span>
+              </div>
+              <span id="p3-frac" class="font-mono text-label-sm text-on-surface tabular-nums shrink-0" data-design-text-token="label-sm">1/4</span>
+            </div>
+            <div class="w-full h-1 rounded-full bg-surface/70 overflow-hidden"><div id="p3-bar" class="h-full w-1/4 bg-primary rounded-full"></div></div>
+          </a>
+
+          <a href="../curriculum-workspace/CurriculumWorkspace.html" class="rounded-lg bg-surface-container-low/90 hover:bg-surface border border-outline-variant p-2.5 flex flex-col gap-1.5 transition-colors">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="relative w-7 h-7 shrink-0 flex items-center justify-center">
+                  <svg class="w-7 h-7 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" class="text-surface-container-high"></circle>
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="88" class="text-outline"></circle>
+                  </svg>
+                  <span class="absolute font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">4</span>
+                </div>
+                <span class="font-body text-body-md text-on-surface-variant truncate" data-design-text-token="body-md">Inference, Privacy &amp; Distillation</span>
+              </div>
+              <span id="p4-frac" class="font-mono text-label-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">0/6</span>
+            </div>
+            <div class="w-full h-1 rounded-full bg-surface-container-high overflow-hidden"><div id="p4-bar" class="h-full w-0 bg-primary rounded-full"></div></div>
+          </a>
+
+          <a href="../curriculum-workspace/CurriculumWorkspace.html" class="rounded-lg bg-surface-container-low/90 hover:bg-surface border border-outline-variant p-2.5 flex flex-col gap-1.5 transition-colors">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="relative w-7 h-7 shrink-0 flex items-center justify-center">
+                  <svg class="w-7 h-7 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" class="text-surface-container-high"></circle>
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="88" class="text-outline"></circle>
+                  </svg>
+                  <span class="absolute font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">5</span>
+                </div>
+                <span class="font-body text-body-md text-on-surface-variant truncate" data-design-text-token="body-md">FDE Evals, Security &amp; Delivery</span>
+              </div>
+              <span id="p5-frac" class="font-mono text-label-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">0/8</span>
+            </div>
+            <div class="w-full h-1 rounded-full bg-surface-container-high overflow-hidden"><div id="p5-bar" class="h-full w-0 bg-primary rounded-full"></div></div>
+          </a>
+
+          <a href="../curriculum-workspace/CurriculumWorkspace.html" class="rounded-lg bg-surface-container-low/90 hover:bg-surface border border-outline-variant p-2.5 flex flex-col gap-1.5 transition-colors sm:col-span-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="relative w-7 h-7 shrink-0 flex items-center justify-center">
+                  <svg class="w-7 h-7 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" class="text-surface-container-high"></circle>
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="88" class="text-outline"></circle>
+                  </svg>
+                  <span class="absolute font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">6</span>
+                </div>
+                <span class="font-body text-body-md text-on-surface-variant truncate" data-design-text-token="body-md">End-to-End Production Capstone &amp; Deployment</span>
+              </div>
+              <span id="p6-frac" class="font-mono text-label-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">0/10</span>
+            </div>
+            <div class="w-full h-1 rounded-full bg-surface-container-high overflow-hidden"><div id="p6-bar" class="h-full w-0 bg-primary rounded-full"></div></div>
+          </a>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <!-- Compact Footer with 3-Schema Switcher -->
+    <footer class="relative z-10 w-full max-w-7xl mx-auto px-3 pb-3 flex flex-wrap items-center justify-between gap-2 text-on-surface-variant">
+      <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface/85 backdrop-blur-xl border border-outline-variant shadow-[0_4px_16px_rgba(20,21,24,0.05)]" role="group" aria-label="Color schema switcher">
+        <span class="font-mono text-label-sm text-on-surface-variant pr-1" data-design-text-token="label-sm">Schema:</span>
+        <button type="button" onclick="setSchema(&#39;solar&#39;, this)" class="schema-btn px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-mono text-label-sm transition-colors" data-design-text-token="label-sm">Solar Amber</button>
+        <button type="button" onclick="setSchema(&#39;rose&#39;, this)" class="schema-btn px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-mono text-label-sm transition-colors" data-design-text-token="label-sm">Rose Coral</button>
+        <button type="button" onclick="setSchema(&#39;mint&#39;, this)" class="schema-btn px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-mono text-label-sm transition-colors" data-design-text-token="label-sm">Mint</button>
+      </div>
+      <span class="font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">100% Local Persistence · Zero External Telemetry</span>
+    </footer>
+  </div>
+
+  <script>
+    function toggleTopHeader() {
+      var content = document.getElementById('header-expanded-content');
+      var shell = document.getElementById('header-shell');
+      var btn = document.getElementById('header-collapse-btn');
+      var isHidden = content.hasAttribute('hidden');
+      if (isHidden) {
+        content.removeAttribute('hidden');
+        shell.classList.remove('w-fit', 'p-1');
+        shell.classList.add('w-full', 'px-3.5', 'py-2');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        content.setAttribute('hidden', '');
+        shell.classList.remove('w-full', 'px-3.5', 'py-2');
+        shell.classList.add('w-fit', 'p-1');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function toggleThemeMenu() {
+      var pop = document.getElementById('theme-popover');
+      if (!pop) return;
+      if (pop.hasAttribute('hidden')) pop.removeAttribute('hidden');
+      else pop.setAttribute('hidden', '');
+    }
+
+    function setSchema(name, btn) {
+      var layer = document.getElementById('schema-gradient-layer');
+      layer.classList.remove('bg-schema-solar', 'bg-schema-rose', 'bg-schema-mint', 'bg-schema-mist');
+      layer.classList.add('bg-schema-' + name);
+      document.querySelectorAll('.schema-btn').forEach(function (el) {
+        el.classList.remove('bg-primary', 'text-on-primary');
+        el.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+      });
+      btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+      btn.classList.add('bg-primary', 'text-on-primary');
+    }
+
+    function activateLocalSession() {
+      var handle = document.getElementById('local-handle-input').value.trim() || 'builder@local';
+      var pill = document.getElementById('auth-status-pill');
+      pill.textContent = 'Local Session: ' + handle;
+      pill.classList.remove('bg-error-container', 'text-on-error-container');
+      pill.classList.add('bg-tertiary-container', 'text-on-tertiary-container');
+      document.getElementById('onboarding-headline').textContent = 'Welcome back, ' + handle;
+      document.getElementById('login-btn-label').textContent = 'Session Active ✓';
+      document.getElementById('local-storage-readout').textContent = "localStorage['curriculum_os:" + handle + "'] · synced";
+    }
+
+    function updatePacePreview() {
+      var pace = document.getElementById('local-pace-input').value;
+      var days = pace === '3h / day' ? '28 Days' : pace === '1h / day' ? '74 Days' : '42 Days';
+      document.getElementById('stat-days').textContent = days + ' · ' + pace;
+    }
+
+    function setPhaseProgress(idx, done, total) {
+      document.getElementById('p' + idx + '-frac').textContent = done + '/' + total;
+      document.getElementById('p' + idx + '-bar').style.width = Math.round((done / total) * 100) + '%';
+    }
+
+    function applySamplePreset(preset, btn) {
+      document.querySelectorAll('.preset-btn').forEach(function (el) {
+        el.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+        el.classList.add('bg-surface-container-low', 'text-on-surface', 'border-outline-variant');
+      });
+      if (btn) {
+        btn.classList.remove('bg-surface-container-low', 'text-on-surface', 'border-outline-variant');
+        btn.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+      }
+      var configs = {
+        fresh: { pct: 0, mods: '0 / 44 Modules', phase: '0 · Fundamentals', sub: '0.1: Linear Algebra & Calc', rem: '0.1 Kickoff', badge: 'Active: Phase 0', counts: [[0,4],[0,6],[0,6],[0,4],[0,6],[0,8],[0,10]] },
+        mid: { pct: 34, mods: '15 / 44 Modules', phase: '3 · Agents & MCP', sub: '3.1: Raw Agent Loop', rem: '3.1 ReAct Loop', badge: 'Active: Phase 3', counts: [[4,4],[6,6],[4,6],[1,4],[0,6],[0,8],[0,10]] },
+        capstone: { pct: 82, mods: '36 / 44 Modules', phase: '6 · Capstone', sub: '6.2: Production Eval Gate', rem: '6.2 Load Test', badge: 'Active: Phase 6', counts: [[4,4],[6,6],[6,6],[4,4],[6,6],[8,8],[2,10]] }
+      };
+      var c = configs[preset];
+      document.getElementById('stat-pct').textContent = c.pct + '%';
+      document.getElementById('stat-modules').textContent = c.mods;
+      document.getElementById('stat-phase').textContent = c.phase;
+      document.getElementById('stat-sub').textContent = c.sub;
+      document.getElementById('stat-rem').textContent = c.rem;
+      document.getElementById('sample-preset-badge').textContent = c.badge;
+      document.getElementById('ring-progress-circle').style.strokeDashoffset = (163.36 * (1 - c.pct / 100)).toFixed(1);
+      c.counts.forEach(function (pair, i) { setPhaseProgress(i, pair[0], pair[1]); });
+      document.getElementById('local-storage-readout').textContent = "localStorage['curriculum_os'] · seeded (" + c.pct + '%)';
+    }
+
+    function randomizeLocalSample() {
+      var presets = ['fresh', 'mid', 'capstone'];
+      var pick = presets[Math.floor(Math.random() * presets.length)];
+      applySamplePreset(pick, null);
+    }
+
+    var bragActiveIndex = 0;
+
+    function goToBragCard(idx) {
+      var cards = document.querySelectorAll('#brag-card-stage .brag-card');
+      var pills = document.querySelectorAll('.brag-pill');
+      var total = cards.length;
+      if (!total) return;
+
+      bragActiveIndex = ((idx % total) + total) % total;
+      var nextIdx = (bragActiveIndex + 1) % total;
+      var prevIdx = (bragActiveIndex - 1 + total) % total;
+
+      cards.forEach(function (card, i) {
+        card.classList.remove('is-active', 'is-next', 'is-prev', 'is-back');
+        if (i === bragActiveIndex) {
+          card.classList.add('is-active');
+        } else if (i === nextIdx) {
+          card.classList.add('is-next');
+        } else if (i === prevIdx) {
+          card.classList.add('is-prev');
+        } else {
+          card.classList.add('is-back');
+        }
+      });
+
+      pills.forEach(function (pill, i) {
+        if (i === bragActiveIndex) {
+          pill.classList.remove('bg-surface-container-low', 'text-on-surface-variant', 'border', 'border-outline-variant');
+          pill.classList.add('bg-primary', 'text-on-primary');
+        } else {
+          pill.classList.remove('bg-primary', 'text-on-primary');
+          pill.classList.add('bg-surface-container-low', 'text-on-surface-variant', 'border', 'border-outline-variant');
+        }
+      });
+
+      var counter = document.getElementById('brag-deck-counter');
+      if (counter) {
+        counter.textContent = '0' + (bragActiveIndex + 1) + ' / 0' + total;
+      }
+    }
+
+    function rotateBragDeck(dir) {
+      goToBragCard(bragActiveIndex + dir);
+    }
+
+    function toggleExtendedFlow(show) {
+      var flow = document.getElementById('extended-brag-flow');
+      var banner = document.getElementById('minimal-mode-banner');
+      if (!flow || !banner) return;
+
+      var shouldShow = typeof show === 'boolean' ? show : flow.hasAttribute('hidden');
+      if (shouldShow) {
+        flow.removeAttribute('hidden');
+        banner.setAttribute('hidden', '');
+      } else {
+        flow.setAttribute('hidden', '');
+        banner.removeAttribute('hidden');
+      }
+    }
+
+    var chapterOrder = ['chapter-01', 'chapter-02', 'chapter-03', 'chapter-04'];
+
+    function setActiveChapter(chapterId) {
+      var idx = chapterOrder.indexOf(chapterId);
+      if (idx === -1) return;
+
+      document.querySelectorAll('.chapter-nav-link').forEach(function (link) {
+        var target = link.getAttribute('data-chapter-link');
+        if (target === chapterId) {
+          link.classList.add('bg-primary', 'text-on-primary');
+          link.classList.remove('text-on-surface-variant', 'hover:text-on-surface', 'hover:bg-surface-container-low');
+        } else {
+          link.classList.remove('bg-primary', 'text-on-primary');
+          link.classList.add('text-on-surface-variant', 'hover:text-on-surface', 'hover:bg-surface-container-low');
+        }
+      });
+
+      var indicator = document.getElementById('chapter-scroll-indicator');
+      if (indicator) {
+        indicator.textContent = '0' + (idx + 1) + ' / 0' + chapterOrder.length;
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      var chapterObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            setActiveChapter(entry.target.id);
+          }
+        });
+      }, { rootMargin: '-25% 0px -55% 0px', threshold: 0.01 });
+
+      chapterOrder.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) chapterObserver.observe(el);
+      });
+    }
+
+    (function initHoverCrosshairGrid() {
+      var canvas = document.getElementById('hover-crosshair-grid');
+      if (!canvas || !canvas.getContext) return;
+      var ctx = canvas.getContext('2d');
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var width = 0;
+      var height = 0;
+      var spacing = 24;
+      var pointer = { x: -9999, y: -9999, active: false };
+      var smooth = { x: 0, y: 0, strength: 0 };
+      var rafId = null;
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function resize() {
+        width = window.innerWidth || 1280;
+        height = window.innerHeight || 900;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (!pointer.active) {
+          smooth.x = width * 0.72;
+          smooth.y = height * 0.34;
+        }
+        draw();
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        var cols = Math.ceil(width / spacing) + 1;
+        var rows = Math.ceil(height / spacing) + 1;
+
+        var f1x = width * 0.74;
+        var f1y = height * 0.30;
+        var f2x = width * 0.18;
+        var f2y = height * 0.68;
+
+        for (var r = 0; r < rows; r++) {
+          var y = r * spacing;
+          for (var c = 0; c < cols; c++) {
+            var x = c * spacing;
+
+            var d1 = Math.hypot(x - f1x, y - f1y);
+            var d2 = Math.hypot(x - f2x, y - f2y);
+            var ambient = Math.max(
+              Math.max(0, 1 - d1 / 280) * 0.42,
+              Math.max(0, 1 - d2 / 240) * 0.34
+            );
+
+            var hoverGlow = 0;
+            if (smooth.strength > 0.01) {
+              var dm = Math.hypot(x - smooth.x, y - smooth.y);
+              hoverGlow = Math.max(0, 1 - dm / 210) * 0.58 * smooth.strength;
+            }
+
+            var alpha = Math.min(0.65, 0.04 + ambient + hoverGlow);
+            if (alpha <= 0.045) continue;
+
+            var arm = 2.6 + hoverGlow * 1.4;
+            ctx.strokeStyle = 'rgba(20, 21, 24, ' + (alpha * 0.48).toFixed(3) + ')';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(x - arm, y);
+            ctx.lineTo(x + arm, y);
+            ctx.moveTo(x, y - arm);
+            ctx.lineTo(x, y + arm);
+            ctx.stroke();
+
+            // Subtle luminous highlight cross on active hover & focal centers
+            if (ambient > 0.16 || hoverGlow > 0.12) {
+              ctx.strokeStyle = 'rgba(255, 255, 255, ' + Math.min(0.85, (ambient + hoverGlow) * 0.95).toFixed(3) + ')';
+              ctx.beginPath();
+              ctx.moveTo(x - arm * 0.85, y - 0.5);
+              ctx.lineTo(x + arm * 0.85, y - 0.5);
+              ctx.moveTo(x - 0.5, y - arm * 0.85);
+              ctx.lineTo(x - 0.5, y + arm * 0.85);
+              ctx.stroke();
+            }
+
+            // Faint connecting hover grid lines near the cursor
+            if (hoverGlow > 0.14) {
+              ctx.strokeStyle = 'rgba(122, 90, 248, ' + (hoverGlow * 0.22).toFixed(3) + ')';
+              ctx.beginPath();
+              ctx.moveTo(x, y);
+              ctx.lineTo(x + spacing, y);
+              ctx.moveTo(x, y);
+              ctx.lineTo(x, y + spacing);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      function tick() {
+        var targetStrength = pointer.active ? 1 : 0;
+        smooth.strength += (targetStrength - smooth.strength) * 0.14;
+        if (pointer.active) {
+          smooth.x += (pointer.x - smooth.x) * 0.22;
+          smooth.y += (pointer.y - smooth.y) * 0.22;
+        }
+        draw();
+        if (pointer.active || smooth.strength > 0.01) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+        }
+      }
+
+      window.addEventListener('resize', resize);
+      if (!reducedMotion) {
+        window.addEventListener('mousemove', function (e) {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+          if (!pointer.active) {
+            pointer.active = true;
+            smooth.x = e.clientX;
+            smooth.y = e.clientY;
+          }
+          if (!rafId) rafId = requestAnimationFrame(tick);
+        }, { passive: true });
+
+        document.addEventListener('mouseleave', function () {
+          pointer.active = false;
+          if (!rafId) rafId = requestAnimationFrame(tick);
+        });
+      }
+
+      resize();
+    })();
+  </script>
+
+
+</body><script src="stitch-data.js"></script></html>
