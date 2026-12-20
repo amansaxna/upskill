@@ -501,6 +501,7 @@ Python classes (`class MyModel:`) and basic NumPy arrays.
 - [ ] **`[Optional]` Module 3.2 `[+ Production Pattern]`: Durable Execution & Async Queues**
   - *Topics:* Persisting agent state across server restarts/timeouts, idempotent write-backs, and async job queues (PostgreSQL state tables, Redis/Celery, Inngest, or Temporal).
   - *Mini-Build:* Persist paused HITL approval workflows to DB/queue so an agent resumes cleanly even if the backend restarts hours later.
+  - *Demo:* n8n + LLM enrichment demo — Receive a synthetic support ticket through an n8n webhook. Ask an LLM for a summary, category, and priority. Validate the returned JSON and show the proposed changes for human approval. Replay the same ticket ID to verify that the workflow saves only one approved update.
 - [ ] **`[Optional]` Module 3.2 `[+ Multi-Agent Coordination]`: Router + Specialist Sub-Agents**
   - Add a graph-based router (e.g., LangGraph) that delegates tasks to specialized sub-agents (e.g., Retrieval Agent vs. Action/Write Agent) with shared state and handoff limits.
 - [ ] **`[Optional]` Module 3.2 `[+ Protocol Extension]`: A2A (Agent-to-Agent) Protocol** *(Learn after MCP)*
