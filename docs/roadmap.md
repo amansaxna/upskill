@@ -20,11 +20,11 @@
 
 ## Phase 1: Data Fluency & Applied ML Foundations
 - [ ] **`[Primary]` Module 1.0: Advanced SQL & Production Data Pipelines**
-  - *Topics:* PostgreSQL schema design, indexing & `EXPLAIN ANALYZE`, CTEs, window functions (`ROW_NUMBER`, `RANK`, `LAG/LEAD`), deduplication, and strict input data validation (Pydantic / Pandera) before data hits a model.
-  - *Mini-Build:* Build a raw-to-clean PostgreSQL ingestion pipeline for messy event/transaction logs with automated schema validation and 5 analytical SQL queries.
+  - *Topics:* PostgreSQL schema design, indexing & `EXPLAIN ANALYZE`, CTEs, window functions (`ROW_NUMBER`, `RANK`, `LAG/LEAD`), deduplication, and strict input data validation (Pydantic / Pandera) before data hits a model. Add Apache Spark fundamentals (DataFrames, partitions, shuffles, joins, caching, and distributed execution), production ETL (batch vs. streaming, orchestration, schema evolution, and data-quality checks), dataset versioning and lineage (DVC / lakeFS), and SQL vs. NoSQL pipeline mechanics (relational joins/guarantees vs. document, key-value, wide-column, and analytical NoSQL patterns).
+  - *Mini-Build:* Build a raw-to-clean PostgreSQL ingestion pipeline for messy event/transaction logs with automated schema validation and 5 analytical SQL queries; add a Spark transformation, a versioned dataset snapshot, and a short SQL-versus-NoSQL representation comparison.
 - [ ] **`[Primary]` Module 1.0B: Core Machine Learning Foundations (Paradigms, Tasks & Theory)**
-  - *Topics:* Learning Paradigms (Supervised, Unsupervised, Self-Supervised, Reinforcement Learning), Core Problem Types (Regression with MSE/MAE/R², Binary & Multi-Class Classification, Clustering with K-Means/DBSCAN, Dimensionality Reduction with PCA/UMAP), Core Algorithms (Linear Regression, Logistic Regression, Decision Trees, Random Forests/Bagging, Gradient Boosting, SVMs), and Core Theory (Bias–Variance Tradeoff, Overfitting vs. Underfitting, L1/L2 Regularization, k-Fold Cross-Validation, Hyperparameter Tuning).
-  - *Mini-Build:* Build a side-by-side notebook/script on one tabular dataset comparing a Regression task, a Classification task, and an Unsupervised K-Means + PCA clustering visualization, logging k-fold CV scores and overfitting curves.
+  - *Topics:* Learning Paradigms (Supervised, Unsupervised, Self-Supervised, Reinforcement Learning), Core Problem Types (Regression with MSE/MAE/R², Binary & Multi-Class Classification, Clustering with K-Means/DBSCAN, Dimensionality Reduction with PCA/UMAP), Core Algorithms (Linear Regression, Logistic Regression, Decision Trees, Random Forests/Bagging, Gradient Boosting, XGBoost, SVMs), and Core Theory (Bias–Variance Tradeoff, Overfitting vs. Underfitting, L1/L2 Regularization, k-Fold Cross-Validation, Hyperparameter Tuning) for tabular modeling.
+  - *Mini-Build:* Build a side-by-side notebook/script on one tabular dataset comparing a Regression task, a Classification task, and an Unsupervised K-Means + PCA clustering visualization, logging k-fold CV scores and overfitting curves; include an XGBoost baseline alongside the linear and tree-based models.
   - *Done Criteria:* You can look at any business problem and immediately classify whether it is Regression, Classification, or Clustering, pick the right evaluation metric, and diagnose high bias vs. high variance.
 - [ ] **`[Primary]` Module 1.1: Classical ML vs. LLMs & Asymmetric Error Costs — High-Stakes Event Classifier**
   - *Core:* Build a Python API (`scikit-learn` / `LightGBM`) for event classification and benchmark accuracy, latency, and cost per 10k rows vs. an LLM.
@@ -537,8 +537,8 @@ Python classes (`class MyModel:`) and basic NumPy arrays.
   - *References:*
     - Tuning & Adaptation (fine-tuning, etc.): https://lnkd.in/g6kgtPKR
 - [ ] **`[Optional]` Module 4.2: MLOps Experiment Tracking & Model Registry (MLflow)** *(Primary for ML Engineer roles)*
-  - *Topics:* Reproducible training runs, logging hyperparameters/metrics/dataset versions, and model registry stage transitions (`Staging` -> `Production`) via MLflow (or Weights & Biases).
-  - *Mini-Build:* Wire your LoRA fine-tuning and Phase 1.1 classical ML runs into a local MLflow server so every adapter weight and eval metric is versioned and comparable.
+  - *Topics:* Reproducible training runs, logging hyperparameters/metrics/dataset versions, and model registry stage transitions (`Staging` -> `Production`) via MLflow (or Weights & Biases); introduce Kubeflow Pipelines for repeatable training and evaluation orchestration.
+  - *Mini-Build:* Wire your LoRA fine-tuning and Phase 1.1 classical ML runs into a local MLflow server so every adapter weight and eval metric is versioned and comparable; orchestrate the train -> evaluate -> register workflow with Kubeflow or document the equivalent pipeline.
 - [ ] **`[Optional]` Module 4.2 `[+ Reasoning Distillation Extension]`: Chain-of-Thought Trace Subset**
   - Include a small subset of chain-of-thought / reasoning traces from your frontier teacher model to test how reasoning distillation improves edge cases.
 - [ ] **`[Optional]` Module 4.2 `[Healthcare Extension]`: Clinical-Note-to-JSON Dataset Mix**
@@ -564,8 +564,8 @@ Python classes (`class MyModel:`) and basic NumPy arrays.
   - *Topics:* Defining typed DSPy Signatures/Modules, compiling prompts against a metric using `BootstrapFewShot` / `MIPROv2` / `GEPA`, and evaluating agents on a public benchmark subset (e.g., GAIA).
   - *Mini-Build:* Optimize one extraction or RAG module with DSPy against your held-out eval split and benchmark your agent on 10–20 GAIA Level-1 questions.
 - [ ] **`[Optional]` Module 5.1: Live Drift Detection (Evidently) & A/B Canary Monitoring**
-  - *Topics:* Input data drift vs. concept drift (Evidently), production latency/error-rate alerts, and traffic splitting (shadow & canary rollouts comparing Prompt/Model v1 vs. v2).
-  - *Mini-Build:* Add a scheduled drift report job and a 90/10 traffic-split router to your eval harness to safely compare two model/prompt versions before promotion.
+  - *Topics:* Input data drift, model/prediction drift, and concept drift (Evidently), production latency/error-rate alerts, traffic splitting (shadow & canary rollouts comparing Prompt/Model v1 vs. v2), and automated retraining triggers with holdout validation, model registration, promotion, and rollback.
+  - *Mini-Build:* Add a scheduled drift report job and a 90/10 traffic-split router to your eval harness to safely compare two model/prompt versions before promotion; trigger a reproducible retraining run when drift thresholds are crossed, evaluate the candidate, promote it only when it beats the current model, and retain the previous version for rollback.
 - [ ] **`[Optional]` Module 5.1 `[Healthcare Extension]`: Clinical Safety Judge Rubric**
   - Add a clinical safety rubric to your LLM-as-a-Judge grader penalizing omitted allergies, hallucinated dosages, or out-of-scope medical advice.
 - [ ] **`[Primary]` Module 5.2: AI Security, RBAC & The FDE Handover Pack — Hardened Multi-Tenant Deployment + FDE Handover Brief**
@@ -604,5 +604,57 @@ Python classes (`class MyModel:`) and basic NumPy arrays.
 - [ ] **`[Primary]` Module 6.1: Reusable Pattern Extraction (Template / SDK)**
   - *Topics:* Turning one-off client glue code into reusable product infrastructure (the core FDE-vs-consultant differentiator).
   - *Mini-Build:* Package one core layer of your Capstone (e.g., your MCP server, Privacy Gateway, or CI Eval harness) as a clean, configurable template/package with a 5-minute quickstart README.
-  
+
+### Portfolio Project Ladder
+
+Projects are the proof. Build them in order: Level 1 proves you can build and measure a model; Level 2 proves you can connect models to documents and tools; Level 3 proves you can run a system other people can depend on.
+
+#### Level 1 — Model and application fundamentals
+
+- AI-powered chatbot — prompting, API use, and conversation memory.
+- Image classification system — PyTorch, CNNs, training, evaluation, and transfer learning.
+- Speech-to-text application — audio handling, an open model, Python, and a simple UI.
+- Recommendation engine — embeddings, similarity, ranking, and vector representations.
+
+#### Level 2 — Connected AI systems
+
+- Document Q&A system — chunking, retrieval, and grounded answers.
+- RAG search engine — hybrid search, reranking, and evaluation.
+- AI research assistant — agents, web tools, citations, and structured output.
+- AI coding assistant — context building, tool use, code parsing, and sandbox safety.
+
+#### Level 3 — Production systems
+
+- Multi-agent research system — orchestration, handoffs, and trajectory evaluation.
+- AI customer-support agent — tools, guardrails, queues, and human handoff.
+- Production AI workflow automation — retries, queues, monitoring, and alerts.
+- AI SaaS platform — authentication, billing, cost controls, cloud deployment, and MLOps.
+
+### Finished Project Checklist
+
+Use this checklist for every portfolio project. A finished project has evidence another person can inspect.
+
+- [ ] Public repository with clean commits.
+- [ ] README with a problem statement, architecture diagram, and setup steps.
+- [ ] Live demo anyone can open, or a short screen recording.
+- [ ] Evaluation numbers on held-out test data that was not used for training.
+- [ ] Cost per request and latency per answer.
+- [ ] A short list of known failures and what you would fix next.
+- [ ] A short public write-up describing what you built and learned.
+
+### Role Pathways
+
+The same foundation supports different directions. Choose a pathway by the work you want to practice, not by a separate curriculum.
+
+- ML Engineer — Phases 1, 4, and 5.
+- Deep Learning Engineer — Phases 1 and 4.
+- LLM Engineer — Phases 1, 2, and 4.
+- AI Infrastructure Engineer — Phases 4 and 5.
+- Generative AI Engineer — Phases 1, 2, and 3.
+- RAG Engineer — Phase 2, with evaluation in Phase 5.
+- AI Agent Engineer — Phases 3 and 5.
+- MLOps Engineer — Phases 4 and 5.
+- Applied AI Engineer — Phases 1–3 plus the Phase 6 capstone.
+- AI Research Engineer — Phases 1 and 4, with deeper evaluation and experimentation in Phase 5.
+
 - **Optional:** foundational cloud certification (see `cloud-cert.md`).
