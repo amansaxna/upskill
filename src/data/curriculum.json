@@ -33,8 +33,8 @@
     "module": "1.0",
     "title": "Advanced SQL & Production Data Pipelines",
     "details": [
-     "*Topics:* PostgreSQL schema design, indexing & `EXPLAIN ANALYZE`, CTEs, window functions (`ROW_NUMBER`, `RANK`, `LAG/LEAD`), deduplication, and strict input data validation (Pydantic / Pandera) before data hits a model.",
-     "*Mini-Build:* Build a raw-to-clean PostgreSQL ingestion pipeline for messy event/transaction logs with automated schema validation and 5 analytical SQL queries."
+     "*Topics:* PostgreSQL schema design, indexing & `EXPLAIN ANALYZE`, CTEs, window functions (`ROW_NUMBER`, `RANK`, `LAG/LEAD`), deduplication, and strict input data validation (Pydantic / Pandera) before data hits a model. Add Apache Spark fundamentals (DataFrames, partitions, shuffles, joins, caching, and distributed execution), production ETL (batch vs. streaming, orchestration, schema evolution, and data-quality checks), dataset versioning and lineage (DVC / lakeFS), and SQL vs. NoSQL pipeline mechanics (relational joins/guarantees vs. document, key-value, wide-column, and analytical NoSQL patterns).",
+     "*Mini-Build:* Build a raw-to-clean PostgreSQL ingestion pipeline for messy event/transaction logs with automated schema validation and 5 analytical SQL queries; add a Spark transformation, a versioned dataset snapshot, and a short SQL-versus-NoSQL representation comparison."
     ]
    },
    {
@@ -42,8 +42,8 @@
     "module": "1.0B",
     "title": "Core Machine Learning Foundations (Paradigms, Tasks & Theory)",
     "details": [
-     "*Topics:* Learning Paradigms (Supervised, Unsupervised, Self-Supervised, Reinforcement Learning), Core Problem Types (Regression with MSE/MAE/R\u00b2, Binary & Multi-Class Classification, Clustering with K-Means/DBSCAN, Dimensionality Reduction with PCA/UMAP), Core Algorithms (Linear Regression, Logistic Regression, Decision Trees, Random Forests/Bagging, Gradient Boosting, SVMs), and Core Theory (Bias\u2013Variance Tradeoff, Overfitting vs. Underfitting, L1/L2 Regularization, k-Fold Cross-Validation, Hyperparameter Tuning).",
-     "*Mini-Build:* Build a side-by-side notebook/script on one tabular dataset comparing a Regression task, a Classification task, and an Unsupervised K-Means + PCA clustering visualization, logging k-fold CV scores and overfitting curves.",
+     "*Topics:* Learning Paradigms (Supervised, Unsupervised, Self-Supervised, Reinforcement Learning), Core Problem Types (Regression with MSE/MAE/R\u00b2, Binary & Multi-Class Classification, Clustering with K-Means/DBSCAN, Dimensionality Reduction with PCA/UMAP), Core Algorithms (Linear Regression, Logistic Regression, Decision Trees, Random Forests/Bagging, Gradient Boosting, XGBoost, SVMs), and Core Theory (Bias\u2013Variance Tradeoff, Overfitting vs. Underfitting, L1/L2 Regularization, k-Fold Cross-Validation, Hyperparameter Tuning) for tabular modeling.",
+     "*Mini-Build:* Build a side-by-side notebook/script on one tabular dataset comparing a Regression task, a Classification task, and an Unsupervised K-Means + PCA clustering visualization, logging k-fold CV scores and overfitting curves; include an XGBoost baseline alongside the linear and tree-based models.",
      "*Done Criteria:* You can look at any business problem and immediately classify whether it is Regression, Classification, or Clustering, pick the right evaluation metric, and diagnose high bias vs. high variance."
     ]
    },
@@ -297,7 +297,8 @@
     "title": "`[+ Production Pattern]`: Durable Execution & Async Queues",
     "details": [
      "*Topics:* Persisting agent state across server restarts/timeouts, idempotent write-backs, and async job queues (PostgreSQL state tables, Redis/Celery, Inngest, or Temporal).",
-     "*Mini-Build:* Persist paused HITL approval workflows to DB/queue so an agent resumes cleanly even if the backend restarts hours later."
+     "*Mini-Build:* Persist paused HITL approval workflows to DB/queue so an agent resumes cleanly even if the backend restarts hours later.",
+     "*Demo:* n8n + LLM enrichment demo \u2014 Receive a synthetic support ticket through an n8n webhook. Ask an LLM for a summary, category, and priority. Validate the returned JSON and show the proposed changes for human approval. Replay the same ticket ID to verify that the workflow saves only one approved update."
     ]
    },
    {
@@ -408,8 +409,8 @@
     "module": "4.2",
     "title": "MLOps Experiment Tracking & Model Registry (MLflow) *(Primary for ML Engineer roles)*",
     "details": [
-     "*Topics:* Reproducible training runs, logging hyperparameters/metrics/dataset versions, and model registry stage transitions (`Staging` -> `Production`) via MLflow (or Weights & Biases).",
-     "*Mini-Build:* Wire your LoRA fine-tuning and Phase 1.1 classical ML runs into a local MLflow server so every adapter weight and eval metric is versioned and comparable."
+     "*Topics:* Reproducible training runs, logging hyperparameters/metrics/dataset versions, and model registry stage transitions (`Staging` -> `Production`) via MLflow (or Weights & Biases); introduce Kubeflow Pipelines for repeatable training and evaluation orchestration.",
+     "*Mini-Build:* Wire your LoRA fine-tuning and Phase 1.1 classical ML runs into a local MLflow server so every adapter weight and eval metric is versioned and comparable; orchestrate the train -> evaluate -> register workflow with Kubeflow or document the equivalent pipeline."
     ]
    },
    {
@@ -485,8 +486,8 @@
     "module": "5.1",
     "title": "Live Drift Detection (Evidently) & A/B Canary Monitoring",
     "details": [
-     "*Topics:* Input data drift vs. concept drift (Evidently), production latency/error-rate alerts, and traffic splitting (shadow & canary rollouts comparing Prompt/Model v1 vs. v2).",
-     "*Mini-Build:* Add a scheduled drift report job and a 90/10 traffic-split router to your eval harness to safely compare two model/prompt versions before promotion."
+     "*Topics:* Input data drift, model/prediction drift, and concept drift (Evidently), production latency/error-rate alerts, traffic splitting (shadow & canary rollouts comparing Prompt/Model v1 vs. v2), and automated retraining triggers with holdout validation, model registration, promotion, and rollback.",
+     "*Mini-Build:* Add a scheduled drift report job and a 90/10 traffic-split router to your eval harness to safely compare two model/prompt versions before promotion; trigger a reproducible retraining run when drift thresholds are crossed, evaluate the candidate, promote it only when it beats the current model, and retain the previous version for rollback."
     ]
    },
    {

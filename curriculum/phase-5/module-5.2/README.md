@@ -22,6 +22,10 @@ Status: [ ] not started
 ## [Optional] `[+ Guardrail Micro-Model Extension]`: Local Sub-50ms Guardrail Classifier
 - Implement input/output prompt-injection and toxicity checks using a dedicated lightweight local guardrail classifier instead of a slow cloud LLM.
 
+## [Primary] `[+ Agent Security]`: Non-Human Identity (NHI) & Scoped Agent Auth
+- *Topics:* Replacing static over-privileged API keys with scoped Non-Human Identities (NHI), OAuth delegation / on-behalf-of (OBO) tokens, short-lived least-privilege credentials per tool call, and immutable audit trails for autonomous actions.
+- *Mini-Build:* Refactor your MCP server and action agent so write tools require short-lived, user-scoped tokens with per-tool permission checks and an append-only audit log of every mutation.
+
 ## [Optional] Enterprise Cloud AI Gateways, Kubernetes & VPC Basics
 - *Topics:* One major cloud (AWS, GCP, or Azure), managed AI gateways (AWS Bedrock / Vertex AI / Azure AI Foundry) with IAM/managed identity, VPC private-endpoint networking, and Kubernetes basics (Pods, Deployments, Services, HPA autoscaling).
 - *Mini-Build:* Deploy your containerized service to one major cloud behind an IAM-authenticated gateway and diagram the private VPC architecture.

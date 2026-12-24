@@ -11,6 +11,9 @@ Status: [ ] not started
 ## [Primary] Raw Agent Loop & Resilient System Integration — Multi-Tool Ops Agent (Zero Frameworks)
 - *Core:* Plain-code ReAct loop calling 3 tools (SQLite DB, REST API, file/report generator) with step budgets, trace logging, and graceful 500/timeout recovery.
 - *Done Criteria:* Clean execution trace for every run + verified error recovery when a downstream tool fails.
+- *References:*
+- Agentic LLMs (tools, planning, workflows): https://lnkd.in/gVm6js9z
+- Reasoning in LLMs: https://lnkd.in/gAACSUG6
 
 ## [Optional] `[+ Course Pattern]`: Chat Templates, Special Tokens & Agentic Reflection
 - *Topics:* Inspecting raw chat templates and special tokens that drive tool calling under the hood, plus self-reflection/critique loops before final output.

@@ -19,6 +19,10 @@ Status: [ ] not started
 ## [Optional] `[+ SLM Architecture Extension]`: Dense vs. MoE SLMs & Speculative Decoding
 - Expand the local routing layer to benchmark Dense vs. Mixture-of-Experts (MoE) SLMs (e.g., Gemma 4 26B A4B) and Speculative Decoding throughput.
 
+## [Optional] `[+ Serving Infra Extension]`: Production Inference Serving (vLLM / SGLang) *(Primary for ML/Infra roles)*
+- *Topics:* Moving from single-user local runners (Ollama/llama.cpp) to high-throughput multi-user serving with vLLM / SGLang—PagedAttention, Continuous Batching, Prefix Caching, and TTFT vs. ITL throughput metrics.
+- *Mini-Build:* Run a small open-weights model behind vLLM or SGLang (local or cloud GPU) and load-test concurrent requests to compare throughput and tail latency against Ollama.
+
 ## [Optional] `[Healthcare Extension]`: HIPAA Safe Harbor Preset
 - Add a HIPAA Safe Harbor rule preset redacting all 18 PHI identifiers (DOB, MRN, etc.) as a learning exercise; this preset alone does not establish HIPAA compliance or authorize hospital deployment.
 

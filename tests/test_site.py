@@ -32,7 +32,7 @@ class SiteContractTests(unittest.TestCase):
     def test_curriculum_shape_is_source_of_truth(self):
         phases = json.loads((SRC / "data/curriculum.json").read_text())
         self.assertEqual(len(phases), 7)
-        self.assertEqual(sum(len(phase["items"]) for phase in phases), 52)
+        self.assertEqual(sum(len(phase["items"]) for phase in phases), 62)
 
     def test_default_state_has_no_generated_local_items(self):
         stitch = (SRC / "stitch-data.js").read_text()
