@@ -16,6 +16,7 @@ This document maps the current product requirements to their source of truth, im
 | R-08 | Reminders support short relative timers. | `upskill-reminders` local key | Reminders | “in 30 seconds”, “in 2 minutes”, and hours parse into local timers; due reminders show an in-page alert, optional vibration, and a short optional tone. | Implemented |
 | R-09 | Export is available before destructive reset. | Export JSON schema in `confirm-modal.js` | Non-landing data controls | Export downloads `upskill-with-ai-local-data.json`; reset modal repeats the export action before confirmation. | Implemented |
 | R-10 | All destructive actions require a guard. | Shared confirmation modal | Workspace/reminders/data controls | Delete/reset opens a modal with Cancel and Confirm; Cancel leaves state unchanged; Confirm performs the scoped deletion. | Implemented |
+| R-11 | Phase 1 includes the pasted **Data Fluency & Applied ML Foundations — Beginner's Study Guide** verbatim, covering Modules 1.0–1.3, their chapter and sub-chapter definitions, sequential learning items, and worked examples. | `docs/roadmap.md` under `### Beginner's Study Guide: Data Fluency & Applied ML Foundations` | `src/data/curriculum.json`, `curriculum/phase-1/study-guide.md`, Phase 1 curriculum views | `scripts/build_curriculum.py` copies the guide into the generated Phase 1 `studyGuide` field and `curriculum/phase-1/study-guide.md`; the roadmap remains the only source of truth. | Implemented |
 
 ## State rules
 

@@ -16,6 +16,7 @@ One focused place to learn the full AI / ML / FDE roadmap (`docs/roadmap.md`, 7 
 6. **Update `memory/progress.md`** at the end of each session (date, minutes, module, next step).
 7. **Ponytail + Caveman** apply always: smallest complete change, terse wording (`skills/ponytail`, `skills/caveman`). Keep required warnings.
 8. **Git safety:** small commits (`type(scope): msg`), no secrets, no force-push, push only when asked.
+   Do not commit, stage, or create commits unless the user explicitly asks for it.
 9. **Personal data stays local.** No health or personal measurements in this repo.
 
 10. **Makefile is the task runner.** Add automation as small, single-purpose `make` targets (`## doc` comment, `.PHONY`, `_private` helpers, `?=` vars, no duplication). Compose big flows from small targets. Create a separate script in `scripts/` only when a target exceeds ~15 lines or needs real logic (loops/branches/parsing); then the target just calls it.

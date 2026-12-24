@@ -44,7 +44,7 @@ log: ## Append session stub: make log MIN=30 MOD=0.1 NEXT="..."
 	@tail -n 2 $(LOG)
 
 lint-design: ## Validate hosted design inputs
-	@test -f $(SRC)/index.html && test -f $(SRC)/phases.html && test -f $(SRC)/workspace.html && test -f $(SRC)/calendar.html && test -f $(SRC)/reminders.html
+	@test -f $(SRC)/index.html && test -f $(SRC)/index-one.html && test -f $(SRC)/phases.html && test -f $(SRC)/workspace.html && test -f $(SRC)/calendar.html && test -f $(SRC)/reminders.html
 	@test -f $(SRC)/stitch-data.js && test -f $(SRC)/tokens.css
 	@echo design inputs ok
 
