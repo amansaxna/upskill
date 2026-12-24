@@ -1,0 +1,183 @@
+.road-map {
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  min-width: 0;
+}
+.road-map .road-intro,
+.road-map .road-count,
+.road-map .road-stage,
+.road-map .road-title,
+.road-map .road-status { margin: 0; }
+.road-map .road-intro { line-height: 1.5; }
+.road-map .road-count,
+.road-map .road-stage,
+.road-map .road-status {
+  color: var(--on-surface-variant);
+  font: 500 0.8rem/1.5 var(--font-mono);
+}
+.road-map .road-count { margin-top: var(--s-xs); }
+.road-map .road-viewport { margin-block: var(--s-sm); }
+.road-map .road-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--road-cols, 16), var(--road-cell, 32px));
+  grid-template-rows: repeat(var(--road-rows, 4), var(--road-cell, 32px));
+  width: max-content;
+  margin-inline: auto;
+  isolation: isolate;
+}
+.road-map .road-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: -1;
+}
+.road-map .road-line path {
+  fill: none;
+  stroke: var(--outline-variant);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.road-map .road-node {
+  align-self: center;
+  justify-self: center;
+  box-sizing: border-box;
+  width: calc(var(--road-cell, 32px) - 6px);
+  height: calc(var(--road-cell, 32px) - 6px);
+  padding: 0;
+  border: 1px solid var(--outline);
+  border-radius: var(--r-full);
+  background: var(--surface);
+  color: var(--on-surface);
+  font: 600 0.75rem/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.road-map .road-node.is-marked {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  border-color: var(--tertiary);
+}
+.road-map .road-node.is-selected {
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+.road-map .road-node:hover { border-color: var(--primary); }
+.road-map :is(.road-node, .road-toggle):focus-visible {
+  outline: 2px solid var(--tertiary);
+  outline-offset: 1px;
+}
+.road-map .road-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: start;
+  gap: var(--s-xs) var(--s-md);
+  padding: var(--s-sm) var(--s-md);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.road-map .road-title {
+  grid-column: 1;
+  font: 600 1rem/1.45 var(--font-head);
+}
+.road-map .road-stage { grid-column: 1; }
+.road-map .road-toggle {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  min-height: 44px;
+  padding: var(--s-sm) var(--s-md);
+  border: 1px solid var(--outline);
+  border-radius: var(--r-sm);
+  color: var(--on-surface);
+  background: var(--surface-container);
+  font: 600 0.875rem/1.4 var(--font-body);
+  cursor: pointer;
+}
+.road-map .road-status { grid-column: 1 / -1; }
+.road-map .road-status:empty { display: none; }
+@media (max-width: 520px) {
+  .road-map .road-detail { grid-template-columns: minmax(0, 1fr); }
+  .road-map .road-toggle { grid-column: 1; grid-row: auto; }
+}
+@media (forced-colors: active) {
+  .road-map .road-node.is-selected { border: 3px solid Highlight; }
+  .road-map .road-node.is-marked { text-decoration: underline; }
+}
+
+/* Keep the track's cell sizes and SVG geometry in sync with the layout script. */
+.progress-overview .road-map { color: var(--boot-ink); }
+.progress-overview .road-intro { display: none; }
+.progress-overview .road-map :is(.road-count, .road-stage, .road-status) {
+  margin: 0;
+  color: var(--boot-muted);
+  font: 500 .75rem/1.4 var(--font-body);
+}
+.progress-overview .road-map .road-viewport {
+  margin-block: 6px;
+}
+.progress-overview .road-map .road-line path {
+  stroke: var(--boot-line);
+  stroke-width: 6;
+}
+.progress-overview .road-map .road-node {
+  border-color: var(--boot-line);
+  background: var(--primary-container);
+  color: var(--boot-ink);
+}
+.progress-overview .road-map .road-node.is-marked {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.progress-overview .road-map .road-node.is-selected {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.progress-overview .road-map .road-node.is-marked.is-selected {
+  box-shadow: inset 0 0 0 2px var(--on-accent);
+}
+.progress-overview .road-map :is(.road-node, .road-toggle):hover {
+  border-color: var(--accent);
+}
+.progress-overview .road-map :is(.road-node, .road-toggle):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  z-index: 1;
+}
+.progress-overview .road-map .road-detail {
+  gap: 3px 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.progress-overview .road-map .road-title {
+  color: var(--boot-ink);
+  font: 600 .8125rem/1.4 var(--font-body);
+}
+.progress-overview .road-map .road-toggle {
+  min-height: 32px;
+  padding: 4px 8px;
+  border-color: var(--boot-line);
+  background: var(--primary-container);
+  color: var(--boot-ink);
+  font: 600 .75rem/1.3 var(--font-body);
+}
+@media (max-width: 760px) {
+  .progress-overview .road-map .road-detail { grid-template-columns: minmax(0, 1fr); }
+  .progress-overview .road-map .road-toggle { grid-column: 1; grid-row: auto; }
+}
+
+@media (pointer: coarse) {
+  .progress-overview .road-map .road-toggle { min-height: 44px; }
+  /* Coarse pointers use 44px cells in the layout script. */
+  .progress-overview .road-map .road-node {
+    width: calc(var(--road-cell, 32px) - 2px);
+    height: calc(var(--road-cell, 32px) - 2px);
+  }
+}

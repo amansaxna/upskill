@@ -1,0 +1,515 @@
+{
+  "stages": [
+    {
+      "id": 1,
+      "days": "Days 1–2",
+      "title": "Foundations and agent harness",
+      "entries": [
+        {
+          "number": 1,
+          "phase": 0,
+          "entry": 1,
+          "module": "0.1",
+          "title": "Arithmetic & CS Fundamentals"
+        },
+        {
+          "number": 2,
+          "phase": 0,
+          "entry": 2,
+          "module": "0.2",
+          "title": "Math for ML Intuition"
+        },
+        {
+          "number": 3,
+          "phase": 3,
+          "entry": 1,
+          "module": "3.1",
+          "title": "Reading Unfamiliar Codebases & Production Debugging"
+        },
+        {
+          "number": 4,
+          "phase": 3,
+          "entry": 2,
+          "module": "3.1",
+          "title": "Raw Agent Loop & Resilient System Integration — Multi-Tool Ops Agent (Zero Frameworks)"
+        },
+        {
+          "number": 5,
+          "phase": 3,
+          "entry": 3,
+          "module": "3.1",
+          "title": "[+ Course Pattern]: Chat Templates, Special Tokens & Agentic Reflection"
+        },
+        {
+          "number": 6,
+          "phase": 3,
+          "entry": 4,
+          "module": "3.1",
+          "title": "[+ Production Pattern]: Context Engineering & Compaction"
+        },
+        {
+          "number": 7,
+          "phase": 3,
+          "entry": 5,
+          "module": "3.1",
+          "title": "[+ Reasoning Model Extension]: Tiered Routing Inside ReAct"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "days": "Days 3–5",
+      "title": "Data and classical ML",
+      "entries": [
+        {
+          "number": 8,
+          "phase": 1,
+          "entry": 1,
+          "module": "1.0",
+          "title": "Advanced SQL & Production Data Pipelines"
+        },
+        {
+          "number": 9,
+          "phase": 1,
+          "entry": 2,
+          "module": "1.0B",
+          "title": "Core Machine Learning Foundations (Paradigms, Tasks & Theory)"
+        },
+        {
+          "number": 10,
+          "phase": 1,
+          "entry": 3,
+          "module": "1.1",
+          "title": "Classical ML vs. LLMs & Asymmetric Error Costs — High-Stakes Event Classifier"
+        },
+        {
+          "number": 11,
+          "phase": 1,
+          "entry": 4,
+          "module": "1.1",
+          "title": "[+ SLM Extension]: Local SLM Benchmark Column"
+        },
+        {
+          "number": 12,
+          "phase": 1,
+          "entry": 5,
+          "module": "1.1",
+          "title": "[Healthcare Extension]: Synthetic Triage / Readmission Tuning"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "days": "Days 6–8",
+      "title": "Embeddings and pretraining",
+      "entries": [
+        {
+          "number": 13,
+          "phase": 1,
+          "entry": 6,
+          "module": "1.2",
+          "title": "Embeddings, Vector Math & Semantic Mapping — Semantic Deduplicator & Taxonomy Mapper"
+        },
+        {
+          "number": 14,
+          "phase": 1,
+          "entry": 7,
+          "module": "1.2",
+          "title": "[Healthcare Extension]: General vs. Biomedical Embeddings"
+        },
+        {
+          "number": 15,
+          "phase": 1,
+          "entry": 8,
+          "module": "1.3",
+          "title": "PyTorch Mechanics & Neural Network Foundations (Core for ML Engineer roles; optional for pure FDE)"
+        },
+        {
+          "number": 16,
+          "phase": 1,
+          "entry": 9,
+          "module": "1.4",
+          "title": "Deep Learning Foundations (The Bridge to Transformers)"
+        },
+        {
+          "number": 17,
+          "phase": 1,
+          "entry": 10,
+          "module": "1.5",
+          "title": "Transformers & LLM Internals"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "days": "Days 9–11",
+      "title": "Structured extraction",
+      "entries": [
+        {
+          "number": 18,
+          "phase": 2,
+          "entry": 1,
+          "module": "2.1",
+          "title": "Structured Outputs, Edge Cases & Streaming — Messy Document-to-Database Extractor"
+        },
+        {
+          "number": 19,
+          "phase": 2,
+          "entry": 2,
+          "module": "2.1",
+          "title": "[+ UX for AI / LUIs]: Language User Interfaces & Human-Override UX"
+        },
+        {
+          "number": 20,
+          "phase": 2,
+          "entry": 3,
+          "module": "2.1",
+          "title": "[+ VLM Extension]: Vision-Language Model Input Path"
+        },
+        {
+          "number": 21,
+          "phase": 2,
+          "entry": 4,
+          "module": "2.1",
+          "title": "[Healthcare Extension]: Clinical Negation Test Suite"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "days": "Days 12–14",
+      "title": "Custom RAG",
+      "entries": [
+        {
+          "number": 22,
+          "phase": 2,
+          "entry": 5,
+          "module": "2.2",
+          "title": "Production Hybrid RAG — Citation-Locked Policy & Docs Assistant"
+        },
+        {
+          "number": 23,
+          "phase": 2,
+          "entry": 6,
+          "module": "2.2",
+          "title": "[+ Long-Context vs. RAG]: Context-Stuffing vs. Retrieval Trade-Offs"
+        },
+        {
+          "number": 24,
+          "phase": 2,
+          "entry": 7,
+          "module": "2.2",
+          "title": "[Healthcare Extension]: CMS / Payer Coverage Guidelines"
+        },
+        {
+          "number": 25,
+          "phase": 2,
+          "entry": 8,
+          "module": "2.2",
+          "title": "[+ Knowledge Graph Extension]: Ontologies & GraphRAG"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "days": "Days 15",
+      "title": "Real-time inputs",
+      "entries": [
+        {
+          "number": 26,
+          "phase": 2,
+          "entry": 9,
+          "module": "2.3",
+          "title": "Real-Time Voice & Audio: Streaming Voice-to-Extractor"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "days": "Days 16–18",
+      "title": "MCP and agent integration",
+      "entries": [
+        {
+          "number": 27,
+          "phase": 3,
+          "entry": 6,
+          "module": "3.1",
+          "title": "[Healthcare Extension]: Simplified HL7 FHIR Mock Database"
+        },
+        {
+          "number": 28,
+          "phase": 3,
+          "entry": 7,
+          "module": "3.2",
+          "title": "Model Context Protocol (MCP) & Human-in-the-Loop (HITL) — Service-Desk Action Agent over MCP"
+        },
+        {
+          "number": 29,
+          "phase": 3,
+          "entry": 8,
+          "module": "3.2",
+          "title": "[+ Course Pattern]: Agent Memory Architectures (Short-Term vs. Long-Term)"
+        },
+        {
+          "number": 30,
+          "phase": 3,
+          "entry": 9,
+          "module": "3.2",
+          "title": "[+ Production Pattern]: Durable Execution & Async Queues"
+        },
+        {
+          "number": 31,
+          "phase": 3,
+          "entry": 10,
+          "module": "3.2",
+          "title": "[+ Multi-Agent Coordination]: Router + Specialist Sub-Agents"
+        },
+        {
+          "number": 32,
+          "phase": 3,
+          "entry": 11,
+          "module": "3.2",
+          "title": "[+ Protocol Extension]: A2A (Agent-to-Agent) Protocol (Learn after MCP)"
+        },
+        {
+          "number": 33,
+          "phase": 3,
+          "entry": 12,
+          "module": "3.2",
+          "title": "[+ Execution Extension]: Code Execution Sandboxes & Browser Agents"
+        },
+        {
+          "number": 34,
+          "phase": 3,
+          "entry": 13,
+          "module": "3.2",
+          "title": "[Healthcare Extension]: Clinical / Billing Review Mode"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "days": "Days 19–21",
+      "title": "Inference and model adaptation",
+      "entries": [
+        {
+          "number": 35,
+          "phase": 4,
+          "entry": 1,
+          "module": "4.1",
+          "title": "Local/Quantized Inference & Privacy Routing — Hybrid Privacy & Cost-Routing Gateway"
+        },
+        {
+          "number": 36,
+          "phase": 4,
+          "entry": 2,
+          "module": "4.1",
+          "title": "[+ Production Pattern]: Prompt Caching & Semantic Caching"
+        },
+        {
+          "number": 37,
+          "phase": 4,
+          "entry": 3,
+          "module": "4.1",
+          "title": "[+ GPU & CUDA Basics Extension]: GPU Profiling, OOM Debugging & Sizing"
+        },
+        {
+          "number": 38,
+          "phase": 4,
+          "entry": 4,
+          "module": "4.1",
+          "title": "[+ SLM Architecture Extension]: Dense vs. MoE SLMs & Speculative Decoding"
+        },
+        {
+          "number": 39,
+          "phase": 4,
+          "entry": 5,
+          "module": "4.1",
+          "title": "[+ Serving Infra Extension]: Production Inference Serving (vLLM / SGLang) (Primary for ML/Infra roles)"
+        },
+        {
+          "number": 40,
+          "phase": 4,
+          "entry": 6,
+          "module": "4.1",
+          "title": "[Healthcare Extension]: HIPAA Safe Harbor Preset"
+        },
+        {
+          "number": 41,
+          "phase": 4,
+          "entry": 7,
+          "module": "4.2",
+          "title": "Fine-Tuning & Distillation (LoRA) — Distilled Schema-Extraction Small Model (Primary for ML Engineer roles)"
+        },
+        {
+          "number": 42,
+          "phase": 4,
+          "entry": 8,
+          "module": "4.2",
+          "title": "MLOps Experiment Tracking & Model Registry (MLflow) (Primary for ML Engineer roles)"
+        },
+        {
+          "number": 43,
+          "phase": 4,
+          "entry": 9,
+          "module": "4.2",
+          "title": "[+ Reasoning Distillation Extension]: Chain-of-Thought Trace Subset"
+        },
+        {
+          "number": 44,
+          "phase": 4,
+          "entry": 10,
+          "module": "4.2",
+          "title": "[Healthcare Extension]: Clinical-Note-to-JSON Dataset Mix"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "days": "Days 22–24",
+      "title": "Evaluation and observability",
+      "entries": [
+        {
+          "number": 45,
+          "phase": 5,
+          "entry": 1,
+          "module": "5.1",
+          "title": "Eval-Driven Development & Observability — Automated CI Eval & Trace Harness"
+        },
+        {
+          "number": 46,
+          "phase": 5,
+          "entry": 2,
+          "module": "5.1",
+          "title": "[+ Production Pattern]: Automated Feedback-to-Eval Flywheel"
+        },
+        {
+          "number": 47,
+          "phase": 5,
+          "entry": 3,
+          "module": "5.1",
+          "title": "[+ Agent Evals]: Agent Trajectory Evals"
+        },
+        {
+          "number": 48,
+          "phase": 5,
+          "entry": 4,
+          "module": "5.1",
+          "title": "[+ Multi-Model Extension]: Model-Tier Trace Tagging"
+        },
+        {
+          "number": 49,
+          "phase": 5,
+          "entry": 5,
+          "module": "5.1",
+          "title": "[+ Course Pattern]: Programmatic Prompt Optimization (DSPy) & Public Benchmark Evals"
+        },
+        {
+          "number": 50,
+          "phase": 5,
+          "entry": 6,
+          "module": "5.1",
+          "title": "Live Drift Detection (Evidently) & A/B Canary Monitoring"
+        },
+        {
+          "number": 51,
+          "phase": 5,
+          "entry": 7,
+          "module": "5.1",
+          "title": "[Healthcare Extension]: Clinical Safety Judge Rubric"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "days": "Days 25–27",
+      "title": "Secure customer deployment",
+      "entries": [
+        {
+          "number": 52,
+          "phase": 5,
+          "entry": 8,
+          "module": "5.2",
+          "title": "AI Security, RBAC & The FDE Handover Pack — Hardened Multi-Tenant Deployment + FDE Handover Brief"
+        },
+        {
+          "number": 53,
+          "phase": 5,
+          "entry": 9,
+          "module": "5.2",
+          "title": "[+ Hosting & Deployment]: Containerized Live Deployment"
+        },
+        {
+          "number": 54,
+          "phase": 5,
+          "entry": 10,
+          "module": "5.2",
+          "title": "Customer Discovery, Scoping Under Ambiguity & UAT Plan"
+        },
+        {
+          "number": 55,
+          "phase": 5,
+          "entry": 11,
+          "module": "5.2",
+          "title": "[+ FDE Delivery]: 90-Day Adoption Plan & Mock Client Discovery Drills"
+        },
+        {
+          "number": 56,
+          "phase": 5,
+          "entry": 12,
+          "module": "5.2",
+          "title": "[+ Guardrail Micro-Model Extension]: Local Sub-50ms Guardrail Classifier"
+        },
+        {
+          "number": 57,
+          "phase": 5,
+          "entry": 13,
+          "module": "5.2",
+          "title": "[+ Agent Security]: Non-Human Identity (NHI) & Scoped Agent Auth"
+        },
+        {
+          "number": 58,
+          "phase": 5,
+          "entry": 14,
+          "module": "5.2",
+          "title": "Enterprise Cloud AI Gateways, Kubernetes & VPC Basics"
+        },
+        {
+          "number": 59,
+          "phase": 5,
+          "entry": 15,
+          "module": "5.2",
+          "title": "[+ Enterprise IaC]: Infrastructure-as-Code (Terraform) & Secrets Management (Vault) (Primary for Enterprise FDEs)"
+        },
+        {
+          "number": 60,
+          "phase": 5,
+          "entry": 16,
+          "module": "5.2",
+          "title": "[Healthcare Extension]: Regulated Environment Appendix"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "days": "Days 28–30",
+      "title": "Capstone and handover",
+      "entries": [
+        {
+          "number": 61,
+          "phase": 6,
+          "entry": 1,
+          "module": "6.1",
+          "title": "End-to-End Deployed Flagship Capstone"
+        },
+        {
+          "number": 62,
+          "phase": 6,
+          "entry": 2,
+          "module": "6.1",
+          "title": "Reusable Pattern Extraction (Template / SDK)"
+        }
+      ]
+    }
+  ]
+}

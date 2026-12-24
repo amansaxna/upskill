@@ -1,0 +1,221 @@
+/* Full width, transparent bootcamp masthead. Imported by hero-spotlight.css. */
+.boot-shell {
+  --header-gutter: clamp(16px, 4.5vw, 80px);
+  width: 100%;
+  padding-inline: 0;
+  overflow-x: clip;
+}
+
+.boot-shell :is(.boot-section, .boot-footer) {
+  padding-inline: var(--header-gutter);
+}
+
+.boot-shell .boot-nav {
+  width: 100%;
+  min-height: 56px;
+  align-items: center;
+  flex-wrap: nowrap;
+  padding: 6px var(--header-gutter);
+  justify-content: space-between;
+  gap: 8px 16px;
+  background: transparent;
+  border-bottom: 0;
+}
+
+.boot-scroll-overview > .boot-scroll-start {
+  margin-inline: var(--header-gutter);
+}
+
+.boot-scroll-overview > .boot-scroll-index {
+  padding-inline: var(--header-gutter);
+}
+
+.boot-scroll-index .boot-section {
+  padding-inline: 0;
+}
+
+.boot-nav .brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+
+.boot-nav nav {
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px clamp(8px, 1.6vw, 24px);
+}
+
+.boot-nav nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* The button text remains available as a no-script fallback. */
+.boot-shell .motion-toggle[data-icon] {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-full);
+  background: transparent;
+  color: var(--boot-ink);
+  font-size: 0;
+  cursor: pointer;
+}
+
+.motion-toggle[data-icon]::before {
+  content: "";
+  position: absolute;
+  top: calc(50% + var(--icon-offset, 0px));
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  mask: var(--control-icon) center / contain no-repeat;
+  -webkit-mask: var(--control-icon) center / contain no-repeat;
+  pointer-events: none;
+}
+
+.motion-toggle[data-icon="sunrise"] {
+  /* The sunrise artwork sits above the center of its viewBox. */
+  --icon-offset: 1.375px;
+  --control-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 18h18M6 15a6 6 0 0 1 12 0M12 3v3M4 7l2 2M20 7l-2 2'/%3E%3C/svg%3E");
+}
+.motion-toggle[data-icon="return"] {
+  --control-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6-6 6 6 6M3 12h17'/%3E%3C/svg%3E");
+}
+.motion-toggle[data-icon="pause"] {
+  --control-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='5' width='3' height='14' rx='1'/%3E%3Crect x='14' y='5' width='3' height='14' rx='1'/%3E%3C/svg%3E");
+}
+.motion-toggle[data-icon="play"] {
+  --control-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 5l12 7-12 7z'/%3E%3C/svg%3E");
+}
+
+.motion-toggle[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 6px);
+  inset-inline-start: 0;
+  width: max-content;
+  max-width: min(220px, 75vw);
+  padding: 5px 9px;
+  border: 1px solid var(--boot-line);
+  border-radius: var(--r-sm);
+  background: var(--primary);
+  color: var(--on-primary);
+  font: 500 13px/1.4 var(--font-body, system-ui, sans-serif);
+  text-align: start;
+  white-space: normal;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.motion-toggle[data-tooltip]:is(:hover, :focus-visible)::after {
+  visibility: visible;
+}
+
+.motion-toggle[aria-disabled="true"] { opacity: .65; cursor: default; }
+
+.boot-shell .boot-hero {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(12px, 2vw, 24px);
+  padding: clamp(16px, 3vw, 40px) var(--header-gutter) clamp(12px, 2vw, 24px);
+  background: transparent;
+  border-bottom: 0;
+}
+
+.boot-hero .hero-copy { width: 100%; }
+
+.boot-hero .hero-copy .eyebrow {
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: .08em;
+}
+
+.boot-hero .hero-copy h1 {
+  width: 100%;
+  max-width: 100%;
+  margin-block: 6px 10px;
+  color: var(--on-primary);
+  font: 600 clamp(34px, 4.8vw, 76px)/1.08 var(--font-head);
+  letter-spacing: -.02em;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+.boot-hero .hero-copy > p:not(.eyebrow) {
+  max-width: 56ch;
+  font-size: clamp(16px, 1.5vw, 22px);
+  line-height: 1.45;
+}
+
+.boot-hero .hero-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 6px 14px;
+  border: 1px solid var(--accent);
+  border-radius: var(--r-full);
+  background: transparent;
+  color: var(--accent) !important;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.boot-hero .hero-action:hover {
+  color: var(--on-primary) !important;
+  border-color: var(--on-primary);
+}
+
+.boot-hero .hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  padding-block: 4px;
+}
+
+.boot-hero .hero-stats > div {
+  padding-inline: clamp(8px, 2.5vw, 40px);
+  border-inline-start: 1px solid var(--boot-line);
+}
+
+.boot-hero .hero-stats > div:first-child {
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+
+.boot-hero .hero-stats strong {
+  font: 600 clamp(20px, 2.6vw, 36px)/1.15 var(--font-head);
+  letter-spacing: -.04em;
+}
+
+.boot-hero .hero-stats span {
+  font-size: clamp(12px, 1.1vw, 16px);
+}
+
+@media (max-width: 760px) {
+  .boot-nav nav {
+    justify-content: flex-start;
+    gap: 4px 12px;
+  }
+
+  .boot-nav nav a { font-size: 14px; }
+
+  .boot-shell .boot-nav { flex-wrap: wrap; }
+  .boot-nav nav { flex: 1 1 auto; }
+  .boot-hero .hero-copy h1 { letter-spacing: -.015em; }
+}

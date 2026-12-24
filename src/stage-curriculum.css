@@ -1,0 +1,17 @@
+/* Compact, readable lists within each stage's work and evidence card. */
+.stage-curriculum {
+  margin-block: var(--s-lg, 24px) var(--s-md, 16px);
+  padding-top: var(--s-md, 16px);
+  border-top: 1px solid var(--boot-line);
+  color: var(--boot-muted);
+}
+.stage-curriculum h3 { margin: 0 0 var(--s-sm, 8px); color: var(--boot-ink); }
+.stage-curriculum h4 { margin: var(--s-md, 16px) 0 var(--s-xs, 4px); color: var(--boot-ink); }
+.stage-curriculum ol { margin: 0; padding-inline-start: 2.3em; }
+.stage-curriculum li { padding-inline-start: .25em; line-height: 1.45; }
+.stage-curriculum li + li { margin-top: var(--s-sm, 8px); }
+.stage-curriculum li::marker, .stage-curriculum-module {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+}
+.stage-curriculum-module { display: block; font-size: .75rem; }

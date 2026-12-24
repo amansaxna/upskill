@@ -4,6 +4,12 @@
   --secondary:#f47a92; --secondary-container:#fde8ed; --on-secondary-container:#7a1e34;
   --tertiary:#7a5af8; --tertiary-container:#ede6fe; --on-tertiary-container:#3b228a;
   --accent:#ffd859; --on-accent:#141518;
+  --forest-sky:#202937; --forest-horizon:#35564d; --forest-ground:#20382c;
+  --forest-light:#f3b976; --forest-ridge:#48645a; --forest-hills:#345244;
+  --forest-distant:#3d6350; --forest-middle:#294b38; --forest-near:#193624;
+  --forest-bird:#a4b6a7; --star-light:#d7e6ff;
+  --night-sky:#050914; --night-horizon:#101923; --night-ground:#111d19;
+  --forest-lit:#53845c; --forest-lit-mid:#426a50;
   --error:#e5484d; --error-container:#ffe5e5;
   --background:#f4f4f6; --surface:#fff; --surface-low:#f8f8fa; --surface-container:#f1f2f5;
   --surface-high:#e7e9ee; --on-surface:#141518; --on-surface-variant:#5c606b;

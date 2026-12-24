@@ -1,0 +1,14 @@
+/* Night sets before dawn begins. Reverse the same path when returning to Night. */
+.forest-landscape .forest-moon {
+  --moon-set: clamp(0, calc(var(--daylight, 0) * 5), 1);
+  opacity: calc(1 - var(--moon-set));
+  translate: 0 calc(var(--moon-set) * 300px);
+  pointer-events: none;
+}
+
+.forest-landscape .forest-sun {
+  --sun-rise: clamp(0, calc((var(--daylight, 0) - .2) * 1.25), 1);
+  transform: translateY(calc(45px - var(--sun-rise) * 140px));
+  opacity: var(--sun-rise);
+  pointer-events: none;
+}

@@ -1,0 +1,50 @@
+/* Individual translate composes with the existing sway and sunrise transforms. */
+.study-atmosphere.is-paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Small, scroll-linked offsets give stage groups a sense of depth. */
+  html:not(:has(.study-atmosphere.is-paused)) .boot-scroll-stage {
+    --stage-drift: 0;
+  }
+  html:not(:has(.study-atmosphere.is-paused)) .boot-scroll-heading {
+    translate: 0 calc(var(--stage-drift, 0) * 4px);
+  }
+  html:not(:has(.study-atmosphere.is-paused)) .boot-scroll-body > div {
+    translate: 0 calc(var(--stage-drift, 0) * 8px);
+  }
+  html:not(:has(.study-atmosphere.is-paused)) .stage-curriculum {
+    translate: 0 calc(var(--stage-drift, 0) * 12px);
+  }
+  .study-atmosphere {
+    --forest-scroll: 0;
+  }
+
+  .forest-landscape .night-stars {
+    translate: 0 calc(var(--forest-scroll) * clamp(1px, 0.2vh, 3px));
+  }
+  .forest-landscape .forest-sun {
+    translate: 0 calc(var(--forest-scroll) * clamp(2px, 0.4vh, 6px));
+  }
+  /* Grow from below the frame so the ground stays covered during descent. */
+  .forest-landscape :is(.forest-ridge, .forest-hills, .forest-distant, .forest-middle, .forest-near) {
+    transform-box: view-box;
+    transform-origin: var(--horizon-x, 72%) 110%;
+  }
+  .forest-landscape .forest-ridge {
+    scale: 1 calc(1 + var(--forest-scroll) * .16);
+  }
+  .forest-landscape .forest-hills {
+    scale: 1 calc(1 + var(--forest-scroll) * .28);
+  }
+  .forest-landscape .forest-distant {
+    scale: calc(1 + var(--forest-scroll) * .10) calc(1 + var(--forest-scroll) * .18);
+  }
+  .forest-landscape .forest-middle {
+    scale: calc(1 + var(--forest-scroll) * .26) calc(1 + var(--forest-scroll) * .42);
+  }
+  .forest-landscape .forest-near {
+    scale: calc(1 + var(--forest-scroll) * .50) calc(1 + var(--forest-scroll) * .70);
+  }
+}

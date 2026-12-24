@@ -1,0 +1,166 @@
+/* Sections use the viewport width; reading measure is limited per paragraph. */
+html.boot-scroll-enabled {
+  scroll-snap-type: y proximity;
+  scroll-padding-top: var(--boot-scroll-header, 0px);
+}
+
+.boot-scroll-enabled .boot-shell {
+  padding-inline: 0;
+  --stage-gutter: clamp(20px, 5vw, 88px);
+}
+.boot-scroll-enabled :is(.boot-nav, .boot-scroll-overview, .boot-scroll-stage, #evidence, .boot-footer) {
+  padding-inline: var(--stage-gutter);
+}
+.boot-scroll-enabled .boot-nav {
+  position: relative;
+  top: auto;
+  background: transparent;
+}
+
+.boot-scroll-enabled :is(.boot-scroll-overview, .boot-scroll-stage, #evidence) {
+  scroll-snap-align: start;
+  min-height: calc(100vh - var(--boot-scroll-header, 0px));
+  min-height: calc(100svh - var(--boot-scroll-header, 0px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.boot-scroll-enabled :is(.boot-scroll-overview, .boot-scroll-stage):focus:not(:focus-visible) {
+  outline: none;
+}
+.boot-scroll-enabled .boot-scroll-overview {
+  padding-block: clamp(24px, 5vh, 64px);
+}
+/* The landing screen ends with the tracking tools. Stages begin on the next screen. */
+.boot-scroll-enabled #bootcamp-overview {
+  min-height: calc(100svh - var(--boot-nav-height, 56px));
+  scroll-snap-align: none;
+  justify-content: stretch;
+}
+.boot-scroll-enabled #bootcamp-overview .boot-hero {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(24px, 5vh, 64px);
+  padding: 0;
+}
+.boot-scroll-enabled #bootcamp-overview .hero-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+}
+.boot-scroll-enabled #bootcamp-overview .hero-copy h1 {
+  max-width: 19ch;
+  font-size: clamp(36px, 6vw, 96px);
+}
+.boot-scroll-overview .boot-hero {
+  padding: 0 0 24px;
+  border: 0;
+  background: transparent;
+}
+.boot-scroll-overview > .boot-scroll-start {
+  align-self: flex-start;
+  margin-block: 12px;
+  margin-inline: 0;
+  font-weight: 600;
+}
+/* The original schedule controls stay mounted for evidence state. */
+.boot-scroll-enabled #schedule[hidden],
+.boot-scroll-enabled #schedule .stage-layout[hidden] { display: none; }
+.boot-scroll-enabled .boot-scroll-overview #schedule { padding: 0; }
+.boot-scroll-enabled #stage-rail,
+.boot-scroll-enabled #schedule { scroll-margin-top: 16px; }
+
+.boot-scroll-enabled .boot-scroll-stage {
+  padding-block: clamp(32px, 6vh, 80px);
+  gap: clamp(24px, 4vh, 48px);
+}
+.boot-scroll-stage > .stage-detail {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.boot-scroll-heading {
+  padding-bottom: clamp(20px, 3vh, 40px);
+  border-bottom: 1px solid var(--boot-line);
+}
+.boot-scroll-heading .stage-dates {
+  font: 500 14px/1.5 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.boot-scroll-heading h2 {
+  max-width: 22ch;
+  font-size: clamp(36px, 5.5vw, 84px);
+  margin-block: 12px 0;
+  letter-spacing: -.035em;
+}
+.boot-scroll-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 72px);
+}
+.boot-scroll-body p { margin-top: 8px; font-size: clamp(16px, 1.5vw, 22px); }
+.boot-scroll-stage .stage-evidence-button { margin-top: 24px; }
+.boot-scroll-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--boot-line);
+}
+.boot-scroll-enabled #evidence { gap: 20px; }
+
+@media (max-width: 760px) {
+  .boot-scroll-body { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .boot-scroll-enabled .boot-nav { gap: 8px 16px; padding-block: 8px; }
+  .boot-scroll-enabled .boot-nav nav { gap: 8px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.boot-scroll-enabled { scroll-snap-type: none; scroll-behavior: auto; }
+}
+
+/* The overview stays full width. Only the stage sequence has a side rail. */
+.boot-scroll-enabled .boot-scroll-sequence {
+  display: grid;
+  grid-template-columns: clamp(72px, 10vw, 160px) minmax(0, 1fr);
+  align-items: start;
+  padding: 0;
+}
+.boot-scroll-sequence > .section-heading,
+.boot-scroll-sequence > .stage-layout[hidden] { display: none; }
+.boot-scroll-rail-host {
+  position: sticky;
+  top: 12px;
+  align-self: start;
+  z-index: 4;
+  min-width: 0;
+  padding: 12px clamp(8px, 1.5vw, 24px);
+}
+.boot-scroll-pages { min-width: 0; }
+.boot-scroll-enabled .boot-scroll-stage {
+  padding-inline: clamp(20px, 3vw, 56px) var(--stage-gutter);
+  scroll-margin-top: 0;
+}
+.boot-scroll-enabled .boot-nav { background: transparent; }
+
+@media (max-width: 760px) {
+  .boot-scroll-enabled .boot-scroll-sequence { display: block; }
+  .boot-scroll-rail-host {
+    top: 0;
+    padding: 6px 12px;
+    background: var(--primary);
+    border-bottom: 1px solid var(--boot-line);
+  }
+  .boot-scroll-enabled .boot-scroll-stage {
+    scroll-margin-top: var(--boot-scroll-rail-height, 60px);
+    min-height: calc(100svh - var(--boot-scroll-rail-height, 60px));
+    padding-inline: var(--stage-gutter);
+  }
+}

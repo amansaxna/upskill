@@ -1,0 +1,238 @@
+.boot-calendar {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 36rem;
+  padding: var(--s-md);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+}
+
+.boot-calendar *, .boot-calendar *::before, .boot-calendar *::after {
+  box-sizing: border-box;
+}
+
+.boot-calendar__title {
+  margin: 0;
+  font: 700 1.25rem/1.3 var(--font-head);
+}
+
+.boot-calendar__range, .boot-calendar__legend, .boot-calendar__status,
+.boot-calendar__storage {
+  margin: var(--s-xs) 0 0;
+}
+
+.boot-calendar__range, .boot-calendar__weekday {
+  font-family: var(--font-mono);
+  font-size: .8125rem;
+}
+
+.boot-calendar__legend, .boot-calendar__storage, .boot-calendar__weekday {
+  color: var(--on-surface-variant);
+  font-size: .8125rem;
+}
+
+.boot-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--s-xs);
+  margin-top: var(--s-md);
+}
+
+.boot-calendar__weekday {
+  text-align: center;
+  overflow: hidden;
+  padding-block: var(--s-xs);
+}
+
+.boot-calendar__day, .boot-calendar__blank {
+  min-width: 0;
+  min-height: 2.5rem;
+  border-radius: var(--r-sm);
+}
+
+.boot-calendar__day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: var(--s-xs);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-low);
+  color: var(--on-surface);
+  font: 600 .9375rem/1 var(--font-mono);
+  cursor: pointer;
+}
+
+.boot-calendar__number { position: relative; }
+.boot-calendar__day.is-past { color: var(--on-surface-variant); }
+.boot-calendar__day.is-past .boot-calendar__number::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -20%;
+  width: 140%;
+  border-top: 2px solid currentColor;
+  transform: rotate(-35deg);
+}
+
+.boot-calendar__day.is-today {
+  border: 2px solid var(--tertiary);
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+}
+
+.boot-calendar__day[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--on-surface);
+}
+
+.boot-calendar__day.is-reviewed::after {
+  content: "";
+  position: absolute;
+  right: var(--s-xs);
+  bottom: var(--s-xs);
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-full);
+  background: var(--tertiary);
+}
+
+.boot-calendar__detail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-sm);
+  margin-top: var(--s-md);
+  padding-top: var(--s-sm);
+  border-top: 1px solid var(--outline-variant);
+}
+
+.boot-calendar__status { font-size: .875rem; }
+.boot-calendar__review {
+  min-height: 2.5rem;
+  padding: var(--s-sm) var(--s-md);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--r-full);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font: 600 .875rem/1.2 var(--font-body);
+  cursor: pointer;
+}
+
+.boot-calendar button:focus-visible {
+  outline: 2px solid var(--tertiary);
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+.boot-calendar__storage:empty { display: none; }
+
+@media (max-width: 360px) {
+  .boot-calendar { padding: var(--s-sm); }
+  .boot-calendar__grid { gap: 2px; }
+  .boot-calendar__day, .boot-calendar__blank { min-height: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-calendar *, .boot-calendar *::before, .boot-calendar *::after {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Compact overview: retain a readable seven-column calendar on the scene. */
+.progress-overview .boot-calendar {
+  max-width: 22rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--boot-ink);
+}
+.progress-overview :is(.boot-calendar__title, .boot-calendar__legend) { display: none; }
+.progress-overview :is(.boot-calendar__range, .boot-calendar__weekday,
+  .boot-calendar__status, .boot-calendar__storage) {
+  margin: 0;
+  color: var(--boot-muted);
+  font: 500 .75rem/1.4 var(--font-body);
+}
+.progress-overview .boot-calendar__grid {
+  gap: 3px;
+  margin-top: 6px;
+}
+.progress-overview .boot-calendar__weekday { padding: 2px 0; }
+.progress-overview :is(.boot-calendar__day, .boot-calendar__blank) {
+  min-height: 28px;
+  padding: 2px;
+  border-radius: var(--r-sm);
+}
+.progress-overview .boot-calendar__day {
+  border: 1px solid var(--boot-line);
+  background: var(--primary-container);
+  color: var(--boot-ink);
+  font: 600 .8125rem/1 var(--font-mono);
+}
+.progress-overview .boot-calendar__day.is-past { color: var(--boot-muted); }
+.progress-overview .boot-calendar__day.is-today {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.progress-overview .boot-calendar__day[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--boot-ink);
+}
+.progress-overview .boot-calendar__day.is-today[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--on-accent);
+}
+.progress-overview .boot-calendar__day.is-reviewed::after {
+  right: 3px;
+  bottom: 3px;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+}
+.progress-overview .boot-calendar__day.is-today.is-reviewed::after { background: var(--on-accent); }
+.progress-overview .boot-calendar__detail {
+  justify-content: flex-start;
+  gap: 4px 8px;
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+}
+.progress-overview .boot-calendar__review {
+  min-height: 32px;
+  padding: 4px 8px;
+  border-color: var(--boot-line);
+  border-radius: var(--r-sm);
+  background: var(--primary-container);
+  color: var(--boot-ink);
+  font: 600 .75rem/1.3 var(--font-body);
+}
+.progress-overview :is(.boot-calendar__day, .boot-calendar__review):hover {
+  border-color: var(--accent);
+}
+.progress-overview .boot-calendar button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .progress-overview .boot-calendar { max-width: 24rem; }
+  .progress-overview :is(.boot-calendar__day, .boot-calendar__blank) { min-height: 36px; }
+}
+@media (forced-colors: active) {
+  .progress-overview .boot-calendar__day.is-today { border: 2px solid Highlight; }
+  .progress-overview .boot-calendar__day[aria-pressed="true"] { outline: 2px solid Highlight; }
+}
+
+@media (pointer: coarse) {
+  .progress-overview .boot-calendar { max-width: 22rem; }
+  .progress-overview :is(.boot-calendar__day, .boot-calendar__blank) { min-height: 44px; }
+  .progress-overview .boot-calendar__review { min-height: 44px; }
+}
+@media (pointer: coarse) and (min-width: 370px) {
+  .progress-overview .boot-calendar__grid {
+    grid-template-columns: repeat(7, minmax(44px, 1fr));
+  }
+}
