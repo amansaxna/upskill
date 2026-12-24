@@ -2,6 +2,8 @@
 
 Entry point for any agent in this repo. Read this, then `instructions/global.md`, `memory/progress.md`.
 
+For the Forward Deployed Engineer pivot, also read `memory/journey.md` and follow `.agents/skills/learning-memory/SKILL.md`. Update the journal at the end of each relevant session.
+
 ## Purpose
 One focused place to learn the full AI / ML / FDE roadmap (`docs/roadmap.md`, 7 phases, 52 items) and publish it as a static site (`src/`).
 
